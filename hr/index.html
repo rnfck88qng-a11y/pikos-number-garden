@@ -1,0 +1,2871 @@
+<!doctype html>
+<html lang="hr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="Pikov vrt">
+<meta name="theme-color" content="#f2f7f6">
+<link rel="manifest" href="manifest.json">
+<link rel="apple-touch-icon" href="icon-180.png">
+<link rel="icon" href="icon-192.png">
+<meta name="color-scheme" content="light">
+<meta name="description" content="Pikov vrt brojeva: kratke vođene igre s mrkvicama, mrežicama i brojevima.">
+<title>Pikov vrt brojeva</title>
+<style>:root{--ink:#20324a;--muted:#5b6c7d;--green:#25745b;--mint:#eaf5ec;--blue:#4079c4;--purple:#8966bc;--line:#dce5e8;--unit:14px;--gap:1px;font-family:ui-rounded,'SF Pro Rounded',-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;color:var(--ink);background:#f2f7f6;font-size:17px}
+*{box-sizing:border-box}body{margin:0;min-width:320px}button,input{font:inherit}button,a,label{ -webkit-tap-highlight-color:transparent}button{cursor:pointer}button:disabled{cursor:default;opacity:.45}button:focus-visible,a:focus-visible,input:focus-visible,[role=button]:focus-visible{outline:3px solid #1379ba;outline-offset:4px}[hidden]{display:none!important}a{color:#266487}h1,h2,h3,p{margin-top:0}h1{font-size:clamp(1.5rem,4vw,2.2rem);line-height:1.16;margin-bottom:.5rem;font-weight:750;letter-spacing:-.035em}h2{font-size:1.55rem;line-height:1.2;margin-bottom:.7rem}p{line-height:1.55}.app{max-width:1100px;margin:auto;padding:0 28px 28px}.topbar{display:flex;justify-content:space-between;align-items:center;gap:16px;min-height:84px}.brand{text-decoration:none;color:var(--ink);display:flex;align-items:center;gap:12px;line-height:1.15}.brand b{display:block;font-weight:750}.brand-mark{width:32px;height:32px;display:grid;grid-template-columns:1fr 1fr;gap:4px;transform:rotate(-7deg)}.brand-mark i{border-radius:4px;background:#65a58b}.brand-mark i:nth-child(2){background:#edba6c}.brand-mark i:nth-child(3){background:#9c83bf}.button{border:1px solid transparent;border-radius:13px;padding:12px 19px;min-height:46px;font-weight:650;line-height:1.2;transition:background .15s,transform .15s;white-space:normal}.button:active:not(:disabled){transform:translateY(1px)}.primary{background:var(--green);color:#fff;box-shadow:0 3px 0 #165641}.primary:hover{background:#1d624c}.secondary{background:#eef2f8;color:#304768;border-color:#dbe4ee}.secondary:hover{background:#e3eaf3}.quiet{color:#4a5b6f;background:transparent}.quiet:hover{background:#e6eeec}.welcome{display:flex;align-items:center;gap:20px;min-height:178px;margin:0 0 20px}.pet{width:205px;flex:none;align-self:end}.pet svg{display:block;width:100%;height:auto}.welcome-copy{padding-top:8px}.welcome-copy p{margin-bottom:.4rem}.eyebrow{text-transform:uppercase;letter-spacing:.12em;font-size:.75rem;font-weight:750;color:#5a736a;margin:0 0 .55rem}.carrot-progress{display:flex;gap:9px;margin-top:12px}.carrot-slot{width:36px;height:36px;display:grid;place-items:center;background:#e3ebe4;border-radius:50%;color:#849b8d}.carrot-slot.earned{background:#ffe3af;color:#cc651f}.carrot-slot svg{width:22px;height:22px}.game{background:#fff;border-radius:25px;padding:27px;box-shadow:0 14px 40px #203f4710;border:1px solid #e3ece8}.exercise-top{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:14px}.mode-label{font-size:.8rem;color:#6a7885}.game h2{font-size:clamp(2rem,6vw,2.85rem);letter-spacing:-.025em;margin-bottom:8px}.instruction{color:var(--muted);min-height:27px;margin-bottom:20px;border-radius:12px;transition:background .2s}.instruction.coach{background:#fff6e1;color:#79591d;padding:8px 12px}.instruction.done{color:#2f6a3b;font-weight:700}.game h2 .result-num{display:inline-block;line-height:1.1}#feedback{display:none!important}.board{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.25fr);gap:18px;align-items:start}.board.single{grid-template-columns:minmax(0,1fr)}.area{min-width:0;background:#f6f8fc;border:2px solid #e4eaf2;border-radius:18px;padding:18px;min-height:230px}.area.mat{background:#f6faf5;border-color:#d9e9d5}.area.away{background:#f5f4f8;border-color:#e5e1ed}.area-header{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:15px}.area-header h3{font-size:1rem;font-weight:650;margin:0}.live-number{font-variant-numeric:tabular-nums;font-size:2.1rem;font-weight:750;line-height:1;letter-spacing:-.03em}.place-columns{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px}.place-columns.only-ones{grid-template-columns:1fr}.place-column{border:1px dashed #c4d4d5;border-radius:12px;padding:10px 8px;min-height:145px;position:relative;transition:background .15s,border-color .15s}.column-label{font-size:.82rem;font-weight:650;color:#57697c;display:flex;justify-content:space-between;gap:4px;margin-bottom:10px}.column-count{color:var(--ink);font-variant-numeric:tabular-nums}.pieces{display:flex;flex-wrap:wrap;gap:5px;align-content:flex-start;align-items:center;min-height:65px}.pieces.tens{flex-direction:column;align-items:flex-start;gap:7px}.piece{border:0;background:transparent;padding:6px;min-width:40px;min-height:40px;border-radius:7px;display:inline-flex;align-items:center;justify-content:center;cursor:grab;touch-action:none;position:relative;user-select:none;-webkit-user-select:none}.piece:hover{background:#dce7ed}.piece:active{cursor:grabbing}.piece.selected{outline:3px solid #4b789f;outline-offset:0;background:#e5eff8}.piece .cube{width:var(--unit);height:var(--unit);display:block;background:var(--blue);border-radius:2px;box-shadow:inset 0 -2px 0 #00000018;flex:none;pointer-events:none}.piece.ten{width:max-content;max-width:100%}.piece .rod{display:grid;grid-template-columns:repeat(10,var(--unit));gap:var(--gap);pointer-events:none}.piece.ten .cube{background:var(--purple)}.empty-hint{color:#617b70;align-self:center;margin:12px 0;font-size:.88rem;width:100%;text-align:center}.zero{font-size:1.4rem;margin:10px 0;color:#566b64}.drop-zone.can-drop{border-color:#91b7a3}.drop-zone.drop-hover{background:#e3f2d8;border-color:#46845a;box-shadow:inset 0 0 0 1px #46845a}.special-zones{grid-column:1/-1;display:flex;gap:14px;flex-wrap:wrap}.special-zone{border:2px dashed #b6a6ce;border-radius:15px;background:#f8f5fd;padding:15px 18px;min-height:105px;min-width:220px;flex:1}.special-zone h3{font-size:1rem;margin:0 0 6px;font-weight:700}.special-zone p{margin:0;color:#67748b;font-size:.88rem}.bundle-slots{display:grid;grid-template-columns:repeat(10, minmax(0,1fr));gap:4px;max-width:460px;margin-top:12px}.bundle-slot{aspect-ratio:1;max-height:42px;border:1px dashed #b0bfd4;border-radius:5px;background:#fff;display:flex;align-items:center;justify-content:center}.bundle-slot .piece{padding:3px;min-width:100%;min-height:100%;max-width:100%;max-height:100%}.feedback{min-height:54px;margin:20px 0 10px;padding:12px 15px;border-radius:12px;background:#f2f5f8;color:#455d70;line-height:1.5}.feedback.success{background:#e9f5df;color:#315d34;font-weight:650}.feedback.coach{background:#fff6e1;color:#79591d}.task-controls{display:flex;align-items:center;justify-content:space-between;gap:15px;flex-wrap:wrap}.secondary-controls{display:flex;align-items:center;gap:2px;flex-wrap:wrap}.secondary-controls .button{padding:10px 13px}.demo-controls{display:flex;gap:10px;align-items:center;flex-wrap:wrap;padding:8px 0}.demo-controls span{font-size:.87rem;flex:1 1 200px;color:#655c84}.finish{text-align:center;background:#fff;border:1px solid #e3ece8;border-radius:25px;padding:40px 25px;box-shadow:0 14px 40px #203f4710}.finish p{max-width:500px;margin:0 auto 25px}.finish-mark{font-size:3rem;color:#d59829;display:block;margin:0 0 10px}.finish-actions{display:flex;gap:12px;justify-content:center;flex-wrap:wrap}.bottom-note{text-align:center;font-size:.8rem;color:#60766b;margin:23px 0 0}.memory-panel{max-width:350px;margin:20px auto;text-align:center}.memory-panel label{display:block;color:#5d7280;margin-bottom:12px}.memory-panel input{width:150px;text-align:center;font-size:2.7rem;border:2px solid #b7cdd8;border-radius:15px;padding:8px;color:var(--ink);background:#f8fafc}.number-pad{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:16px 0}.number-pad .button{font-size:1.4rem;background:#edf2f8;color:#304768}.number-pad .button:last-child{grid-column:span 2;font-size:1rem}.drag-ghost{position:fixed;pointer-events:none!important;z-index:10000;opacity:.95;filter:drop-shadow(0 5px 8px #183a4940);margin:0;transform:translate(-50%,-50%);background:#fff;border-radius:8px;padding:5px}.drag-ghost *{pointer-events:none!important}.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}dialog{border:0;border-radius:22px;padding:28px;max-width:850px;width:calc(100% - 30px);max-height:90dvh;overflow:auto;color:var(--ink);background:#fff;box-shadow:0 20px 100px #173e3850}dialog::backdrop{background:#193c3e65;backdrop-filter:blur(3px)}.dialog-top{display:flex;align-items:start;justify-content:space-between;gap:15px}.dialog-top h2{font-size:1.65rem}.parent-tip{background:#eff6ed;padding:15px 18px;border-radius:13px;margin:18px 0}.parent-tip p{margin:7px 0 0}.settings{display:flex;gap:18px;flex-wrap:wrap;margin:20px 0 10px}.settings label{display:flex;align-items:center;gap:10px;cursor:pointer}.settings input{width:20px;height:20px;accent-color:var(--green)}.small{font-size:.82rem;color:#61737e}.day-grid{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px;margin:20px 0 26px}.day-button{text-align:left;padding:12px;border:1px solid #e0e8eb;background:#f7f9fa;border-radius:12px;color:var(--ink);min-height:98px}.day-button.current{border:2px solid #398265;background:#eef8ef}.day-button b{display:block;font-size:1rem;margin-bottom:6px}.day-button span{font-size:.73rem;line-height:1.3;display:block}.day-button small{color:#3b7856;font-size:.73rem;display:block;margin-top:7px}details{border-top:1px solid #e1e8eb;padding:17px 0}summary{font-weight:650;cursor:pointer}details p,details ul{font-size:.9rem;margin-top:12px}li{margin-bottom:10px;line-height:1.5}.data-actions{display:flex;gap:9px;flex-wrap:wrap}.import-label{cursor:pointer}.import-label input{display:none}#import-status{font-size:.85rem;margin-bottom:0}#celebration{position:fixed;inset:0;pointer-events:none;z-index:20000;overflow:hidden}.spark{position:absolute;width:9px;height:14px;border-radius:2px;left:50%;top:42%;background:var(--spark-color);animation:firework 1.3s ease-out forwards}.spark:nth-child(3n){border-radius:50%;width:8px;height:8px}@keyframes firework{0%{transform:translate(0,0) scale(.5);opacity:1}75%{opacity:1}100%{transform:translate(var(--dx),var(--dy)) rotate(var(--rot));opacity:0}}
+@media(max-width:760px){.app{padding:0 16px 20px}.topbar{min-height:72px}.welcome{gap:10px;min-height:143px;margin-bottom:15px}.pet{width:150px}.welcome-copy{padding-top:0}.welcome-copy p:not(.eyebrow){font-size:.85rem}.game{padding:20px}.board{grid-template-columns:1fr}.area{min-height:170px;padding:15px}.place-column{min-height:112px}.pieces{min-height:42px}.day-grid{grid-template-columns:repeat(3,minmax(0,1fr))}.task-controls>.primary{margin-left:auto}.carrot-slot{width:29px;height:29px}.carrot-progress{gap:6px}.secondary-controls{gap:0}.secondary-controls .button{padding:10px}.area-header{margin-bottom:10px}.special-zone{min-width:0;width:100%}.memory-panel{margin-top:15px}}
+@media(max-width:420px){:root{--unit:10px;font-size:16px}.app{padding:0 11px 20px}.game{padding:16px;border-radius:19px}.topbar .button{padding:10px}.brand{gap:8px;font-size:.92rem}.brand-mark{width:26px;height:26px}.welcome{gap:6px}.pet{width:110px}.welcome-copy h1{font-size:1.4rem}.welcome-copy p:not(.eyebrow){font-size:.78rem}.welcome-copy .eyebrow{font-size:.65rem}.area{padding:12px}.place-columns{gap:8px}.place-column{padding:8px 5px}.column-label{font-size:.78rem}.piece{padding:5px;min-height:40px;min-width:40px}.piece.ten{min-width:0}.day-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.task-controls{gap:10px}.task-controls>.primary{width:100%;margin-left:0}.secondary-controls{justify-content:center;width:100%}.dialog-top .button{padding:10px}dialog{padding:20px}.bundle-slots{gap:2px}.bundle-slot .cube{width:10px;height:10px}}
+.drop-target{min-height:36px;padding:6px 12px;font-size:.85rem;margin-top:7px}.drop-target[hidden]{display:inline-block!important;visibility:hidden;pointer-events:none}.only-ones .piece.one{min-width:52px;min-height:52px}.only-ones .piece.one .cube{width:30px;height:30px;border-radius:5px;box-shadow:inset 0 3px 0 #ffffff24,inset 0 -4px 0 #00000014}.board:has(.area.away){grid-template-columns:minmax(0,1.25fr) minmax(0,.9fr)}.special-zone{min-height:85px;padding:12px 16px}.special-zone .drop-target{margin-top:4px}.welcome{min-height:156px;margin-bottom:16px}.pet{width:180px}.area{min-height:215px}.column-label{margin-bottom:7px}.pieces{min-height:42px}
+@media(max-width:760px){.board:has(.area.away){grid-template-columns:1fr}.welcome{min-height:133px}.pet{width:145px}.area{min-height:150px}.only-ones .piece.one{min-width:46px;min-height:46px}.only-ones .piece.one .cube{width:27px;height:27px}.drop-target{font-size:.8rem;padding:6px 8px}}
+@media(max-width:420px){.pet{width:110px}.welcome{min-height:124px}.only-ones .piece.one{min-width:44px;min-height:44px}.only-ones .piece.one .cube{width:26px;height:26px}.special-zone .drop-target{padding-left:0}}
+@media(max-width:360px){:root{--unit:8px}.piece.ten{padding-left:4px;padding-right:4px}.drop-target{font-size:.75rem}.column-label{font-size:.75rem}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}.spark{transform:translate(var(--dx),var(--dy));opacity:.8}.drag-ghost{filter:none}}
+
+.piko-avatar { display: block; width: 100%; height: auto; overflow: visible; }
+.piko-avatar .piko-bunny { transform-origin: 140px 188px; }
+.piko-avatar .piko-head { transform-origin: 141px 121px; }
+.piko-avatar .piko-mouth { transform-origin: 141px 114px; }
+.piko-avatar .piko-carrot { transition: opacity 180ms ease; }
+.piko-avatar.is-happy .piko-bunny { animation: piko-hop 650ms ease-in-out 2; }
+.piko-avatar.is-eating .piko-head { animation: piko-nibble 300ms ease-in-out 4; }
+.piko-avatar.is-eating .piko-mouth { animation: piko-chew 150ms ease-in-out 8; }
+.piko-avatar[data-fed="0"] .piko-carrot,
+.piko-avatar[data-fed="1"] .piko-carrot-2,
+.piko-avatar[data-fed="1"] .piko-carrot-3,
+.piko-avatar[data-fed="1"] .piko-carrot-4,
+.piko-avatar[data-fed="2"] .piko-carrot-3,
+.piko-avatar[data-fed="2"] .piko-carrot-4,
+.piko-avatar[data-fed="3"] .piko-carrot-4 { opacity: 0; }
+@keyframes piko-hop {
+  0%,100% { transform: translateY(0) scale(1); }
+  25% { transform: translateY(2px) scale(1.025,.975); }
+  55% { transform: translateY(-9px) scale(.98,1.02); }
+  80% { transform: translateY(0) scale(1.02,.98); }
+}
+@keyframes piko-nibble {
+  0%,100% { transform: translateY(0) rotate(0); }
+  50% { transform: translateY(3px) rotate(1.5deg); }
+}
+@keyframes piko-chew {
+  0%,100% { transform: scaleY(1); }
+  50% { transform: scaleY(.6); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .piko-avatar .piko-bunny,
+  .piko-avatar .piko-head,
+  .piko-avatar .piko-mouth { animation: none !important; }
+  .piko-avatar .piko-carrot { transition: none; }
+}
+
+/* v2: mrkvice, kutije od 10, vezice */
+:root{--cell:42px;--unit:13px;--orange:#e9822f;--tens:#7a52b3;--onesc:#d0661c}
+.piece:disabled{opacity:1;cursor:default}.piece:disabled:hover{background:transparent}
+.piece .carrot{width:100%;height:100%;display:block;pointer-events:none}
+.frames{display:flex;flex-wrap:wrap;gap:10px}
+.frame{display:grid;grid-template-columns:repeat(5,var(--cell));grid-auto-rows:var(--cell);gap:4px;padding:6px;background:#fffaf2;border:2px solid #ecd9bf;border-radius:12px}
+.frame.full{border-color:#46845a;background:#f1f9ec;box-shadow:0 0 0 3px #46845a22}
+.slot{border:1.5px dashed #e2cfb4;border-radius:9px;display:flex;align-items:center;justify-content:center;position:relative}
+.slot:nth-child(n+6){border-color:#e8d8c2}
+.slot.new{background:#fff0b8;border-style:solid;border-color:#f0c64a}
+.frame .piece,.pile .piece.one{width:100%;height:100%;min-width:0;min-height:0;padding:3px;border-radius:9px}
+.pile{display:flex;flex-wrap:wrap;gap:6px;align-items:flex-end;min-height:60px}
+.pile .piece.one{width:var(--cell);height:var(--cell)}
+.piece.gone{opacity:.4;filter:grayscale(.4)}
+.rods{display:flex;flex-wrap:wrap;gap:6px;align-items:flex-end;min-height:60px}
+.piece.ten{padding:4px 5px;background:#f3ecfb;border:2px solid #b49ad6;border-radius:12px;width:auto}
+.piece.ten:hover:not(:disabled){background:#e9def7}
+.piece .rod{display:grid;grid-template-columns:var(--unit);grid-auto-rows:var(--unit);gap:1px;position:relative}
+.piece .rod::after{content:'';position:absolute;left:-6px;right:-6px;top:46%;height:5px;background:#8966bc;border-radius:3px;opacity:.85}
+.piece .rod .carrot{width:var(--unit);height:var(--unit)}
+.pv-cols{display:grid;grid-template-columns:minmax(70px,1fr) auto;gap:12px}
+.pv-col{border:1px dashed #c4d4d5;border-radius:12px;padding:10px;display:flex;flex-direction:column;gap:8px;min-width:0}
+.tens-col{background:#faf7fd}.ones-col{background:#fffdf8}
+.column-label{font-size:.85rem;font-weight:700;color:#57697c;margin:0}.column-label span{font-weight:500;color:#8a96a3}
+.pv-digit{font-size:2.7rem;font-weight:800;line-height:1;text-align:center;margin-top:auto;font-variant-numeric:tabular-nums}
+.dig-t{color:var(--tens)}.dig-o{color:var(--onesc)}.pv-digit.over{color:#c0392b}
+.pv-note{margin:10px 0 0;font-size:.92rem;color:#5b4a2a;background:#fff6e1;border-radius:10px;padding:8px 12px}
+.small-btn{min-height:40px;padding:8px 12px;font-size:.88rem;align-self:flex-start;margin-top:6px}
+.grp-a-num{color:var(--onesc)}.grp-b-num{color:#c99a12;text-decoration:underline;text-decoration-color:#f0c64a;text-decoration-thickness:5px;text-underline-offset:6px}
+.num-word{font-size:.5em;color:var(--muted);font-weight:600;margin-left:.3em}
+#problem .q{color:#9aa8b5}
+.count-tag{position:absolute;top:-9px;right:-9px;background:#2d6f55;color:#fff;font-size:.78rem;font-weight:800;border-radius:999px;min-width:23px;height:23px;padding:0 5px;display:flex;align-items:center;justify-content:center;box-shadow:0 2px 4px #0003;pointer-events:none;z-index:3;animation:pop .25s ease-out}
+@keyframes pop{0%{transform:scale(.3)}80%{transform:scale(1.15)}100%{transform:scale(1)}}
+.answer-panel{margin-top:18px;text-align:center;background:#f4f8ff;border:2px solid #dbe6f5;border-radius:18px;padding:16px}
+.answer-question{font-weight:700;font-size:1.2rem;margin-bottom:12px}
+.choices{display:flex;gap:14px;justify-content:center;flex-wrap:wrap;margin-bottom:12px}
+.choice{min-width:92px;min-height:76px;font-size:2.2rem;font-weight:800;border-radius:18px;border:2px solid #c9d7ea;background:#fff;color:var(--ink);box-shadow:0 3px 0 #c9d7ea}
+.choice:hover:not(:disabled){background:#eef4fd;border-color:#4079c4}
+.choice.wrong{text-decoration:line-through;opacity:.3}
+.choice:disabled{opacity:.3}
+.small-num{font-size:1.35rem;color:#6a7885}
+.live-number{font-size:2.3rem}
+.area{min-height:200px}.area.bank{background:#fbf8f2;border-color:#efe3d0}.area.away{background:#f5f4f8}
+.drag-ghost.piece.one{width:var(--cell);height:var(--cell)}
+@media(max-width:760px){:root{--cell:34px;--unit:11px}.pv-digit{font-size:2.2rem}}
+@media(max-width:420px){:root{--cell:27px;--unit:9px}.column-label span{display:block;font-size:.72rem}.small-btn{font-size:.78rem;padding:6px 8px;min-height:36px}.pv-cols{grid-template-columns:minmax(56px,1fr) auto}.frame{gap:3px;padding:4px}.pv-cols{gap:6px}.pv-col{padding:6px}.choice{min-width:76px;min-height:64px;font-size:1.8rem}}
+@media(max-width:360px){:root{--cell:24px;--unit:8px}}
+
+.carrot-progress{flex-wrap:wrap;gap:5px;max-width:330px}.carrot-slot{width:28px;height:28px}.carrot-slot svg{width:17px;height:17px}.carrot-slot.now{box-shadow:0 0 0 2px #edba6c}
+@media(max-width:760px){.carrot-slot{width:22px;height:22px}.carrot-slot svg{width:14px;height:14px}.carrot-progress{gap:3px;max-width:250px}}
+@media(max-width:420px){.carrot-slot{width:18px;height:18px}.carrot-slot svg{width:12px;height:12px}.carrot-progress{gap:2px;max-width:200px}}
+
+.result-panel{margin:18px 0 0;text-align:center;background:#eef8ea;border:2px solid #bfe0b4;border-radius:20px;padding:16px 12px;animation:pop .35s ease-out}
+.result-eq{display:flex;justify-content:center;align-items:baseline;flex-wrap:wrap;gap:.25em;font-size:clamp(2.8rem,9vw,4.6rem);font-weight:800;line-height:1.1;font-variant-numeric:tabular-nums;color:var(--ink)}
+.result-eq .op{color:#6b7c8c;margin:0 .08em}.result-num{background:#fff;border-radius:16px;padding:0 .2em;box-shadow:0 3px 0 #bfe0b4}
+.result-eq .num-word{font-size:.4em}
+.result-before{font-size:1.1rem;color:#6b7c8c;font-weight:600;margin-bottom:4px}.result-after{font-size:1.05rem;color:#2f6a3b;font-weight:700;margin-top:6px}
+.star-sep{width:8px}.star-slot{width:22px;height:28px;display:grid;place-items:center;color:#d9d3bf;font-size:1.25rem;line-height:1}.star-slot.earned{color:#e6a817;text-shadow:0 1px 0 #a8740c}
+.game.champ{border:3px solid #f0c64a;box-shadow:0 14px 40px #e6a81730}
+.champ-btn{background:#e6a817;box-shadow:0 3px 0 #a8740c;color:#3a2600}.champ-btn:hover{background:#d99c0f}
+.finish-mark{font-size:3.4rem}
+@media(max-width:760px){.star-slot{width:16px;height:22px;font-size:1rem}.star-sep{width:4px}}
+
+html,body{overscroll-behavior:none}body{-webkit-text-size-adjust:100%;touch-action:manipulation}.app{padding-left:max(28px,env(safe-area-inset-left));padding-right:max(28px,env(safe-area-inset-right));padding-top:env(safe-area-inset-top)}.game,.welcome{-webkit-user-select:none;user-select:none}@media(max-width:420px){.app{padding-left:max(11px,env(safe-area-inset-left));padding-right:max(11px,env(safe-area-inset-right))}}
+
+/* mrežica s mašnom */
+.piece.ten{position:relative;padding:15px 6px 7px;background:#fbf6ff;border:2px solid #9b7cc9;border-radius:9px 9px 20px 20px;box-shadow:inset 0 -6px 10px #8966bc22}
+.piece .rod::after{content:none}
+.piece .rod::before{content:'';position:absolute;inset:-4px -3px;z-index:2;pointer-events:none;border-radius:4px 4px 14px 14px;background:repeating-linear-gradient(45deg,transparent 0 5px,#7a52b380 5px 6.3px),repeating-linear-gradient(-45deg,transparent 0 5px,#7a52b380 5px 6.3px)}
+.piece .bow{position:absolute;top:-11px;left:50%;width:34px;height:21px;transform:translateX(-50%);z-index:3;pointer-events:none;filter:drop-shadow(0 1px 1px #0002)}
+.piece.ten::before{content:'';position:absolute;top:3px;left:18%;right:18%;height:7px;border-radius:0 0 50% 50%;border-bottom:2px solid #9b7cc9;opacity:.8}
+.fx-pack{animation:netIn .75s cubic-bezier(.2,1.4,.4,1)}
+.fx-pack .bow{animation:bowTie .7s .25s ease-out both}
+@keyframes netIn{0%{transform:scaleX(2.2) scaleY(.45);opacity:.2}60%{transform:scaleX(.9) scaleY(1.08);opacity:1}100%{transform:none}}
+@keyframes bowTie{0%{transform:translateX(-50%) scale(0) rotate(-40deg)}70%{transform:translateX(-50%) scale(1.35) rotate(8deg)}100%{transform:translateX(-50%) scale(1)}}
+.fx-unpack{animation:popOut .55s cubic-bezier(.2,1.5,.4,1) both}
+@keyframes popOut{0%{transform:translate(-40px,-10px) scale(.2);opacity:0}100%{transform:none;opacity:1}}
+@media(max-width:420px){.piece.ten{padding:13px 4px 6px}.piece .bow{width:28px;height:17px;top:-9px}}
+/* veće mrkvice pod 45° u mrežici, 5 + 5 */
+:root{--net:23px}
+.piece .rod{grid-template-columns:var(--net);grid-auto-rows:calc(var(--net) * .74);gap:0;padding:2px 3px}
+.piece .rod .carrot{width:var(--net);height:var(--net);transform:rotate(45deg);position:relative;z-index:1;filter:drop-shadow(0 1px 0 #b85d1a55)}
+.piece .rod .carrot:nth-child(6){margin-top:7px}
+.piece .rod::before{background:repeating-linear-gradient(45deg,transparent 0 7px,#7a52b347 7px 8px),repeating-linear-gradient(-45deg,transparent 0 7px,#7a52b347 7px 8px);z-index:2}
+.piece.ten{padding:16px 5px 9px}
+@media(max-width:760px){:root{--net:20px}}
+@media(max-width:420px){:root{--net:17px}.piece.ten{padding:13px 3px 7px}}
+.piece .rod{display:flex;flex-direction:column;align-items:center}
+.piece .rod .carrot{flex:none;margin:0 0 calc(var(--net) * -.24)}
+.piece .rod .carrot:nth-child(6){margin-top:0}
+.piece .rod .carrot:nth-child(5){margin-bottom:6px}
+.piece .rod .carrot:last-child{margin-bottom:0}
+
+/* bez zaglavlja: više mjesta za igru */
+.app{padding-top:max(14px,env(safe-area-inset-top));padding-bottom:70px}
+.welcome{min-height:0;margin-bottom:12px}
+.parent-fab{position:fixed;right:max(14px,env(safe-area-inset-right));bottom:max(14px,env(safe-area-inset-bottom));z-index:50;min-height:38px;padding:8px 14px;font-size:.85rem;font-weight:650;color:#4a5b6f;background:#ffffffd9;border:1px solid #dbe4ee;border-radius:999px;box-shadow:0 4px 14px #203f4718;backdrop-filter:blur(4px)}
+.parent-fab:hover{background:#fff}
+@media(max-width:420px){.app{padding-top:max(8px,env(safe-area-inset-top))}.parent-fab{font-size:.78rem;padding:6px 11px;min-height:34px}}
+
+/* kompaktno: bez naslova dana, gumb uz mrkvice, Točno kao poruka */
+.welcome-copy{flex:1;min-width:0}
+.progress-row{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.progress-row .carrot-progress{margin-top:0}
+.parent-btn{min-height:38px;padding:8px 14px;font-size:.85rem;color:#4a5b6f;background:#fff;border:1px solid #dbe4ee;border-radius:999px;margin-left:auto}
+.parent-btn:hover{background:#eef2f8}
+.welcome-copy p#pet-caption{margin-bottom:8px;font-weight:600}
+.app{padding-bottom:28px}
+.feedback{margin-top:14px}
+.toast{position:fixed;left:50%;top:22%;z-index:20001;transform:translateX(-50%);max-width:min(560px,90vw);background:#2f7a52;color:#fff;font-size:1.35rem;font-weight:800;text-align:center;line-height:1.35;padding:16px 26px;border-radius:22px;box-shadow:0 14px 40px #1d4a3340;pointer-events:none;opacity:0}
+.toast.show{animation:toastIn 2.6s ease forwards}
+@keyframes toastIn{0%{opacity:0;transform:translateX(-50%) scale(.6)}12%{opacity:1;transform:translateX(-50%) scale(1.06)}20%{transform:translateX(-50%) scale(1)}82%{opacity:1}100%{opacity:0;transform:translateX(-50%) translateY(-14px)}}
+@media(max-width:420px){.toast{font-size:1.1rem;padding:12px 18px}.parent-btn{font-size:.75rem;padding:5px 10px;min-height:32px}}
+/* oznaka stupca nikad ne izlazi iz okvira */
+.column-label{display:flex;flex-direction:column;align-items:flex-start;gap:0;min-width:0;overflow-wrap:anywhere;line-height:1.2}
+.column-label span{display:block;font-size:.75rem}
+.pv-col .empty-hint{overflow-wrap:anywhere;font-size:.85rem}
+.column-label,.pv-col .empty-hint{overflow-wrap:normal;word-break:normal;hyphens:none}
+.tens-col{min-width:78px}
+@media(max-width:1000px){.board,.board:has(.area.away){grid-template-columns:minmax(0,1fr)}}
+@media(max-width:420px){.tens-col{min-width:64px}.column-label{font-size:.72rem}}
+</style>
+<style id="fit-one-screen">
+/* Everything on one iPad screen: compact net bags (5 + 5 side by side), answer buttons in one row, tighter spacing. */
+.welcome{margin-bottom:8px}.pet{width:150px}
+.game{padding:14px 18px}.game h2{margin-bottom:4px;font-size:clamp(1.9rem,5vw,2.6rem)}
+.instruction{margin-bottom:10px;min-height:24px}
+.board{gap:12px}
+.area{min-height:0;padding:10px 12px}.area-header{margin-bottom:6px}
+.pv-col{padding:8px;gap:6px}.pv-digit{font-size:2rem}
+.rods,.pile{min-height:40px}
+.pv-cols{grid-template-columns:minmax(104px,1fr) fit-content(68%)}.frame{grid-template-columns:repeat(5,minmax(0,var(--cell)));max-width:100%}.frames{max-width:100%}.pv-col{min-width:0}.pv-col .small-btn{white-space:normal}
+.piece .rod{display:grid;grid-template-columns:repeat(2,var(--net));grid-template-rows:repeat(5,calc(var(--net) * .74));grid-auto-flow:column;column-gap:4px;align-items:start;padding-bottom:calc(var(--net) * .3)}
+.piece .rod .carrot:nth-child(6){margin-top:0}
+.answer-panel{margin-top:10px;padding:8px 12px;display:flex;align-items:center;justify-content:center;gap:14px;flex-wrap:wrap}
+.answer-question{margin:0}.choices{margin:0;gap:10px}.choice{min-width:84px;min-height:58px;font-size:2rem}
+.task-controls{margin-top:8px}.pv-note{margin:4px 0 0;font-size:.85rem}
+.app{padding-bottom:8px}
+@media(min-width:761px){:root{--net:21px}}
+.memory-panel{max-width:520px;margin:8px auto}.memory-panel label{margin-bottom:6px}.memory-panel input{font-size:2.2rem;padding:4px;width:130px}.number-pad{grid-template-columns:repeat(6,1fr);gap:6px;margin:10px 0}.number-pad .button{font-size:1.3rem;min-height:44px;padding:8px}.number-pad .button:last-child{grid-column:span 2}
+</style>
+<style id="research-additions">
+.tens-compact .piece.ten{min-width:46px;min-height:46px;padding:12px 6px 6px;display:grid;place-items:center}
+.tens-compact .piece.ten .rod{display:none}
+.tens-compact .piece.ten::after{content:'10';font-weight:800;font-size:1.25rem;color:#5b3f99;line-height:1}
+.board .numline{grid-column:1/-1}.numline{background:#f7f9fc;border:2px solid #dbe6f5;border-radius:18px;padding:8px 12px}
+.numline svg{width:100%;height:auto;display:block;max-height:46vh}
+.nl-axis{stroke:#3a4a5c;stroke-width:3}.nl-tick{stroke:#7d8b99;stroke-width:2}.nl-band.even{fill:#f1ebfa}.nl-band.odd{fill:#d8c6f1}.nl-ten{fill:#6a46a8;font-size:30px;font-weight:800}.nl-five{fill:#8a97a5;font-size:18px;font-weight:600}
+.nl-num{font:700 24px system-ui,sans-serif;fill:#3a4a5c;text-anchor:middle}.nl-a{fill:#7a52b3}.nl-land-num{fill:#c0601b}
+.nl-start{fill:#7a52b3}.nl-land{fill:#e28a3b}
+.nl-jump{fill:none;stroke-width:4;stroke-linecap:round}.nl-jump.ten{stroke:#7a52b3}.nl-jump.one{stroke:#e28a3b;stroke-dasharray:2 0}
+.nl-lab{font:800 24px system-ui,sans-serif;text-anchor:middle}.nl-lab.ten{fill:#7a52b3}.nl-lab.one{fill:#c0601b}
+.nl-goal{font:800 22px system-ui,sans-serif;fill:#2f6a3b;text-anchor:middle}.nl-goal-line{stroke:#2f6a3b;stroke-width:2;stroke-dasharray:4 4}
+.nl-bar{display:flex;align-items:center;justify-content:center;gap:14px;flex-wrap:wrap;padding:6px 0 2px;font-weight:650;color:#455d70}
+.warmup{text-align:center;background:#fff8e6;border:2px solid #f0dca8;border-radius:20px;padding:16px;margin:6px 0 10px}
+.warm-title{margin:0 0 6px;color:#7a5a1d;font-weight:650}.warm-q{font-size:clamp(2.4rem,7vw,3.6rem);font-weight:800;margin:4px 0 12px;font-variant-numeric:tabular-nums}
+.warmup .choices{margin-bottom:8px}
+#stuck-list ul{margin:8px 0 0}
+</style>
+<style id="field-and-plate">
+/* Header is one slim row. "Donesi još" is a garden field; "Tanjur" is a plate with Piko standing above it. */
+:root{--piko-h:112px}
+@media(max-height:720px){:root{--piko-h:96px}}
+.welcome{min-height:0!important;margin:0 0 8px!important;gap:0}
+.welcome-copy{display:flex;align-items:center;gap:14px;flex-wrap:wrap;padding:0}
+.welcome-copy p#pet-caption{margin:0;font-size:.95rem;white-space:nowrap}
+.progress-row{flex:1;flex-wrap:nowrap;min-width:0}
+.carrot-progress{flex-wrap:nowrap!important;max-width:none!important;align-items:center}
+.game{position:relative}
+.pet{position:absolute;z-index:2;pointer-events:none;width:auto;margin:0;align-self:auto}
+.pet svg.piko-avatar{height:100%;width:auto;margin:0 auto}
+.area.mat{margin-top:var(--piko-h);border:3px solid #e8dccb;border-radius:42px;background:radial-gradient(ellipse 62% 58% at 50% 56%,#ffffff 0 66%,#f3ede4 68%,#fffdf9 72%,#f7f1e8 100%);box-shadow:0 6px 0 #e3d6c2,inset 0 0 0 7px #fffdf9}
+.area.mat .pv-col{background:#ffffffb8}
+.area.bank{border:0;border-radius:18px;background:linear-gradient(#86c77d 0 16px,#5f9c55 16px 20px,#b48256 20px,#9c6b43);padding-top:26px}
+.area.bank .area-header h3,.area.bank .live-number{color:#fffaf0;text-shadow:0 1px 0 #6b4526}
+.area.bank .pv-col{background:#fff8ecd9;border-color:#e9d4b4}
+.area.bank .empty-hint{color:#7a5a3a}
+.area.bank .frame{background:#fff8ec}
+</style>
+<style>
+.pet .piko-avatar{display:none}.piko-stick{width:100%;height:100%;margin:0}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><symbol id="carrot" viewBox="0 0 30 30"><path d="M8 4c2 4 3 6 4 8M13 3c0 4 0 7 1 9M18 5c-2 3-3 5-3 8" stroke="#4f9a5c" stroke-width="2.6" fill="none" stroke-linecap="round"/><path d="M9 12c3-2 8-2 10 0 1 4-2 11-5 16-3-5-6-12-5-16Z" fill="#f08a2e" stroke="#b85d1a" stroke-width="1.3"/><path d="M11 16l3 1M12 21l2 .7" stroke="#b85d1a" stroke-width="1.3" stroke-linecap="round"/></symbol><symbol id="bow" viewBox="0 0 40 24"><path d="M20 12C14 2 3 1 3 8s11 6 17 4Z" fill="#e5679a" stroke="#a83d6b" stroke-width="1.6"/><path d="M20 12c6-10 17-11 17-4s-11 6-17 4Z" fill="#e5679a" stroke="#a83d6b" stroke-width="1.6"/><path d="M18 13l-6 10M22 13l6 10" stroke="#e5679a" stroke-width="3.2" stroke-linecap="round"/><circle cx="20" cy="12" r="3.6" fill="#c94f82" stroke="#a83d6b" stroke-width="1.4"/></symbol></defs></svg>
+<div class="app">
+  <main id="main">
+    <section class="welcome" aria-label="Piko i današnje vježbe">
+      
+      <div class="welcome-copy"><p id="pet-caption">Svaka riješena vježba donosi Piku jednu mrkvicu.</p><div class="progress-row"><div id="carrot-progress" class="carrot-progress" aria-label="Mrkvice za Pika"></div><button id="parent-open" class="button parent-btn" type="button">Za roditelja</button></div></div>
+    </section>
+    <section id="game" class="game" aria-labelledby="problem">
+      <div id="pet" class="pet"><stick-scene scene="piko" play="idle" no-font no-floor zoom="1.2" class="piko-stick"></stick-scene><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 280 210" role="img" aria-labelledby="piko-title piko-desc" class="piko-avatar">
+  <title id="piko-title">Zeko Piko i njegova zdjelica mrkvica</title>
+  <desc id="piko-desc">Veseli zeko s ljubičastim ušima sjedi iza zdjelice s četiri mrkvice.</desc>
+  <ellipse cx="140" cy="191" rx="91" ry="11" fill="#C9E6C5" opacity=".58"/>
+  <path d="M57 186c-6-10-4-14-2-16 5 4 7 8 7 13m155 2c5-12 9-13 12-13-1 6-4 10-9 14" fill="#7EB980"/>
+  <g class="piko-bunny">
+    <circle cx="195" cy="153" r="17" fill="#FFF9F0" stroke="#66556E" stroke-width="2.5"/>
+    <path d="M103 120c-15 15-19 42-12 57 7 16 89 18 98 2 8-14 3-42-13-58Z" fill="#FFF9F0" stroke="#66556E" stroke-width="2.5"/>
+    <ellipse cx="141" cy="158" rx="30" ry="29" fill="#F2E4EF"/>
+    <ellipse cx="103" cy="181" rx="24" ry="12" fill="#FFF9F0" stroke="#66556E" stroke-width="2.5"/>
+    <ellipse cx="178" cy="181" rx="24" ry="12" fill="#FFF9F0" stroke="#66556E" stroke-width="2.5"/>
+    <g class="piko-head">
+      <path d="M108 80C88 49 86 17 102 13c17-3 29 36 29 65Z" fill="#FFF9F0" stroke="#66556E" stroke-width="2.5"/>
+      <path d="M110 66c-9-18-13-39-7-42 6-3 15 23 18 42Z" fill="#D5BCE6"/>
+      <path d="M151 77c1-37 12-67 29-63 17 4 10 42-9 68Z" fill="#FFF9F0" stroke="#66556E" stroke-width="2.5"/>
+      <path d="M160 66c4-24 11-44 17-41 7 4-1 27-10 43Z" fill="#D5BCE6"/>
+      <path d="M87 97c0-27 24-43 54-43s55 16 55 43c0 28-24 44-55 44S87 125 87 97Z" fill="#FFF9F0" stroke="#66556E" stroke-width="2.5"/>
+      <ellipse cx="106" cy="109" rx="12" ry="7" fill="#F2B8BC" opacity=".75"/>
+      <ellipse cx="176" cy="109" rx="12" ry="7" fill="#F2B8BC" opacity=".75"/>
+      <g class="piko-eyes" fill="#3D3554">
+        <ellipse cx="120" cy="93" rx="5" ry="7"/>
+        <ellipse cx="162" cy="93" rx="5" ry="7"/>
+      </g>
+      <g fill="#FFFDF9">
+        <circle cx="121.5" cy="91" r="1.7"/>
+        <circle cx="163.5" cy="91" r="1.7"/>
+      </g>
+      <path d="M135 105q6-5 12 0-2 7-6 7t-6-7" fill="#C586A8"/>
+      <g class="piko-mouth" fill="none" stroke="#66556E" stroke-width="2.2" stroke-linecap="round">
+        <path d="M141 111v4m0 0c-3 5-8 5-11 1m11-1c3 5 8 5 11 1"/>
+      </g>
+      <g fill="none" stroke="#B4A2B5" stroke-width="1.5" stroke-linecap="round">
+        <path d="m106 106-13-3m13 9-13 2m83-8 13-3m-13 9 13 2"/>
+      </g>
+    </g>
+    <path d="M103 140c-8 4-10 12-5 19 4 5 11 7 17 3" fill="#FFF9F0" stroke="#66556E" stroke-width="2.5" stroke-linecap="round"/>
+    <path d="M179 140c8 4 10 12 5 19-4 5-11 7-17 3" fill="#FFF9F0" stroke="#66556E" stroke-width="2.5" stroke-linecap="round"/>
+  </g>
+  <g class="piko-food">
+    <ellipse cx="141" cy="169" rx="43" ry="11" fill="#BDA8D4" stroke="#66556E" stroke-width="2.5"/>
+    <g class="piko-carrot piko-carrot-1" transform="translate(113 150) rotate(-21)">
+      <path d="M0 2C-9-3-10 6-6 16l6 15 6-15C10 6 9-3 0 2" fill="#EC9150" stroke="#AD632F" stroke-width="1.3"/>
+      <path d="M0 3C-10-4-10-12-5-13l5 10c-1-14 5-17 7-13 2 4-1 10-4 15 8-9 12-7 10-3-2 4-7 6-13 7" fill="#71A87C"/>
+      <path d="m-5 10 5 2m1 7 3 1" stroke="#C56E32" stroke-width="1.5" stroke-linecap="round"/>
+    </g>
+    <g class="piko-carrot piko-carrot-2" transform="translate(132 146) rotate(-7)">
+      <path d="M0 2C-9-3-10 6-6 16l6 15 6-15C10 6 9-3 0 2" fill="#F1A05A" stroke="#AD632F" stroke-width="1.3"/>
+      <path d="M0 3C-10-4-10-12-5-13l5 10c-1-14 5-17 7-13 2 4-1 10-4 15 8-9 12-7 10-3-2 4-7 6-13 7" fill="#6EA276"/>
+      <path d="m-5 10 5 2m1 7 3 1" stroke="#C56E32" stroke-width="1.5" stroke-linecap="round"/>
+    </g>
+    <g class="piko-carrot piko-carrot-3" transform="translate(151 146) rotate(8)">
+      <path d="M0 2C-9-3-10 6-6 16l6 15 6-15C10 6 9-3 0 2" fill="#EC9150" stroke="#AD632F" stroke-width="1.3"/>
+      <path d="M0 3C-10-4-10-12-5-13l5 10c-1-14 5-17 7-13 2 4-1 10-4 15 8-9 12-7 10-3-2 4-7 6-13 7" fill="#71A87C"/>
+      <path d="m-5 10 5 2m1 7 3 1" stroke="#C56E32" stroke-width="1.5" stroke-linecap="round"/>
+    </g>
+    <g class="piko-carrot piko-carrot-4" transform="translate(169 151) rotate(23)">
+      <path d="M0 2C-9-3-10 6-6 16l6 15 6-15C10 6 9-3 0 2" fill="#F1A05A" stroke="#AD632F" stroke-width="1.3"/>
+      <path d="M0 3C-10-4-10-12-5-13l5 10c-1-14 5-17 7-13 2 4-1 10-4 15 8-9 12-7 10-3-2 4-7 6-13 7" fill="#6EA276"/>
+      <path d="m-5 10 5 2m1 7 3 1" stroke="#C56E32" stroke-width="1.5" stroke-linecap="round"/>
+    </g>
+    <path d="M98 169c3 20 14 29 43 29s40-9 43-29c-10 8-76 8-86 0Z" fill="#D5C4E8" stroke="#66556E" stroke-width="2.5"/>
+    <path d="M127 181c3-5 9-4 14 1 5-5 11-6 14-1 5 8-14 14-14 14s-19-6-14-14Z" fill="#F6E4DB"/>
+  </g>
+</svg></div>
+      <div class="exercise-top" hidden><span id="exercise-label" class="eyebrow">Vježba 1 od 4</span><span id="mode-label" class="mode-label">Složi i istraži</span></div>
+      <h2 id="problem">Složi 3</h2>
+      <p id="instruction" class="instruction"></p>
+      <div id="memory-panel" class="memory-panel" hidden>
+        <label for="memory-answer">Koji broj dobivaš?</label>
+        <input id="memory-answer" inputmode="numeric" pattern="[0-9]*" autocomplete="off" maxlength="3" aria-label="Tvoj odgovor">
+        <div class="number-pad" id="number-pad" aria-label="Brojke"></div>
+        <button id="show-blocks" class="button secondary">Trebam mrkvice</button>
+      </div>
+      <div id="warmup" class="warmup" hidden></div>
+      <div id="board" class="board"></div>
+      <div id="answer-panel" class="answer-panel" hidden><p id="answer-question" class="answer-question">Koliko je?</p><div id="choices" class="choices"></div><button id="count-btn" class="button secondary" type="button">Prebroji sa mnom</button></div>
+      <div id="result-panel" class="result-panel" hidden aria-live="polite"></div>
+      <div id="feedback" class="feedback" role="status" aria-live="polite">Dodirni mrkvicu ili je dovuci.</div>
+      <div id="demo-controls" class="demo-controls" hidden><span>Piko pokazuje. Zatim je tvoj red.</span><button class="button primary" id="demo-next">Sljedeći korak</button><button class="button quiet" id="demo-exit">Pokušat ću sama</button></div>
+      <div id="task-controls" class="task-controls">
+        <div class="secondary-controls"><button id="undo" class="button quiet">Vrati</button><button id="reset" class="button quiet">Ispočetka</button><button id="line-btn" class="button secondary" type="button" hidden>📏 Crta</button><button id="hint" class="button secondary">Pomoć</button><button id="show-demo" class="button secondary" hidden>Piko, pokaži mi</button></div>
+        <button id="check" class="button primary">Provjeri</button><button id="next" class="button primary" hidden>Sljedeća vježba</button>
+      </div>
+    </section>
+    <section id="day-finish" class="finish" hidden>
+      <span id="finish-mark" class="finish-mark" aria-hidden="true">✦</span><h2 id="finish-title">Deset mrkvica za Pika!</h2><p id="finish-text"></p>
+      <div class="finish-actions"><button id="champ-start" class="button primary champ-btn">★ Šampionski izazov (5)</button><button id="repeat-day" class="button secondary">Ponovi ovaj dan</button><button id="next-day" class="button secondary">Sljedeći dan</button><button id="finish-plan" class="button quiet">Otvori plan</button></div>
+    </section>
+  </main>
+</div>
+<div id="toast" class="toast" role="status" aria-live="polite" hidden></div>
+<dialog id="parent-dialog" aria-labelledby="parent-title">
+  <div class="dialog-top"><div><p class="eyebrow">Za zajedničko igranje</p><h2 id="parent-title">Jedan mali susret svaki dan</h2></div><button id="parent-close" class="button quiet" aria-label="Zatvori roditeljski pregled">Zatvori</button></div>
+  <p>17 susreta po 10 kratkih zadataka, svi s brojevima od 10 do 100, s kratkim zagrijavanjem (3 računa do 20) na početku dana. Od 5. dana svaki dan ima i zadatak „koliko nedostaje” (15 + ? = 22). Prva dva plusa odmah prati isti zadatak kao minus. Ostalih šest zadataka dana je izmiješano, pa plus i njegov minus više nisu jedan do drugoga. Dani su prijedlog redoslijeda, bez rokova; ponovite bilo koji dan i prijeđite dalje kad razumije što radi. Može stati i prije desetog zadatka.</p>
+  <div class="parent-tip"><strong id="focus-title"></strong><p id="parent-tip"></p></div>
+  <div class="settings"><label><input id="memory-enabled" type="checkbox"> Postupno vježbati prisjećanje</label><label><input id="sound-enabled" type="checkbox"> Tihi zvukovi igre</label></div>
+  <p class="small">Prisjećanje se nudi od 7. dana, u zadnjem zadatku dana, tek nakon 3 riješena zadatka iste vrste bez pomoći. Mrkvice su uvijek dostupne.</p>
+  <div class="day-grid" id="day-grid" aria-label="Odaberi dan"></div>
+  <details open><summary>Kako igra uči</summary><ul>
+    <li><b>Mrkvica = 1, mrežica = 10.</b> Mrežica je uvijek 10 istih mrkvica zavezanih zajedno. Ljubičasta znamenka broji mrežice (desetice), narančasta pojedinačne mrkvice (jedinice).</li>
+    <li><b>Kutija od 10</b> ima dva reda po pet. Broj se vidi bez brojanja jedan po jedan: pun gornji red je 5, puna kutija je 10.</li>
+    <li><b>Plus pa minus s istim brojevima.</b> Npr. 5 + 3 = 8, a odmah zatim 8 − 3 = 5. Mrkvice donesene u plusu označene su žuto, a u minusu Piko pojede baš njih. Tako vidi da minus vraća natrag.</li>
+    <li><b>Ona sama kaže broj.</b> Na kraju zadatka bira jedan od tri broja. Ako pogriješi, Piko prebroji s njom mrkvicu po mrkvicu (10, 20, 21, 22…), pa bira ponovno. Mrkvica se ne gubi.</li>
+    <li><b>Zaveži i odveži.</b> Puna kutija → „Spakiraj 10 u mrežicu” (mrežica se zaveže mašnom). Kad nema dovoljno pojedinačnih → „Odveži mrežicu” i mrkvice izađu van. Broj ostaje isti, samo je drukčije složen. Tako se kod 22 − 15 vidi 1 mrežica i 12 mrkvica, bez pamćenja „−1 za kasnije”.</li>
+    <li>Mrkvicu je dovoljno dodirnuti (ide na tanjur ili Piku), ili je dovući prstom ili mišem.</li>
+    <li><b>Šampionski izazov.</b> Nakon 10 zadataka može odabrati još 5 težih, za zlatne zvjezdice i pehar. Nije obavezno.</li>
+    <li><b>Teže i lakše naizmjence.</b> Dan ima 5 parova: teži, lakši, teži, lakši, teži. Nakon težeg para lakši vraća sigurnost, a zatim opet slijedi izazov.</li>
+    <li>„Piko, pokaži mi” vodi korak po korak, a zatim dolazi sličan zadatak koji rješava sama. Nema odbrojavanja ni kazni.</li>
+  </ul></details>
+  <details><summary>Napredak i privatnost</summary><p>Datoteka radi bez interneta. Nema računa, slanja podataka ni unosa imena. Napredak se sprema u ovom pregledniku na ovom uređaju; za prijenos preuzmi i uvezi kopiju.</p><p id="storage-note" class="small"></p><div class="data-actions"><button id="export-progress" class="button secondary">Preuzmi napredak</button><label class="button secondary import-label">Uvezi napredak<input id="import-progress" type="file" accept=".json,application/json"></label><button id="erase-progress" class="button quiet">Obriši napredak</button></div><p id="import-status" role="status"></p></details>
+  <details open><summary>Gdje zapinje</summary><div id="stuck-list"></div></details>
+  <details><summary>Što još pomaže (iz istraživanja)</summary><ul>
+    <li><b>Pitajte učiteljicu kojim postupkom razred računa</b> 22 − 15 (preko desetice, rastavljanjem, na crti). Kod kuće vježbajte isti postupak; dva različita odjednom zbunjuju.</li>
+    <li><b>Pet minuta s pravim stvarima</b> nekoliko puta tjedno: slamke ili štapići u snopovima po 10 s gumicom. Fizičke igre u istraživanjima daju bolji učinak od digitalnih.</li>
+    <li><b>Neka kaže naglas</b> zašto je odvezala ili zavezala mrežicu. Igra je to pita nakon takvog zadatka.</li>
+    <li><b>Računi do 20</b> (7 + 8, 15 − 7) moraju ići bez brojanja na prste. Zagrijavanje na početku dana to pokazuje. Ako zapinje tu, to je prava kočnica.</li>
+    <li><b>Vježba na brzinu tek kasnije</b>, kad je točna i sigurna. Nikad kao ocjena.</li>
+    <li><b>Brojevna crta</b> (gumb „📏 Crta”) pokazuje isti zadatak kao skokove po 10 i po 1.</li>
+    <li>Od 10. dana mrežica je samo pločica „10”: manje slike, više broja. Kad i to ide, uključite „Postupno vježbati prisjećanje”.</li>
+    <li>Ako se ništa ne mijenja nekoliko tjedana, razgovarajte s učiteljicom i stručnom službom škole. Igra ne može reći zašto zapinje.</li>
+  </ul></details>
+  <details><summary>Na čemu se temelji</summary><p>Redoslijed prati pristup „predmet → slika → broj” (CRA), kutiju od 10 za prepoznavanje količine i povezivanje zbrajanja i oduzimanja kao suprotnih radnji. Nije individualna stručna procjena; ako teškoće traju, uskladite pomoć s učiteljicom i školskom stručnom službom.</p></details>
+</dialog>
+<div id="celebration" aria-hidden="true"></div>
+<script>/* stick-scene runtime, (c) 2026 Kamran Ahmed, MIT licence, https://github.com/nilbuild/stick-scene */
+/* stick-scene runtime: the rig (figure, poses, easing, pen), a kit of props, and the <stick-scene> element. No dependencies. */
+(function () {
+  const C = {
+    ink: '#141414', far: '#9a9a9a', muted: '#737373', soft: '#a3a3a3', faint: '#d4d4d4', line: '#ededed', paper: '#ffffff', floor: '#fafafa',
+    butter: '#fde68a', butterHi: '#fcd34d', butterSoft: '#fef3c7', umber: '#78350f', amber: '#b45309',
+    wood: '#ecdfc8', woodDk: '#dccab0', steel: '#e4e6e9', chip: '#f5f5f5',
+    red: '#fbc4c4', redInk: '#c0392b', green: '#c6ebc9', greenInk: '#2f855a', sky: '#eef2f6',
+  };
+  const H = 230, GY = 192, FS = 0.88;
+  const THIGH = 30, SHIN = 30, UARM = 21, FARM = 21;
+  const LIMB = 5, ARM = 4.2, TORSO = 8.5, HEAD_R = 7.8;
+  const TAU = Math.PI * 2;
+  const FONT = (s) => `400 ${s}px 'Balsamiq Sans', 'Comic Sans MS', system-ui, sans-serif`;
+
+  const lerp = (a, b, k) => a + (b - a) * k;
+  const L2 = (a, b, k) => [lerp(a[0], b[0], k), lerp(a[1], b[1], k)];
+  const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
+  const seg = (u, a, b) => clamp((u - a) / (b - a), 0, 1);
+  const E = {
+    lin: (k) => k,
+    soft: (k) => 0.5 - Math.cos(Math.PI * k) / 2,
+    io: (k) => (k < 0.5 ? 2 * k * k : 1 - Math.pow(-2 * k + 2, 2) / 2),
+    in: (k) => k * k,
+    out: (k) => 1 - (1 - k) * (1 - k),
+    out3: (k) => 1 - Math.pow(1 - k, 3),
+    back: (k) => {
+      const m = k * k * (2 - k);
+      return 1 + 2.4 * Math.pow(m - 1, 3) + 1.4 * Math.pow(m - 1, 2);
+    },
+    sm: (k) => k * k * (3 - 2 * k),
+  };
+  const WOB = Array.from({ length: 512 }, (_, i) => Math.sin(i * 0.37) * 0.35 + Math.sin(i * 1.71 + 1) * 0.22);
+  const wob = (x) => {
+    const i = Math.floor(x), f = x - i;
+    const a = WOB[((i % 512) + 512) % 512], b = WOB[(((i + 1) % 512) + 512) % 512];
+    return lerp(a, b, f);
+  };
+  function hash(n) {
+    const s = Math.sin(n * 127.1 + 311.7) * 43758.5453;
+    return s - Math.floor(s);
+  }
+
+  const PK = ['head', 'chest', 'hip', 'fF', 'fB', 'kF', 'kB', 'hF', 'hB'];
+  const BASE = {
+    head: [0, -116], chest: [0, -90], hip: [0, -59],
+    fF: [4, -2.5], fB: [-5, -2.5], kF: [24, -32], kB: [12, -32],
+    hF: [5, -50], hB: [-3, -50], ef: 1, eb: 1,
+  };
+  function P(o, b) {
+    const r = Object.assign({}, b || BASE);
+    for (const k in o) {
+      r[k] = o[k];
+    }
+    return r;
+  }
+  // Hands swing around the shoulder on big moves instead of sliding through the body.
+  function armArc(a, b, ca, cb, k) {
+    const straight = L2(a, b, k);
+    const va = [a[0] - ca[0], a[1] - ca[1]], vb = [b[0] - cb[0], b[1] - cb[1]];
+    const ra = Math.hypot(va[0], va[1]), rb = Math.hypot(vb[0], vb[1]);
+    if (ra < 4 || rb < 4) {
+      return straight;
+    }
+    const aa = Math.atan2(va[1], va[0]);
+    let d = Math.atan2(vb[1], vb[0]) - aa;
+    const raw = Math.abs(d);
+    const side = raw > 3.9 ? clamp((raw - 3.9) / 0.3, 0, 1) : clamp((3.9 - raw) / 0.3, 0, 1);
+    if (raw > 3.9) {
+      d -= Math.sign(d) * Math.PI * 2;
+    }
+    const w = clamp((Math.abs(d) - 0.25) / 0.45, 0, 1) * side;
+    if (w <= 0) {
+      return straight;
+    }
+    const c = L2(ca, cb, k);
+    const ang = aa + d * k, r = lerp(ra, rb, k);
+    const arc = [c[0] + Math.cos(ang) * r, c[1] + Math.sin(ang) * r];
+    return L2(straight, arc, w);
+  }
+  function mix(a, b, k) {
+    if (k <= 0) {
+      return a;
+    }
+    if (k >= 1) {
+      return b;
+    }
+    const r = {};
+    for (const key of PK) {
+      r[key] = L2(a[key], b[key], k);
+    }
+    r.hF = armArc(a.hF, b.hF, a.chest, b.chest, k);
+    r.hB = armArc(a.hB, b.hB, a.chest, b.chest, k);
+    r.ef = lerp(a.ef ?? 1, b.ef ?? 1, k);
+    r.eb = lerp(a.eb ?? 1, b.eb ?? 1, k);
+    r.hang = lerp(a.hang ?? 1, b.hang ?? 1, k);
+    return r;
+  }
+  function seq(t, keys, ease) {
+    const ez = ease || E.soft;
+    if (t <= keys[0][0]) {
+      return keys[0][1];
+    }
+    for (let i = 0; i < keys.length - 1; i++) {
+      const a = keys[i], b = keys[i + 1];
+      if (t < b[0]) {
+        return mix(a[1], b[1], (b[2] || ez)((t - a[0]) / (b[0] - a[0])));
+      }
+    }
+    return keys[keys.length - 1][1];
+  }
+  function nseq(t, keys, ease) {
+    const ez = ease || E.soft;
+    if (t <= keys[0][0]) {
+      return keys[0][1];
+    }
+    for (let i = 0; i < keys.length - 1; i++) {
+      const a = keys[i], b = keys[i + 1];
+      if (t < b[0]) {
+        const k = (b[2] || ez)((t - a[0]) / (b[0] - a[0]));
+        if (Array.isArray(a[1])) {
+          return L2(a[1], b[1], k);
+        }
+        return lerp(a[1], b[1], k);
+      }
+    }
+    return keys[keys.length - 1][1];
+  }
+  function shift(p, dx, dy, keys) {
+    const r = Object.assign({}, p);
+    for (const k of keys || PK) {
+      r[k] = [p[k][0] + dx, p[k][1] + dy];
+    }
+    return r;
+  }
+  const UPPER = ['head', 'chest', 'hF', 'hB'];
+  function breathe(p, t, amt) {
+    const a = Math.sin(t * 2.1) * (amt ?? 0.9);
+    const r = Object.assign({}, p);
+    r.head = [p.head[0], p.head[1] - a];
+    r.chest = [p.chest[0], p.chest[1] - a * 0.8];
+    r.hF = [p.hF[0], p.hF[1] - a * 0.5];
+    r.hB = [p.hB[0], p.hB[1] - a * 0.5];
+    return r;
+  }
+  const STRIDE = 26;
+  function footCycle(ph, lift, stride) {
+    const f = ((ph % 1) + 1) % 1;
+    const STRIDE = 26 * (stride || 1);
+    if (f < 0.5) {
+      return [lerp(STRIDE / 2, -STRIDE / 2, f / 0.5), 0];
+    }
+    // Swing: a Hermite curve whose speed at lift-off and touch-down matches the planted foot, so in the world
+    // the foot leaves and lands at rest instead of jolting. The lift eases in and out the same way.
+    const k = (f - 0.5) / 0.5;
+    const k2 = k * k, k3 = k2 * k;
+    const x = (2 * k3 - 3 * k2 + 1) * (-STRIDE / 2) + (-2 * k3 + 3 * k2) * (STRIDE / 2) - STRIDE * (2 * k3 - 3 * k2 + k);
+    const up = Math.sin(Math.PI * k);
+    return [x, -up * up * lift * 1.25];
+  }
+  function legs(p, ph, amp, o) {
+    const opt = o || {};
+    const lift = opt.lift ?? 8;
+    if (amp <= 0) {
+      return p;
+    }
+    const r = Object.assign({}, p);
+    const a = footCycle(ph, lift, opt.stride), b = footCycle(ph + 0.5, lift, opt.stride);
+    const hx = p.hip[0];
+    const fF = [hx + 3 + a[0], -2.5 + a[1]];
+    const fB = [hx - 2 + b[0], -2.5 + b[1]];
+    r.fF = L2(p.fF, fF, amp);
+    r.fB = L2(p.fB, fB, amp);
+    r.kF = [hx + 24, -32];
+    r.kB = [hx + 22, -32];
+    const bob = (1 - Math.abs(Math.cos(ph * TAU))) * 1.8 * amp;
+    r.hip = [p.hip[0], p.hip[1] - bob + 1.2 * amp];
+    r.chest = [p.chest[0], p.chest[1] - bob + 1 * amp];
+    r.head = [p.head[0], p.head[1] - bob + 1 * amp];
+    if (opt.arms) {
+      const sw = Math.sin(ph * TAU) * 11 * amp;
+      r.hF = [p.chest[0] - sw + 3, p.hF[1]];
+      r.hB = [p.chest[0] + sw + 1, p.hB[1]];
+    }
+    return r;
+  }
+  function walkSeg(u, a, b, x0, x1, s, ease) {
+    const ez = ease || E.soft;
+    const k = ez(seg(u, a, b));
+    const x = lerp(x0, x1, k);
+    const d = Math.abs(x - x0), D = Math.abs(x1 - x0);
+    // A quick walk takes longer strides instead of more steps, so a short, fast crossing reads as a brisk
+    // walk or a jog rather than a scuttle. Stride follows the speed at each moment (short steps while
+    // speeding up and slowing down), and the step phase is summed along the walk so the feet stay planted.
+    // Pass stride to legs().
+    const C = STRIDE * 2 * (s || FS), h = 0.004;
+    const strideAt = (t) => clamp((D * (ez(seg(t + h, a, b)) - ez(seg(t - h, a, b))) / (2 * h)) / 110, 1, 2.2);
+    const t1 = clamp(u, a, b);
+    let ph = 0;
+    if (D > 0 && t1 > a) {
+      const n = 24;
+      let kp = 0;
+      for (let i = 1; i <= n; i++) {
+        const kk = ez(seg(a + (t1 - a) * (i / n), a, b));
+        ph += (D * (kk - kp)) / (C * strideAt(a + (t1 - a) * ((i - 0.5) / n)));
+        kp = kk;
+      }
+    }
+    const stride = strideAt(t1);
+    const amp = Math.min(E.sm(seg(d, 0, 9)), E.sm(seg(D - d, 0, 9)));
+    return { x, ph, amp, k, stride, dir: Math.sign(x1 - x0) };
+  }
+
+  function ik(a, b, l1, l2, hint) {
+    const dx = b[0] - a[0], dy = b[1] - a[1];
+    let d = Math.hypot(dx, dy);
+    const base = Math.atan2(dy, dx);
+    // Soft limit near full extension: a straight limb's joint would otherwise race across the last few units
+    // of reach in a frame or two (the knee "snap" when a step lands). Past 96% it eases in instead.
+    const L = l1 + l2, soft = L * 0.96;
+    if (d > soft) {
+      d = soft + (L - soft) * (1 - Math.exp(-(d - soft) / (L - soft)));
+    }
+    d = Math.max(Math.abs(l1 - l2) + 0.01, Math.min(L - 0.001, d));
+    const c = clamp((l1 * l1 + d * d - l2 * l2) / (2 * l1 * d), -1, 1);
+    const ang = Math.acos(c);
+    const j1 = [a[0] + l1 * Math.cos(base + ang), a[1] + l1 * Math.sin(base + ang)];
+    const j2 = [a[0] + l1 * Math.cos(base - ang), a[1] + l1 * Math.sin(base - ang)];
+    // Pick the bend on the hint's side of the limb line. Comparing distances to the hint flips sides
+    // when the limb is nearly straight and both answers sit close to it.
+    const side = dx * (hint[1] - a[1]) - dy * (hint[0] - a[0]);
+    const s1 = dx * (j1[1] - a[1]) - dy * (j1[0] - a[0]);
+    return side === 0 || Math.sign(s1) === Math.sign(side) ? j1 : j2;
+  }
+  function reach(a, b, max) {
+    const dx = b[0] - a[0], dy = b[1] - a[1];
+    const d = Math.hypot(dx, dy);
+    if (d <= max) {
+      return b;
+    }
+    return [a[0] + (dx / d) * max, a[1] + (dy / d) * max];
+  }
+  function elbowHint(sh, hand, flip) {
+    const f = flip ?? 1;
+    const dx = hand[0] - sh[0], dy = hand[1] - sh[1];
+    return [(sh[0] + hand[0]) / 2 - dy * 0.6 * f, (sh[1] + hand[1]) / 2 + dx * 0.6 * f];
+  }
+  // A raised near arm that would cross the face is angled forward just enough to clear the head.
+  // Hands that stop at the face (a sip, a chin scratch) are left alone.
+  function clearHead(sh, hand, hc) {
+    const vx = hand[0] - sh[0], vy = hand[1] - sh[1];
+    const L = Math.hypot(vx, vy);
+    const wx = hc[0] - sh[0], wy = hc[1] - sh[1];
+    const Lw = Math.hypot(wx, wy);
+    const need = HEAD_R + 3;
+    if (L < 1 || Lw <= need) {
+      return hand;
+    }
+    const along = (vx * wx + vy * wy) / L;
+    const past = clamp((L - along - 2) / 8, 0, 1);
+    if (along <= 0 || past <= 0) {
+      return hand;
+    }
+    const th = Math.atan2(wy, wx), half = Math.asin(need / Lw);
+    let d = Math.atan2(vy, vx) - th;
+    while (d > Math.PI) {
+      d -= Math.PI * 2;
+    }
+    while (d < -Math.PI) {
+      d += Math.PI * 2;
+    }
+    if (d >= half || d <= -half) {
+      return hand;
+    }
+    const a = th + lerp(d, half, past * E.sm(clamp((d + half) / half, 0, 1)));
+    return [sh[0] + Math.cos(a) * L, sh[1] + Math.sin(a) * L];
+  }
+  // A back hand that rests low under the shoulder hangs from a nearly straight arm, the way a relaxed arm does.
+  // Without this, a resting hand placed a little high bunches the arm and pushes the elbow out behind.
+  // Hands reaching forward, up or out (typing, holding, pointing) are left alone; the blend is smooth.
+  function relax(sh, t, amount) {
+    const dx = t[0] - sh[0], dy = t[1] - sh[1];
+    const d = Math.hypot(dx, dy);
+    const want = (UARM + FARM) * 0.96;
+    if (dy <= 0 || d < 1 || d >= want) {
+      return t;
+    }
+    const w = E.sm(clamp((dy / d - 0.8) / 0.18, 0, 1)) * clamp(amount ?? 1, 0, 1);
+    if (w <= 0) {
+      return t;
+    }
+    const nd = lerp(d, want, w);
+    return [sh[0] + (dx / d) * nd, sh[1] + (dy / d) * nd];
+  }
+  // Elbows always bend the way a real one does: the forearm folds toward the front of the body.
+  // ef/eb only control straightness now: 1 is a natural bend, 0 is a straight arm. A negative value used to
+  // flip the elbow backwards, which no real arm can do, so it is treated like its positive size.
+  function elbow(sh, hand, l1, l2, flip) {
+    const f = flip ?? 1;
+    const j = ik(sh, hand, l1, l2, elbowHint(sh, hand, 1));
+    const m = Math.min(1, Math.abs(f));
+    if (m >= 1) {
+      return j;
+    }
+    const dx = hand[0] - sh[0], dy = hand[1] - sh[1];
+    const d = Math.hypot(dx, dy) || 1;
+    const line = [sh[0] + (dx / d) * l1, sh[1] + (dy / d) * l1];
+    return L2(line, j, E.sm(m));
+  }
+
+  function strokePath(g, pts, w, col) {
+    g.strokeStyle = col;
+    g.lineWidth = w;
+    g.lineCap = 'round';
+    g.lineJoin = 'round';
+    g.beginPath();
+    g.moveTo(pts[0][0], pts[0][1]);
+    for (let i = 1; i < pts.length; i++) {
+      g.lineTo(pts[i][0], pts[i][1]);
+    }
+    g.stroke();
+  }
+  function hatShape(g) {
+    g.beginPath();
+    g.moveTo(-6.5, 0);
+    g.quadraticCurveTo(-6.6, -6.5, -4.6, -7.4);
+    g.quadraticCurveTo(0, -8.6, 4.6, -7.4);
+    g.quadraticCurveTo(6.6, -6.5, 6.5, 0);
+    g.closePath();
+    inkFill(g, C.paper, 1.4);
+    g.beginPath();
+    g.moveTo(-11, 2.4);
+    g.quadraticCurveTo(-6, -1.2, 0, -0.8);
+    g.quadraticCurveTo(7, -1.2, 13, 2.2);
+    g.quadraticCurveTo(7, 1.6, 0, 1.8);
+    g.quadraticCurveTo(-6, 1.6, -11, 2.4);
+    g.closePath();
+    inkFill(g, C.paper, 1.4);
+    g.strokeStyle = C.ink;
+    g.lineWidth = 2.2;
+    g.lineCap = 'butt';
+    g.beginPath();
+    g.moveTo(-6.3, -2.4);
+    g.lineTo(6.3, -2.4);
+    g.stroke();
+    g.lineCap = 'round';
+  }
+
+  function wave(p, k, t) {
+    if (!k) {
+      return p;
+    }
+    const r = Object.assign({}, p);
+    const hx = p.chest[0] + 13 + Math.sin(t * 12) * 6;
+    r.hF = armArc(p.hF, [hx, p.chest[1] - 40], p.chest, p.chest, k);
+    r.ef = lerp(p.ef ?? 1, 1, k);
+    r.head = L2(p.head, [p.chest[0] + 4, p.chest[1] - 26], k * 0.7);
+    return r;
+  }
+
+  // Draws a stick figure in local pose space at world (x, y). Returns joints in world space.
+  function fig(g, pose, x, y, o) {
+    const opt = o || {};
+    const s = opt.s ?? FS, sx = opt.sx ?? 1;
+    const p = wave(pose, opt.wave || 0, opt.wt || 0);
+    const W = (q) => [x + q[0] * s * sx, y + q[1] * s];
+    if (opt.shadow !== false) {
+      const fy = opt.floor ?? y;
+      const mx = (p.fF[0] + p.fB[0]) / 2, low = Math.min(-p.fF[1], -p.fB[1]);
+      const k = clamp(1 - (low - 2.5) / 40, 0.2, 1);
+      g.fillStyle = `rgba(0,0,0,${(0.11 * k * (opt.alpha ?? 1)).toFixed(3)})`;
+      g.beginPath();
+      g.ellipse(x + mx * s * sx, fy + 1.2, (12 + Math.abs(p.fF[0] - p.fB[0]) * 0.45) * s * k, 2.4 * s, 0, 0, TAU);
+      g.fill();
+    }
+    g.save();
+    g.translate(x, y);
+    g.scale(s * sx, s);
+    if (opt.alpha != null && opt.alpha < 1) {
+      g.globalAlpha *= opt.alpha;
+    }
+    const ink = opt.ink || C.ink, far = opt.far || C.far;
+    const vx = p.chest[0] - p.hip[0], vy = p.chest[1] - p.hip[1];
+    const sl = Math.hypot(vx, vy) || 1;
+    const u = [vx / sl, vy / sl];
+    const sh = [p.chest[0] - u[0], p.chest[1] - u[1]];
+    const kF = ik(p.hip, p.fF, THIGH, SHIN, p.kF);
+    const kB = ik(p.hip, p.fB, THIGH, SHIN, p.kB);
+    const hd = [p.head[0] - p.chest[0], p.head[1] - p.chest[1]];
+    const hl = Math.hypot(hd[0], hd[1]) || 1;
+    const hc = [p.chest[0] + (hd[0] / hl) * 20.5, p.chest[1] + (hd[1] / hl) * 20.5];
+    // Only the far (back) arm relaxes: that is the arm that idles, and the near hand is the one doing
+    // precise work under the shoulder (cutting, pressing, holding), which must land exactly. Set
+    // hang: 0 on a pose when the back hand works under the shoulder too (it blends like ef/eb).
+    const handF = clearHead(sh, reach(sh, p.hF, UARM + FARM), hc);
+    const handB = reach(sh, relax(sh, p.hB, p.hang), UARM + FARM);
+    const eF = elbow(sh, handF, UARM, FARM, p.ef);
+    const eB = elbow(sh, handB, UARM, FARM, p.eb);
+    const J = { sh, handF, handB, eF, eB, kF, kB, hc, hip: p.hip, chest: p.chest, fF: p.fF, fB: p.fB, hd: [hd[0] / hl, hd[1] / hl], s, sx, x, y, W };
+    if (opt.behind) {
+      opt.behind(g, J);
+    }
+    strokePath(g, [sh, eB, handB], ARM, far);
+    if (opt.mid) {
+      opt.mid(g, J);
+    }
+    strokePath(g, [p.hip, kB, p.fB], LIMB, far);
+    strokePath(g, [[p.hip[0] + u[0], p.hip[1] + u[1]], [p.chest[0] + u[0] * 0.5, p.chest[1] + u[1] * 0.5]], TORSO, ink);
+    if (opt.bot) {
+      botChest(g, p.hip, p.chest, opt.bot, ink);
+    }
+    strokePath(g, [p.hip, kF, p.fF], LIMB, ink);
+    if (opt.bot) {
+      botHead(g, hc, hd, opt.bot, ink);
+    } else {
+      g.fillStyle = ink;
+      g.beginPath();
+      g.arc(hc[0], hc[1], HEAD_R, 0, TAU);
+      g.fill();
+    }
+    if (opt.hat && !opt.hatInHand) {
+      const ang = Math.atan2(hd[1], hd[0]) + Math.PI / 2;
+      const L = HEAD_R - 2.6 + (opt.hatLift || 0);
+      g.save();
+      g.translate(hc[0] + (hd[0] / hl) * L, hc[1] + (hd[1] / hl) * L);
+      g.rotate(ang * 0.85 + (opt.hatRot || 0));
+      hatShape(g);
+      g.restore();
+    }
+    if (opt.held) {
+      opt.held(g, J);
+    }
+    strokePath(g, [sh, eF, handF], ARM, ink);
+    if (opt.hat && opt.hatInHand) {
+      g.save();
+      g.translate(handF[0], handF[1] - 3);
+      g.rotate(opt.hatRot || 0);
+      hatShape(g);
+      g.restore();
+    }
+    if (opt.front) {
+      opt.front(g, J);
+    }
+    g.restore();
+    J.w = { handF: W(handF), handB: W(handB), head: W(hc), sh: W(sh), hip: W(p.hip), chest: W(p.chest), fF: W(p.fF), fB: W(p.fB), eF: W(eF), eB: W(eB) };
+    J.ink = ink;
+    // Figures have no face, so this marks where a mouth would be: the front of the head, a little below its centre.
+    J.mouth = W([hc[0] - (hd[1] / hl) * 6 - (hd[0] / hl) * 3, hc[1] + (hd[0] / hl) * 6 - (hd[1] / hl) * 3]);
+    return J;
+  }
+  // Arrows are drawn by hand, like koboyo.com: an open chevron head with softly curved barbs and a round nose,
+  // never a filled triangle. arrowHead draws just the head at tip, pointing along angle (radians).
+  function arrowHead(g, tip, angle, len, lw, col) {
+    const L = len ?? 7, HA = 0.58, NOSE = 0.15, EASE = 0.16;
+    const nx = -Math.sin(angle), ny = Math.cos(angle);
+    const end = (side) => [tip[0] - L * Math.cos(angle + HA * side), tip[1] - L * Math.sin(angle + HA * side)];
+    const ease = (e) => [e[0] + (tip[0] - e[0]) * EASE, e[1] + (tip[1] - e[1]) * EASE];
+    const nose = (e) => {
+      const side = Math.sign((e[0] - tip[0]) * nx + (e[1] - tip[1]) * ny);
+      return [tip[0] + nx * side * L * NOSE, tip[1] + ny * side * L * NOSE];
+    };
+    const a = end(-1), b = end(1), ca = ease(a), cb = ease(b), na = nose(a), nb = nose(b);
+    g.save();
+    g.strokeStyle = col || C.ink;
+    g.lineWidth = lw ?? 1.8;
+    g.lineCap = 'round';
+    g.lineJoin = 'round';
+    g.beginPath();
+    g.moveTo(a[0], a[1]);
+    g.bezierCurveTo(ca[0], ca[1], na[0], na[1], tip[0], tip[1]);
+    g.bezierCurveTo(nb[0], nb[1], cb[0], cb[1], b[0], b[1]);
+    g.stroke();
+    g.restore();
+  }
+  // A hand-drawn arrow through points (2 for straight, more for a bend), with the head at the last point.
+  // o: { lw, col, head (length), k (0..1 draws it on progressively) }
+  function arrow(g, pts, o) {
+    const opt = o || {};
+    const k = opt.k ?? 1;
+    if (k <= 0) {
+      return;
+    }
+    const path = partial(pts, k);
+    const lw = opt.lw ?? 1.8;
+    strokePath(g, path, lw, opt.col || C.ink);
+    const p1 = path[path.length - 1], p0 = path[path.length - 2] || pts[0];
+    arrowHead(g, p1, Math.atan2(p1[1] - p0[1], p1[0] - p0[0]), opt.head ?? 4 + lw * 1.6, lw, opt.col);
+  }
+  // A circular arrow (rotate, undo, refresh) around cx, cy from angle a0 to a1; the head points along the turn.
+  function arcArrow(g, cx, cy, r, a0, a1, o) {
+    const opt = o || {};
+    const lw = opt.lw ?? 1.8;
+    const n = 18, pts = [];
+    for (let i = 0; i <= n; i++) {
+      const a = a0 + (a1 - a0) * (i / n);
+      pts.push([cx + Math.cos(a) * r, cy + Math.sin(a) * r]);
+    }
+    strokePath(g, pts, lw, opt.col || C.ink);
+    const dir = Math.sign(a1 - a0) || 1;
+    const tip = pts[n];
+    arrowHead(g, tip, a1 + dir * Math.PI / 2 - dir * 0.18, opt.head ?? 4 + lw * 1.6, lw, opt.col);
+  }
+  // Redraw the near arm on top, after a prop the hand is holding or gripping, so the hand stays in front of it.
+  // Use it when the prop is drawn after fig() in world space (a card, a lever knob, a crank).
+  function frontArm(g, J) {
+    strokePath(g, [J.w.sh, J.w.eF, J.w.handF], ARM * J.s, J.ink || C.ink);
+  }
+  // A robot: rounded head with a dark visor, glowing eyes, ear bolts, an antenna bulb and a chest light.
+  // o: { col, dark, screen, eye (a dark col gets a white visor and ink eyes by default), glow (0..1, lights the antenna and chest), blink, happy }
+  function isDark(hex) {
+    const m = /^#?([0-9a-f]{6})$/i.exec(hex || '');
+    if (!m) {
+      return false;
+    }
+    const n = parseInt(m[1], 16);
+    return ((n >> 16) & 255) * 0.299 + ((n >> 8) & 255) * 0.587 + (n & 255) * 0.114 < 110;
+  }
+  function botHead(g, hc, hd, o, ink) {
+    const col = o.col || ink, dark = o.dark || C.ink;
+    const inkHead = isDark(col);
+    const tilt = (Math.atan2(hd[1], hd[0]) + Math.PI / 2) * 0.6;
+    const glow = o.glow || 0;
+    g.save();
+    g.translate(hc[0], hc[1]);
+    g.rotate(tilt);
+    ln(g, 0, -10, 0, -16, 1.6, dark);
+    if (glow > 0) {
+      g.save();
+      g.globalAlpha *= glow * 0.45;
+      circle(g, 0, -17.5, 6.5);
+      g.fillStyle = C.butterHi;
+      g.fill();
+      g.restore();
+    }
+    circle(g, 0, -17.5, 2.7);
+    inkFill(g, glow > 0.3 ? C.butterHi : col, 1.2, dark);
+    rr(g, -12.6, -4, 3.4, 8, 1.4);
+    inkFill(g, dark, 1, dark);
+    rr(g, 9.2, -4, 3.4, 8, 1.4);
+    inkFill(g, dark, 1, dark);
+    rr(g, -10, -10.5, 20, 19, 5.5);
+    inkFill(g, col, 1.5, dark);
+    rr(g, -6, -5.5, 14.5, 9.5, 3.2);
+    inkFill(g, o.screen || (inkHead ? C.paper : '#262626'), 1.1, dark);
+    const eye = o.eye || (inkHead ? C.ink : '#c9f4ff');
+    g.strokeStyle = eye;
+    g.fillStyle = eye;
+    g.lineCap = 'round';
+    for (const ex of [-1.6, 4.4]) {
+      if (o.blink) {
+        ln(g, ex - 1.4, -0.7, ex + 1.4, -0.7, 1.2, eye);
+      } else if (o.happy) {
+        g.beginPath();
+        g.arc(ex, 0.3, 1.7, Math.PI * 1.1, Math.PI * 1.9);
+        g.lineWidth = 1.3;
+        g.stroke();
+      } else {
+        rr(g, ex - 1.2, -2.4, 2.4, 3.6, 1.2);
+        g.fill();
+      }
+    }
+    g.restore();
+  }
+  function botChest(g, hip, chest, o, ink) {
+    const dark = o.dark || C.ink;
+    const m = [lerp(hip[0], chest[0], 0.6), lerp(hip[1], chest[1], 0.6)];
+    g.save();
+    g.translate(m[0], m[1]);
+    g.rotate(Math.atan2(chest[1] - hip[1], chest[0] - hip[0]) + Math.PI / 2);
+    rr(g, -3.4, -4.6, 6.8, 9.2, 1.8);
+    inkFill(g, C.paper, 1, dark);
+    circle(g, 0, -0.6, 1.5);
+    g.fillStyle = (o.glow || 0) > 0.3 ? C.butterHi : o.col || ink;
+    g.fill();
+    g.restore();
+  }
+  function toLocal(pt, x, y, s, sx) {
+    const ss = s ?? FS, xx = sx ?? 1;
+    return [(pt[0] - x) / (ss * xx), (pt[1] - y) / ss];
+  }
+
+  function inkFill(g, fill, lw, col) {
+    if (fill) {
+      g.fillStyle = fill;
+      g.fill();
+    }
+    g.lineWidth = lw ?? 1.5;
+    g.strokeStyle = col || C.ink;
+    g.lineJoin = 'round';
+    g.lineCap = 'round';
+    g.stroke();
+  }
+  function rr(g, x, y, w, h, r) {
+    const rad = Math.max(0, Math.min(r, Math.abs(w) / 2, Math.abs(h) / 2));
+    g.beginPath();
+    g.moveTo(x + rad, y);
+    g.arcTo(x + w, y, x + w, y + h, rad);
+    g.arcTo(x + w, y + h, x, y + h, rad);
+    g.arcTo(x, y + h, x, y, rad);
+    g.arcTo(x, y, x + w, y, rad);
+    g.closePath();
+  }
+  function ln(g, x0, y0, x1, y1, lw, col) {
+    g.strokeStyle = col || C.ink;
+    g.lineWidth = lw ?? 1.5;
+    g.lineCap = 'round';
+    g.beginPath();
+    g.moveTo(x0, y0);
+    g.lineTo(x1, y1);
+    g.stroke();
+  }
+  function poly(g, pts, close) {
+    g.beginPath();
+    g.moveTo(pts[0][0], pts[0][1]);
+    for (let i = 1; i < pts.length; i++) {
+      g.lineTo(pts[i][0], pts[i][1]);
+    }
+    if (close) {
+      g.closePath();
+    }
+  }
+  function circle(g, x, y, r) {
+    g.beginPath();
+    g.arc(x, y, Math.max(0.01, r), 0, TAU);
+  }
+  function wline(g, pts, lw, col, amp, seed) {
+    g.strokeStyle = col || C.ink;
+    g.lineWidth = lw ?? 1.5;
+    g.lineCap = 'round';
+    g.lineJoin = 'round';
+    g.beginPath();
+    let first = true;
+    const a = amp ?? 0.5, sd = seed || 0;
+    for (let i = 0; i < pts.length - 1; i++) {
+      const p0 = pts[i], p1 = pts[i + 1];
+      const L = Math.hypot(p1[0] - p0[0], p1[1] - p0[1]);
+      const n = Math.max(1, Math.ceil(L / 5));
+      const nx = -(p1[1] - p0[1]) / (L || 1), ny = (p1[0] - p0[0]) / (L || 1);
+      for (let j = 0; j <= n; j++) {
+        if (j === 0 && !first) {
+          continue;
+        }
+        const k = j / n;
+        const w = wob(sd + (i * 7 + j) * 0.9) * a * Math.sin(Math.PI * k);
+        const px = lerp(p0[0], p1[0], k) + nx * w, py = lerp(p0[1], p1[1], k) + ny * w;
+        if (first) {
+          g.moveTo(px, py);
+          first = false;
+        } else {
+          g.lineTo(px, py);
+        }
+      }
+    }
+    g.stroke();
+  }
+  function text(g, s, x, y, size, col, align, base) {
+    g.font = FONT(size);
+    g.fillStyle = col || C.ink;
+    g.textAlign = align || 'center';
+    g.textBaseline = base || 'alphabetic';
+    g.fillText(s, x, y);
+  }
+  function partial(pts, k) {
+    if (k >= 1) {
+      return pts;
+    }
+    let total = 0;
+    const lens = [];
+    for (let i = 0; i < pts.length - 1; i++) {
+      const l = Math.hypot(pts[i + 1][0] - pts[i][0], pts[i + 1][1] - pts[i][1]);
+      lens.push(l);
+      total += l;
+    }
+    let want = total * Math.max(0, k);
+    const out = [pts[0]];
+    for (let i = 0; i < lens.length; i++) {
+      if (want >= lens[i]) {
+        out.push(pts[i + 1]);
+        want -= lens[i];
+        continue;
+      }
+      out.push(L2(pts[i], pts[i + 1], lens[i] ? want / lens[i] : 0));
+      break;
+    }
+    return out;
+  }
+  function plen(pts) {
+    let t = 0;
+    for (let i = 0; i < pts.length - 1; i++) {
+      t += Math.hypot(pts[i + 1][0] - pts[i][0], pts[i + 1][1] - pts[i][1]);
+    }
+    return t;
+  }
+  function tip(pts) {
+    return pts[pts.length - 1];
+  }
+  function star(g, x, y, r, n, inner) {
+    g.beginPath();
+    const N = n || 5;
+    for (let i = 0; i < N * 2; i++) {
+      const rad = i % 2 ? r * (inner ?? 0.45) : r;
+      const a = -Math.PI / 2 + (i * Math.PI) / N;
+      const px = x + Math.cos(a) * rad, py = y + Math.sin(a) * rad;
+      if (i === 0) {
+        g.moveTo(px, py);
+      } else {
+        g.lineTo(px, py);
+      }
+    }
+    g.closePath();
+  }
+  function arcPt(a, b, h, k) {
+    const x = lerp(a[0], b[0], k);
+    const y = lerp(a[1], b[1], k) - Math.sin(Math.PI * k) * h;
+    return [x, y];
+  }
+  function sparks(g, x, y, k, r, n, col) {
+    if (k <= 0 || k >= 1) {
+      return;
+    }
+    const N = n || 5;
+    g.save();
+    g.globalAlpha *= 1 - k;
+    for (let i = 0; i < N; i++) {
+      const a = -Math.PI / 2 + (i - (N - 1) / 2) * 0.55;
+      const r0 = r * (0.6 + k * 0.6), r1 = r * (0.95 + k * 0.9);
+      ln(g, x + Math.cos(a) * r0, y + Math.sin(a) * r0, x + Math.cos(a) * r1, y + Math.sin(a) * r1, 1.3, col || C.ink);
+    }
+    g.restore();
+  }
+
+  const NULLG = new Proxy({}, { get: (t, k) => (k === 'globalAlpha' ? 1 : () => {}), set: () => true });
+
+  window.RIG = {
+    NULLG,
+    C, H, GY, FS, TAU, FONT, BASE, PK, E, WOB,
+    lerp, L2, clamp, seg, wob, hash,
+    P, mix, seq, nseq, shift, breathe, legs, walkSeg, footCycle, UPPER, STRIDE,
+    ik, reach, fig, frontArm, arrow, arrowHead, arcArrow, toLocal, wave, hatShape,
+    inkFill, rr, ln, poly, circle, wline, text, partial, plen, tip, star, arcPt, sparks, strokePath,
+  };
+})();
+
+// ---------------------------------------------------------------- kit: shared prop and timing helpers
+(function () {
+  const R = window.RIG;
+  const { C, E, FS, STRIDE, TAU, FONT, toLocal, seg, clamp, lerp, hash, partial, strokePath, inkFill, rr, ln, circle, text, arcPt } = R;
+
+  const inWorld = (g, J, fn) => {
+    g.save();
+    g.scale(1 / (J.s * J.sx), 1 / J.s);
+    g.translate(-J.x, -J.y);
+    fn();
+    g.restore();
+  };
+  // Idle gestures (pulse) fade back in after an action ends, so the pose never jumps.
+  let settle = 1;
+  const setSettle = (v) => {
+    settle = v;
+  };
+  const pulse = (t, per, at, len, edge) => {
+    const l = ((t % per) + per) % per;
+    const e = edge ?? 0.25;
+    return settle * E.soft(seg(l, at, at + len * e)) * (1 - E.soft(seg(l, at + len * (1 - e), at + len)));
+  };
+  const lp = (pt, x, y, sx) => toLocal(pt, x, y, FS, sx);
+  const sxv = (v) => (v < 0 ? -1 : 1);
+  const tri = (x) => 1 - Math.abs((((x % 2) + 2) % 2) - 1);
+  const tw = (g, s, size) => {
+    g.font = FONT(size || 9);
+    return g.measureText(s).width;
+  };
+  const typed = (s, k) => s.slice(0, Math.floor(s.length * clamp(k, 0, 1) + 1e-4));
+  const still = (x) => ({ x, ph: 0, amp: 0 });
+  function gait(xf, T, sx) {
+    const x = xf(T);
+    const v = (xf(T + 0.04) - xf(T - 0.04)) / 0.08;
+    return { x, ph: (x * (sx || 1)) / (STRIDE * 2 * FS), amp: clamp(Math.abs(v) / 40, 0, 1) };
+  }
+  function toward(from, to, back) {
+    const dx = to[0] - from[0], dy = to[1] - from[1], d = Math.hypot(dx, dy) || 1;
+    return [to[0] - (dx / d) * back, to[1] - (dy / d) * back];
+  }
+  function pill(g, cx, cy, label, fill, ink, size) {
+    const s = size || 9;
+    const w = tw(g, label, s) + 12, h = s + 8;
+    rr(g, cx - w / 2, cy - h / 2, w, h, h / 2);
+    inkFill(g, fill || C.paper, 1.2, ink || C.ink);
+    text(g, label, cx, cy + s * 0.34, s, ink || C.ink);
+    return w;
+  }
+  function pole(g, a, b, lw) {
+    const w = lw || 4.2;
+    const dx = b[0] - a[0], dy = b[1] - a[1], d = Math.hypot(dx, dy) || 1;
+    const ux = dx / d, uy = dy / d;
+    ln(g, a[0], a[1], b[0], b[1], w, C.ink);
+    ln(g, a[0] + ux * 0.8, a[1] + uy * 0.8, b[0] - ux * 0.8, b[1] - uy * 0.8, w - 2.2, C.wood);
+  }
+  function tick(g, x, y, k, s, col) {
+    if (k <= 0) {
+      return;
+    }
+    const z = s || 1;
+    strokePath(g, partial([[x - 5 * z, y], [x - 1.5 * z, y + 3.5 * z], [x + 6 * z, y - 5 * z]], k), 2.2 * Math.min(1.4, z), col || C.greenInk);
+  }
+  function tickBadge(g, x, y, k, r, fill, ink) {
+    if (k <= 0) {
+      return;
+    }
+    const rad = r || 8;
+    const s = E.back(clamp(k * 1.6, 0, 1));
+    g.save();
+    g.translate(x, y);
+    g.scale(s, s);
+    circle(g, 0, 0, rad);
+    inkFill(g, fill || C.green, 1.3, ink || C.greenInk);
+    strokePath(g, partial([[-rad * 0.45, 0], [-rad * 0.1, rad * 0.38], [rad * 0.5, -rad * 0.38]], clamp(k * 2 - 0.4, 0.01, 1)), 1.8, ink || C.greenInk);
+    g.restore();
+  }
+  function win(g, x, y, w, h, title, fill) {
+    rr(g, x, y, w, h, 4);
+    inkFill(g, fill || C.paper, 1.6);
+    ln(g, x, y + 13, x + w, y + 13, 1.2);
+    for (let i = 0; i < 3; i++) {
+      circle(g, x + 7 + i * 6, y + 6.5, 1.8);
+      inkFill(g, i === 0 ? C.butter : C.paper, 0.9);
+    }
+    if (title) {
+      text(g, title, x + w / 2 + 8, y + 10, 8.5, C.muted);
+    }
+  }
+  function term(g, x, y, w, h, title) {
+    rr(g, x, y, w, h, 4);
+    inkFill(g, '#2b2b2b', 1.6);
+    ln(g, x, y + 13, x + w, y + 13, 1, '#4a4a4a');
+    for (let i = 0; i < 3; i++) {
+      circle(g, x + 7 + i * 6, y + 6.5, 1.8);
+      g.fillStyle = ['#e58f8f', C.butterHi, '#8fd19e'][i];
+      g.fill();
+    }
+    if (title) {
+      text(g, title, x + w / 2 + 8, y + 10, 8.5, '#a3a3a3');
+    }
+  }
+  function stand(g, x0, x1, yb, sp) {
+    ln(g, x0, yb, x0 - (sp ?? 6), 0, 2.2);
+    ln(g, x1, yb, x1 + (sp ?? 6), 0, 2.2);
+  }
+  function words(g, x, y, w, seed, col, lw) {
+    let cx = x, i = 0;
+    while (cx < x + w - 3) {
+      const ww = Math.min(x + w - cx, 7 + hash(seed + i * 3.1) * 15);
+      ln(g, cx, y, cx + ww, y, lw ?? 2, col || '#cfcfcf');
+      cx += ww + 4;
+      i++;
+    }
+  }
+  function held(g, J, fn) {
+    inWorld(g, J, () => fn(J.W(J.handF), J.W(J.handB)));
+  }
+  function floatText(g, s, x, y, k, col, size) {
+    if (k <= 0 || k >= 1) {
+      return;
+    }
+    g.save();
+    g.globalAlpha *= Math.sin(Math.PI * k);
+    text(g, s, x, y - k * 16, size || 10, col || C.ink);
+    g.restore();
+  }
+  // Speech bubble whose tail tip points down at (x + tail, y + 7). The body stays centred on x; the tail
+  // base is kept inside the rounded body and the tip leans out toward the speaker, so it never detaches.
+  function bubble(g, x, y, s, k, o) {
+    if (k <= 0) {
+      return;
+    }
+    const opt = o || {};
+    const size = opt.size || 9;
+    const w = tw(g, s, size) + 18, h = size + 12, r = Math.min(h / 2, 8);
+    const z = E.back(clamp(k, 0, 1));
+    const want = opt.tail ?? -w / 4;
+    const lim = Math.max(0, w / 2 - r - 4);
+    const base = clamp(want, -lim, lim);
+    const tip = clamp(want, -w / 2 - 2, w / 2 + 2) + (want >= 0 ? 2 : -2) * (Math.abs(want) <= lim ? 1 : 0);
+    g.save();
+    g.translate(x, y);
+    g.scale(z, z);
+    g.beginPath();
+    g.moveTo(-w / 2 + r, -h);
+    g.lineTo(w / 2 - r, -h);
+    g.arcTo(w / 2, -h, w / 2, -h + r, r);
+    g.lineTo(w / 2, -r);
+    g.arcTo(w / 2, 0, w / 2 - r, 0, r);
+    g.lineTo(base + 4, 0);
+    g.lineTo(tip, 7);
+    g.lineTo(base - 4, 0);
+    g.lineTo(-w / 2 + r, 0);
+    g.arcTo(-w / 2, 0, -w / 2, -r, r);
+    g.lineTo(-w / 2, -h + r);
+    g.arcTo(-w / 2, -h, -w / 2 + r, -h, r);
+    g.closePath();
+    g.save();
+    g.translate(1.6, 1.8);
+    g.fillStyle = 'rgba(20,20,20,0.12)';
+    g.fill();
+    g.restore();
+    inkFill(g, opt.fill || C.paper, 1.4, opt.stroke || C.ink);
+    text(g, s, 0, -h / 2 + size * 0.36, size, opt.ink || C.ink);
+    g.restore();
+  }
+  function plane(g, a, b, k, h, size) {
+    if (k <= 0 || k >= 1) {
+      return;
+    }
+    const p = arcPt(a, b, h ?? 40, k);
+    const q = arcPt(a, b, h ?? 40, Math.min(1, k + 0.02));
+    const ang = Math.atan2(q[1] - p[1], q[0] - p[0]);
+    const s = size || 1;
+    g.save();
+    g.translate(p[0], p[1]);
+    g.rotate(ang);
+    g.scale(s, s);
+    g.beginPath();
+    g.moveTo(9, 0);
+    g.lineTo(-7, -6);
+    g.lineTo(-3, 0);
+    g.lineTo(-7, 6);
+    g.closePath();
+    inkFill(g, C.paper, 1.3);
+    ln(g, 9, 0, -3, 0, 1);
+    g.restore();
+  }
+  Object.assign(R, { setSettle, inWorld, pulse, lp, sxv, tri, tw, typed, still, gait, toward, pill, pole, tick, tickBadge, win, term, stand, words, held, floatText, bubble, plane });
+})();
+
+// ---------------------------------------------------------------- stage: one canvas per scene, shared clock
+(function () {
+  const R = window.RIG;
+  const { C, H, GY, seg, E, wob } = R;
+  const SCENES = (window.SCENES = window.SCENES || {});
+  const reduced = window.matchMedia('(prefers-reduced-motion: reduce)');
+  const WAVE_DUR = 1.25;
+
+  class View {
+    constructor(canvas, id, opt) {
+      const o = opt || {};
+      this.cv = canvas;
+      this.g = canvas.getContext('2d');
+      this.id = id;
+      this.def = SCENES[id];
+      this.st = {};
+      this.t = o.t0 ?? Math.random() * 20;
+      this.u = 0;
+      this.on = false;
+      this.n = 0;
+      this.since = 99;
+      this.hover = false;
+      this.loop = !!o.loop;
+      this.vis = false;
+      this.paused = false;
+      this.waveT = -1;
+      this.ground = o.ground !== false;
+      this.floor = o.floor !== false;
+      this.zoom = o.zoom || 1;
+      this.w = 0;
+      this.h = 0;
+      this.dirty = true;
+      this.resize();
+    }
+    resize() {
+      const r = this.cv.getBoundingClientRect();
+      if (!r.width || !r.height) {
+        return;
+      }
+      const dpr = Math.min(2, window.devicePixelRatio || 1);
+      this.dpr = dpr;
+      this.w = r.width;
+      this.h = r.height;
+      this.px = r.left + window.scrollX;
+      const W = Math.round(r.width * dpr), Hh = Math.round(r.height * dpr);
+      if (this.cv.width !== W || this.cv.height !== Hh) {
+        this.cv.width = W;
+        this.cv.height = Hh;
+      }
+      this.S = Math.min(r.height / H, r.width / ((this.def && this.def.width) || 380)) * this.zoom;
+      this.dirty = true;
+    }
+    play() {
+      if (this.def.loopOnly || reduced.matches) {
+        return;
+      }
+      if (!this.on) {
+        this.on = true;
+        this.u = 0;
+      }
+      this.dirty = true;
+      kick();
+    }
+    present() {
+      this.waveT = 0;
+      this.on = false;
+      this.u = 0;
+      kick();
+    }
+    step(dt) {
+      this.t += dt;
+      if (this.waveT >= 0) {
+        this.waveT += dt;
+        if (this.waveT > WAVE_DUR) {
+          this.waveT = -1;
+          if (this.loop) {
+            this.play();
+          }
+        }
+        return;
+      }
+      if (this.on) {
+        this.u += dt / this.def.dur;
+        if (this.u >= 1) {
+          this.n++;
+          if (this.hover || this.loop) {
+            this.u -= 1;
+          } else {
+            this.on = false;
+            this.u = 0;
+            this.since = 0;
+          }
+        }
+        return;
+      }
+      if (this.loop && !reduced.matches) {
+        this.play();
+      }
+      this.since += dt;
+    }
+    draw() {
+      const g = this.g;
+      if (!this.w) {
+        return;
+      }
+      g.setTransform(this.dpr, 0, 0, this.dpr, 0, 0);
+      g.clearRect(0, 0, this.w, this.h);
+      const S = this.S, gy = this.h - (H - GY) * S;
+      if (this.floor) {
+        g.fillStyle = C.floor;
+        g.fillRect(0, gy, this.w, this.h - gy);
+      }
+      // The ground goes down first, so anything lying on it (a pond, a rug, a shadow) covers the line.
+      if (this.ground) {
+        g.save();
+        g.strokeStyle = C.ink;
+        g.lineWidth = 2.2 * Math.min(1.2, Math.max(0.75, S));
+        g.lineCap = 'round';
+        g.lineJoin = 'round';
+        g.beginPath();
+        const step = 6;
+        for (let x = -step; x <= this.w + step; x += step) {
+          const yy = gy + wob((this.px + x) / 6) * Math.max(0.8, S);
+          if (x === -step) {
+            g.moveTo(x, yy);
+          } else {
+            g.lineTo(x, yy);
+          }
+        }
+        g.stroke();
+        g.restore();
+      }
+      g.save();
+      g.translate(this.w / 2, gy);
+      g.scale(S, S);
+      g.lineCap = 'round';
+      g.lineJoin = 'round';
+      const u = this.u;
+      const w = this.on ? E.sm(seg(u, 0, 0.07)) * E.sm(1 - seg(u, 0.93, 1)) : 0;
+      const wk = this.waveT >= 0 ? E.soft(seg(this.waveT, 0, 0.25)) * (1 - E.soft(seg(this.waveT, WAVE_DUR - 0.3, WAVE_DUR))) : 0;
+      R.setSettle(this.on ? 1 : E.sm(Math.min(1, Math.max(0, this.since / 0.8))));
+      this.def.draw(g, { t: this.t, u, on: this.on, w, n: this.n, since: this.since, st: this.st, wave: wk, wt: this.waveT, hover: this.hover });
+      R.setSettle(1);
+      g.restore();
+      this.dirty = false;
+    }
+  }
+
+  const views = new Set();
+  let raf = 0, last = 0;
+  function tick(ts) {
+    raf = 0;
+    const dt = Math.min(0.05, Math.max(0, (ts - last) / 1000));
+    last = ts;
+    let any = false;
+    for (const v of views) {
+      if (!v.vis || v.paused) {
+        continue;
+      }
+      if (reduced.matches) {
+        if (v.dirty) {
+          v.draw();
+        }
+        continue;
+      }
+      v.step(dt);
+      v.draw();
+      any = true;
+    }
+    if (any && !document.hidden) {
+      raf = requestAnimationFrame(tick);
+    }
+  }
+  function kick() {
+    if (raf || document.hidden) {
+      return;
+    }
+    last = performance.now();
+    raf = requestAnimationFrame(tick);
+  }
+  document.addEventListener('visibilitychange', () => {
+    if (!document.hidden) {
+      kick();
+    }
+  });
+  const io =
+    'IntersectionObserver' in window
+      ? new IntersectionObserver(
+          (ents) => {
+            for (const e of ents) {
+              const v = e.target.__view;
+              if (!v) {
+                continue;
+              }
+              v.vis = e.isIntersecting;
+              if (v.vis) {
+                v.dirty = true;
+                if (v.onSeen && e.intersectionRatio > 0.5) {
+                  const f = v.onSeen;
+                  v.onSeen = null;
+                  setTimeout(f, 350);
+                }
+              }
+            }
+            kick();
+          },
+          { rootMargin: '80px 0px', threshold: [0, 0.55] },
+        )
+      : null;
+
+  function add(canvas, id, opt) {
+    const v = new View(canvas, id, opt);
+    canvas.__view = v;
+    views.add(v);
+    if (io && !(opt && opt.always)) {
+      io.observe(canvas);
+    } else {
+      v.vis = true;
+    }
+    if (reduced.matches) {
+      v.t = 1.3;
+    }
+    kick();
+    return v;
+  }
+  function remove(v) {
+    views.delete(v);
+    if (io) {
+      io.unobserve(v.cv);
+    }
+  }
+
+  // ---------------------------------------------------------------- <stick-scene scene="id" play="click|hover|view|loop|idle">
+  const FONT_HREF = 'https://fonts.googleapis.com/css2?family=Balsamiq+Sans:wght@400;700&display=swap';
+  function ensureFont() {
+    if (document.querySelector('link[data-stick-font]') || [...document.querySelectorAll('link[href*="Balsamiq"]')].length) {
+      return;
+    }
+    const l = document.createElement('link');
+    l.rel = 'stylesheet';
+    l.href = FONT_HREF;
+    l.dataset.stickFont = '';
+    document.head.appendChild(l);
+  }
+  function ensureStyle() {
+    if (document.getElementById('stick-scene-css')) {
+      return;
+    }
+    const s = document.createElement('style');
+    s.id = 'stick-scene-css';
+    s.textContent = 'stick-scene{display:block;position:relative;height:230px;-webkit-tap-highlight-color:transparent}stick-scene>canvas{position:absolute;inset:0;width:100%;height:100%;display:block}stick-scene[data-act]{cursor:pointer}stick-scene:focus-visible{outline:2px solid currentColor;outline-offset:4px;border-radius:8px}';
+    document.head.appendChild(s);
+  }
+  function whenScene(id, cb, n) {
+    if (SCENES[id]) {
+      cb();
+      return;
+    }
+    if ((n || 0) > 240) {
+      console.warn(`stick-scene: no scene called "${id}"`);
+      return;
+    }
+    requestAnimationFrame(() => whenScene(id, cb, (n || 0) + 1));
+  }
+
+  class StickScene extends HTMLElement {
+    connectedCallback() {
+      if (this.cv) {
+        return;
+      }
+      ensureStyle();
+      if (!this.hasAttribute('no-font')) {
+        ensureFont();
+      }
+      this.cv = document.createElement('canvas');
+      this.cv.setAttribute('aria-hidden', 'true');
+      this.appendChild(this.cv);
+      const id = this.getAttribute('scene');
+      whenScene(id, () => this.start(id));
+    }
+    start(id) {
+      const play = this.getAttribute('play') || 'click';
+      const v = add(this.cv, id, {
+        loop: play === 'loop',
+        ground: !this.hasAttribute('no-ground'),
+        floor: !this.hasAttribute('no-floor'),
+        zoom: Number(this.getAttribute('zoom')) || 1,
+      });
+      this.v = v;
+      this.setAttribute('role', 'img');
+      if (!this.hasAttribute('aria-label')) {
+        this.setAttribute('aria-label', this.getAttribute('label') || v.def.label || id);
+      }
+      if (play !== 'loop' && play !== 'idle') {
+        this.dataset.act = '';
+        this.tabIndex = 0;
+        this.addEventListener('click', () => v.play());
+        this.addEventListener('keydown', (e) => {
+          if (e.key === 'Enter' || e.key === ' ') {
+            e.preventDefault();
+            v.play();
+          }
+        });
+      }
+      if (play === 'hover') {
+        this.addEventListener('pointerenter', (e) => {
+          if (e.pointerType === 'mouse') {
+            v.hover = true;
+            v.play();
+          }
+        });
+        this.addEventListener('pointerleave', () => {
+          v.hover = false;
+        });
+      }
+      if (play === 'view') {
+        v.onSeen = () => v.play();
+      }
+      if ('ResizeObserver' in window) {
+        new ResizeObserver(() => {
+          v.resize();
+          v.draw();
+        }).observe(this);
+      }
+      if (document.fonts && document.fonts.ready) {
+        document.fonts.ready.then(() => {
+          v.dirty = true;
+          v.draw();
+        });
+      }
+    }
+    disconnectedCallback() {
+      if (this.v) {
+        remove(this.v);
+        this.v = null;
+        this.cv.remove();
+        this.cv = null;
+      }
+    }
+  }
+  if (!customElements.get('stick-scene')) {
+    customElements.define('stick-scene', StickScene);
+  }
+
+  // Freeze a scene at one moment, for screenshots and tests. { idle: seconds } or { u: 0..1 }.
+  function at(el, o) {
+    const v = el.v || el.__view;
+    if (!v) {
+      return false;
+    }
+    v.paused = true;
+    if (o.n != null) {
+      v.n = o.n;
+    }
+    if (o.u != null) {
+      v.on = true;
+      v.u = o.u;
+      v.t = o.t ?? 3;
+    } else {
+      v.on = false;
+      v.u = 0;
+      v.t = o.idle ?? 0;
+    }
+    if (o.since != null) {
+      v.since = o.since;
+    }
+    v.resize();
+    v.draw();
+    return true;
+  }
+  function theme(over) {
+    Object.assign(C, over || {});
+    for (const v of views) {
+      v.dirty = true;
+      v.draw();
+    }
+  }
+  window.STICK = { View, add, remove, views, kick, reduced, at, theme, SCENES };
+  window.CREW = window.CREW || window.STICK;
+})();
+
+</script>
+<script>// Pikov vrt: a stick figure and Piko act out each task.
+// plus: the figure brings carrots and tosses them into Piko's bowl. minus: Piko eats them.
+// Also: packing / unpacking a net bag, a cheer on a correct answer, a think on a wrong one, a feast at the end of the day.
+// Load after stick.js. The game calls window.PikoStick.task(t) / .cheer() / .think() / .pack(kind) / .feast().
+(function () {
+  const SC = (window.SCENES = window.SCENES || {});
+  const R = window.RIG;
+  const { C, E, P, mix, legs, walkSeg, fig, inkFill, rr, ln, text, seg, breathe, pulse, lp, sparks, bubble, star } = R;
+
+  const ORANGE = '#ec9150', ORANGE_DK = '#ad632f', LEAF = '#6ea276', NET = '#8e7bc1', BOW = '#e5679a', BOW_DK = '#a83d6b', GOLD = '#d59829';
+  // Piko is the game's own drawing (280 x 210), drawn into the scene.
+  const PW = 140, PH = 105, PX = 5, PY = -PH + (19 / 210) * PH;
+  const pk = (sx, sy) => [PX + (sx * PW) / 280, PY + (sy * PH) / 210];
+  const BOWL = pk(141, 166), MOUTH = pk(141, 112);
+  const HOME = -112, TOSS = -38, PACKX = -90;
+
+  let img = null;
+  function piko() {
+    if (img) return img;
+    const el = document.querySelector('#pet svg');
+    const src = window.PIKO_SVG || (el && el.outerHTML);
+    if (!src) return null;
+    img = new Image();
+    img.src = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(src.includes('xmlns=') ? src : src.replace('<svg', '<svg xmlns="http://www.w3.org/2000/svg"'));
+    return img;
+  }
+  function drawPiko(g, hop, chew, t) {
+    const im = piko();
+    const bob = Math.sin(t * 2.1) * 0.6;
+    const y = PY - hop * 14 + bob;
+    g.save();
+    // squash a little while chewing, anchored at the feet
+    const sq = 1 + Math.sin(chew * Math.PI * 10) * 0.03 * (chew > 0 && chew < 1 ? 1 : 0);
+    g.translate(PX + PW / 2, y + PH);
+    g.scale(1 / sq, sq);
+    g.translate(-(PX + PW / 2), -(y + PH));
+    if (im && im.complete && im.naturalWidth) g.drawImage(im, PX, y, PW, PH);
+    g.restore();
+  }
+
+  function carrot(g, x, y, rot, s, a) {
+    if (a <= 0) return;
+    g.save();
+    g.globalAlpha *= a;
+    g.translate(x, y);
+    g.rotate(rot);
+    g.scale(s, s);
+    ln(g, -1, -6, -4, -11, 1.6, LEAF);
+    ln(g, 0, -6, 0, -12, 1.6, LEAF);
+    ln(g, 1, -6, 4, -11, 1.6, LEAF);
+    g.beginPath();
+    g.moveTo(-4, -6);
+    g.quadraticCurveTo(0, -8, 4, -6);
+    g.lineTo(0, 9);
+    g.closePath();
+    inkFill(g, ORANGE, 1.1, ORANGE_DK);
+    g.restore();
+  }
+  // a net bag of ten, with a bow on top
+  function netBag(g, x, y, s, a, bowK) {
+    if (a <= 0) return;
+    g.save();
+    g.globalAlpha *= a;
+    g.translate(x, y);
+    g.scale(s, s);
+    for (let i = 0; i < 10; i++) carrot(g, -8 + (i % 5) * 4, -2 + Math.floor(i / 5) * 6, 0.6, 0.55, 1);
+    rr(g, -13, -10, 26, 22, 7);
+    g.strokeStyle = NET;
+    g.lineWidth = 1.6;
+    g.stroke();
+    g.save();
+    g.clip();
+    g.globalAlpha *= 0.55;
+    for (let k = -30; k < 30; k += 5) {
+      ln(g, k, -12, k + 22, 14, 0.8, NET);
+      ln(g, k + 22, -12, k, 14, 0.8, NET);
+    }
+    g.restore();
+    if (bowK > 0) {
+      const z = E.back(Math.min(1, bowK));
+      g.save();
+      g.translate(0, -11);
+      g.scale(z, z);
+      g.beginPath();
+      g.ellipse(-5, 0, 5, 3, -0.3, 0, Math.PI * 2);
+      inkFill(g, BOW, 1, BOW_DK);
+      g.beginPath();
+      g.ellipse(5, 0, 5, 3, 0.3, 0, Math.PI * 2);
+      inkFill(g, BOW, 1, BOW_DK);
+      g.beginPath();
+      g.arc(0, 0, 2, 0, Math.PI * 2);
+      inkFill(g, '#c94f82', 1, BOW_DK);
+      g.restore();
+    }
+    g.restore();
+  }
+  // what is carried or eaten: net bags for tens, carrots for ones (drawn up to a readable number)
+  function items(n) {
+    const tens = Math.min(3, Math.floor(n / 10)), ones = Math.min(9, n % 10);
+    const out = [];
+    for (let i = 0; i < tens; i++) out.push('ten');
+    for (let i = 0; i < ones; i++) out.push('one');
+    return out;
+  }
+  function basket(g, x, y, list, k) {
+    rr(g, x - 16, y - 2, 32, 13, 4);
+    inkFill(g, C.wood, 1.4);
+    list.forEach((kind, i) => {
+      if (i >= k) return;
+      const px = x - 11 + (i % 6) * 4.5, py = y - 4 - Math.floor(i / 6) * 4;
+      if (kind === 'ten') netBag(g, px, py - 3, 0.45, 1, 1);
+      else carrot(g, px, py, 0.4, 0.6, 1);
+    });
+  }
+
+  const REST = P({ hF: [12, -60], hB: [-4, -52] });
+  const CHIN = P({ hF: [10, -96], head: [7, -116], hB: [-4, -54] });
+  const CARRY = P({ hF: [20, -64], hB: [14, -62], hang: 0, head: [6, -116] });
+  const CHEER = P({ hF: [14, -132], hB: [-10, -130], head: [3, -118] });
+  const POINT = P({ hF: [40, -100], hB: [-4, -54], head: [10, -116] });
+
+  // ---------------------------------------------------------------- modes
+  const MODES = {
+    bring: { dur: 5.4 },
+    eat: { dur: 4.4 },
+    pack: { dur: 3.6 },
+    unpack: { dur: 3.6 },
+    cheer: { dur: 2.8 },
+    think: { dur: 2.6 },
+    feast: { dur: 5.0 },
+  };
+  const cur = { mode: 'cheer', n: 7, champ: false, trophy: false };
+
+  function drawMode(g, S, mode, dur, o) {
+    const T = S.on ? S.u * dur : -1;
+    const t = S.t;
+    const fade = T < 0 ? 0 : 1 - seg(T, dur - 0.4, dur);
+    let x = HOME, gait = { ph: 0, amp: 0 };
+    let pose = breathe(REST, t);
+    let hop = 0, chew = 0;
+    const list = items(o.n);
+    let carryK = 0, flyK = -1, eatK = -1, packK = -1, cheerK = 0, thinkK = 0, label = '', labelK = 0;
+
+    if (T < 0) {
+      pose = mix(pose, CHIN, pulse(t, 7, 3, 2));
+    } else if (mode === 'bring') {
+      const w1 = walkSeg(T, 0.3, 1.2, HOME, TOSS), w2 = walkSeg(T, 3.6, 4.6, TOSS, HOME);
+      const ws = T < 2.5 ? w1 : w2;
+      x = ws.x;
+      gait = T < 2.5 ? ws : { ph: -ws.ph, amp: ws.amp, stride: ws.stride };
+      carryK = 1 - E.soft(seg(T, 2.5, 2.8));
+      pose = mix(pose, CARRY, E.soft(seg(T, 0, 0.3)) * carryK);
+      const toss = E.soft(seg(T, 1.3, 1.5)) * (1 - E.soft(seg(T, 2.4, 2.7)));
+      pose = mix(pose, P({ hF: [30, -80], hB: [22, -76], hang: 0, head: [9, -116] }), toss);
+      cheerK = E.soft(seg(T, 2.8, 3.15)) * (1 - E.soft(seg(T, 3.4, 3.7)));
+      pose = mix(pose, CHEER, cheerK);
+      flyK = seg(T, 1.4, 2.6);
+      hop = Math.sin(Math.PI * seg(T, 2.7, 3.2));
+      label = '+' + o.n;
+      labelK = seg(T, 1.6, 3.4);
+    } else if (mode === 'eat' || mode === 'feast') {
+      const pt = E.soft(seg(T, 0.3, 0.6)) * (1 - E.soft(seg(T, 2.8, 3.1)));
+      pose = mix(pose, POINT, pt);
+      eatK = seg(T, 0.5, 2.9);
+      chew = seg(T, 0.6, 3.2);
+      label = mode === 'feast' ? 'njam!' : '−' + o.n;
+      labelK = seg(T, 0.8, 3.0);
+      if (mode === 'feast') {
+        cheerK = E.soft(seg(T, 3.2, 3.6)) * (1 - E.soft(seg(T, 4.2, 4.6)));
+        pose = mix(pose, CHEER, cheerK);
+        hop = Math.sin(Math.PI * seg(T, 3.2, 3.8)) + Math.sin(Math.PI * seg(T, 3.8, 4.4)) * 0.6;
+      } else {
+        hop = Math.sin(Math.PI * seg(T, 3.0, 3.5)) * 0.6;
+      }
+    } else if (mode === 'pack' || mode === 'unpack') {
+      const p1 = walkSeg(T, 0.05, 0.45, HOME, PACKX), p2 = walkSeg(T, 2.9, 3.3, PACKX, HOME);
+      const ps = T < 2.6 ? p1 : p2;
+      x = ps.x;
+      gait = T < 2.6 ? ps : { ph: -ps.ph, amp: ps.amp, stride: ps.stride };
+      const reach = E.soft(seg(T, 0.45, 0.7)) * (1 - E.soft(seg(T, 2.2, 2.5)));
+      pose = mix(pose, P({ hF: lp([-72, -46], x, 0, 1), hB: [-4, -54], head: [10, -112], chest: [4, -88] }), reach);
+      packK = mode === 'pack' ? seg(T, 0.5, 2.2) : 1 - seg(T, 0.5, 2.2);
+      cheerK = E.soft(seg(T, 2.4, 2.65)) * (1 - E.soft(seg(T, 2.7, 2.9)));
+      pose = mix(pose, P({ hF: [22, -110], hB: [-4, -54], head: [5, -117] }), cheerK);
+    } else if (mode === 'cheer') {
+      cheerK = E.soft(seg(T, 0.05, 0.45)) * (1 - E.soft(seg(T, 1.9, 2.4)));
+      pose = mix(pose, CHEER, cheerK);
+      hop = Math.sin(Math.PI * seg(T, 0.2, 0.75)) + Math.sin(Math.PI * seg(T, 0.75, 1.3)) * 0.6;
+    } else if (mode === 'think') {
+      thinkK = E.soft(seg(T, 0.1, 0.4)) * (1 - E.soft(seg(T, 1.9, 2.3)));
+      pose = mix(pose, CHIN, thinkK);
+    }
+    pose = legs(pose, gait.ph, gait.amp, { arms: false, stride: gait.stride });
+
+    // Piko and his bowl
+    drawPiko(g, hop, chew, t);
+
+    // carrots eaten: they hop from the bowl to Piko's mouth one after another
+    if (eatK >= 0) {
+      const eaten = mode === 'feast' ? ['one', 'one', 'one', 'one', 'one', 'one'] : list;
+      const m = eaten.length;
+      eaten.forEach((kind, i) => {
+        const a = i / Math.max(1, m), b = Math.min(1, a + 0.35);
+        const k = seg(eatK, a * 0.75, b * 0.75 + 0.25);
+        if (k <= 0 || k >= 1) return;
+        const p = R.arcPt([BOWL[0] - 10 + (i % 5) * 5, BOWL[1] - 4], [MOUTH[0], MOUTH[1]], 16, E.soft(k));
+        const s = 1 - 0.6 * seg(k, 0.7, 1);
+        if (kind === 'ten') netBag(g, p[0], p[1], 0.5 * s, 1, 1);
+        else carrot(g, p[0], p[1], 0.5, 0.8 * s, 1);
+      });
+    }
+    // the figure
+    const J = fig(g, pose, x, 0, { wave: S.wave, wt: S.wt });
+    if (mode === 'bring' && T >= 0 && carryK > 0) {
+      const h = J.w.handF;
+      const left = list.length - Math.floor(list.length * Math.min(1, Math.max(0, flyK)));
+      basket(g, h[0] - 4, h[1] + 2, list, left);
+      R.frontArm(g, J);
+    }
+    // carrots flying into the bowl
+    if (mode === 'bring' && flyK > 0 && flyK < 1.2) {
+      const from = [TOSS + 26, -62];
+      list.forEach((kind, i) => {
+        const a = i / Math.max(1, list.length);
+        const k = seg(flyK, a * 0.7, a * 0.7 + 0.3);
+        if (k <= 0 || k >= 1) return;
+        const p = R.arcPt(from, [BOWL[0] - 14 + (i % 5) * 5, BOWL[1] - 2], 6, E.soft(k));
+        if (kind === 'ten') netBag(g, p[0], p[1], 0.55, 1, 1);
+        else carrot(g, p[0], p[1], 0.3 + k * 2, 0.8, 1);
+      });
+    }
+    // packing ten loose carrots into a net bag on the ground
+    if (packK >= 0) {
+      const cx = -45, cy = -14;
+      for (let i = 0; i < 10; i++) {
+        const lx = cx - 30 + (i % 5) * 15, ly = cy + 2 - Math.floor(i / 5) * 12;
+        const tx = cx - 8 + (i % 5) * 4, ty = cy - 2 + Math.floor(i / 5) * 6;
+        const k = E.soft(seg(packK, i * 0.04, 0.6 + i * 0.04));
+        carrot(g, lx + (tx - lx) * k, ly + (ty - ly) * k, 0.6 * k, 0.9 - 0.35 * k, 1 - seg(packK, 0.75, 0.85));
+      }
+      netBag(g, cx, cy, 1, seg(packK, 0.7, 0.85), seg(packK, 0.82, 1) * 1.0);
+      if (mode === 'pack') sparks(g, cx, cy - 22, seg(T, 2.2, 2.8), 14, 6, BOW);
+    }
+    if (label) R.floatText(g, label, mode === 'bring' ? BOWL[0] - 56 : MOUTH[0] - 46, BOWL[1] - 64, labelK, mode === 'bring' ? C.greenInk : C.redInk, 15);
+    if (cheerK > 0 && (mode === 'cheer' || mode === 'feast')) {
+      sparks(g, x, -124, seg(T, mode === 'feast' ? 3.2 : 0.15, mode === 'feast' ? 3.8 : 0.75), 18, 7, o.champ ? GOLD : C.greenInk);
+      if (o.champ && mode === 'cheer') {
+        const z = E.back(seg(T, 0.3, 0.7)) * fade;
+        if (z > 0) {
+          g.save();
+          g.translate(x + 54, -132);
+          g.scale(z, z);
+          star(g, 0, 0, 9, 5, 0.45);
+          inkFill(g, '#fcd34d', 1.4, GOLD);
+          g.restore();
+        }
+      }
+      if (o.trophy && mode === 'cheer') {
+        const z = E.back(seg(T, 0.5, 0.9)) * fade;
+        if (z > 0) {
+          g.save();
+          g.translate(x + 30, -112);
+          g.scale(z, z);
+          text(g, '🏆', 0, 0, 22);
+          g.restore();
+        }
+      }
+    }
+    if (mode === 'think') bubble(g, x + 40, -122, 'hmm…', seg(T, 0.3, 0.5) * (1 - seg(T, 1.9, 2.1)), { tail: -24, size: 10 });
+  }
+
+  for (const m of Object.keys(MODES)) {
+    SC['piko-' + m] = {
+      dur: MODES[m].dur,
+      width: 300,
+      label: 'Piko',
+      draw(g, S) {
+        drawMode(g, S, m, this.dur, { n: 15, champ: true, trophy: m === 'cheer' });
+      },
+    };
+  }
+  SC['piko'] = {
+    get dur() {
+      return MODES[cur.mode].dur;
+    },
+    width: 300,
+    label: 'Zeko Piko i djevojčica koja mu donosi mrkvice',
+    draw(g, S) {
+      drawMode(g, S, cur.mode, this.dur, cur);
+    },
+  };
+
+  // ---------------------------------------------------------------- what the game calls
+  function run(mode, o) {
+    Object.assign(cur, { n: 0, champ: false, trophy: false }, o, { mode });
+    const el = document.querySelector('stick-scene[scene="piko"]');
+    const v = el && el.v;
+    if (!v) return;
+    v.on = false;
+    v.u = 0;
+    v.play();
+  }
+  window.PikoStick = {
+    task(t) {
+      if (!t) return;
+      if (t.type === 'add') run('bring', { n: t.b });
+      else if (t.type === 'sub') run('eat', { n: t.b });
+      else if (t.type === 'exchange') run('unpack', {});
+      else if (t.type === 'bundle') run('pack', {});
+      else if (t.type === 'miss') run('think', {});
+    },
+    cheer(champ, stars, total) {
+      run('cheer', { champ: !!champ, trophy: !!champ && stars >= total });
+    },
+    think() {
+      run('think', {});
+    },
+    pack(kind) {
+      run(kind === 'unpack' ? 'unpack' : 'pack', {});
+    },
+    feast() {
+      run('feast', {});
+    },
+  };
+})();
+
+</script>
+<script>
+const Engine = (() => {
+  const value = p => p.kind === 'ten' ? 10 : 1;
+  const clone = x => JSON.parse(JSON.stringify(x));
+  const at = (s, loc) => s.pieces.filter(p => p.loc === loc);
+  const total = (s, loc) => at(s, loc).reduce((n, p) => n + value(p), 0);
+  const count = (s, loc, kind) => at(s, loc).filter(p => p.kind === kind).length;
+  const needsAnswer = t => t.type !== 'build';
+  const isMiss = t => t.type === 'miss';
+  const answerOf = t => t.type === 'add' ? t.a + t.b : t.type === 'sub' ? t.a - t.b : t.type === 'miss' ? t.c - t.a : t.target;
+  const plural = (n, one, few, many) => { const a = n % 10, b = n % 100; return a === 1 && b !== 11 ? one : a >= 2 && a <= 4 && !(b >= 12 && b <= 14) ? few : many; };
+  const desNom = n => plural(n, 'mrežica', 'mrežice', 'mrežica');
+  const desAcc = n => plural(n, 'mrežicu', 'mrežice', 'mrežica');
+  const jedNom = n => plural(n, 'mrkvica', 'mrkvice', 'mrkvica');
+  const jedAcc = n => plural(n, 'mrkvicu', 'mrkvice', 'mrkvica');
+
+  function create(task) {
+    const s = { task: clone(task), pieces: [], nextId: 1, moves: 0, packs: 0, unpacks: 0 };
+    const put = (kind, n, loc, grp = 'a') => { for (let i = 0; i < n; i++) s.pieces.push({ id: 'p' + s.nextId++, kind, loc, grp }); };
+    const number = (n, loc, grp) => { if (task.placeValue) { put('ten', Math.floor(n / 10), loc, grp); put('one', n % 10, loc, grp); } else put('one', n, loc, grp); };
+    if (task.type === 'build') {
+      if (task.placeValue) { put('ten', Math.min(9, Math.floor(task.target / 10) + 1), 'bank'); put('one', Math.min(12, task.target % 10 + 3), 'bank'); }
+      else put('one', Math.min(12, task.target + 2), 'bank');
+    }
+    if (task.type === 'recognize' || task.type === 'exchange') number(task.target, 'mat');
+    if (task.type === 'add') { number(task.a, 'mat', 'a'); number(task.b, 'bank', 'b'); }
+    if (task.type === 'sub') {
+      // Linked minus task: the carrots that were added a moment ago stay marked, so she sees she takes back the same ones.
+      if (task.link && !task.placeValue) { put('one', task.a - task.b, 'mat', 'a'); put('one', task.b, 'mat', 'b'); }
+      else number(task.a, 'mat');
+    }
+    if (task.type === 'bundle') put('one', task.target, 'mat');
+    if (task.type === 'miss') { const d = task.c - task.a; number(task.a, 'mat', 'a'); put('ten', Math.floor(d / 10) + 1, 'bank', 'b'); put('one', d % 10 + 3, 'bank', 'b'); }
+    return s;
+  }
+  const canPack = s => !!s.task.placeValue && ['build', 'add', 'bundle', 'miss'].includes(s.task.type) && count(s, 'mat', 'one') >= 10;
+  const canUnpack = s => count(s, 'mat', 'ten') > 0 && ((s.task.type === 'sub' && s.task.placeValue) || (s.task.type === 'exchange' && s.unpacks === 0));
+  function describe(s) {
+    const t = s.task;
+    if (t.type === 'build') return 'Na tanjuru je ' + total(s, 'mat') + '.';
+    if (t.type === 'add') return 'Doneseno je ' + (t.b - total(s, 'bank')) + ' od ' + t.b + '.';
+    if (t.type === 'sub') return 'Piko je pojeo ' + total(s, 'away') + ' od ' + t.b + '.';
+    if (t.type === 'miss') return 'Na tanjuru je ' + total(s, 'mat') + '. Piko želi ' + t.c + '.';
+    return '';
+  }
+  function move(orig, id, dest) {
+    const s = clone(orig), t = s.task;
+    const p = s.pieces.find(x => x.id === id);
+    const fail = message => ({ ok: false, state: orig, message });
+    if (!p) return fail('Odaberi jednu mrkvicu.');
+    if (p.loc === dest) return fail('Mrkvica je već ovdje.');
+    if (dest === 'mat') {
+      const ok = (p.loc === 'bank' && ['build', 'add', 'miss'].includes(t.type)) || (p.loc === 'away' && t.type === 'sub');
+      if (!ok) return fail('Ova mrkvica ostaje gdje jest.');
+    } else if (dest === 'bank') {
+      if (!(p.loc === 'mat' && (t.type === 'build' || (t.type === 'miss' && p.grp === 'b')))) return fail(t.type === 'add' ? 'Donesene mrkvice ostaju na tanjuru. Za povratak odaberi Vrati.' : 'Ovdje ne vraćamo mrkvice.');
+    } else if (dest === 'away') {
+      if (t.type !== 'sub' || p.loc !== 'mat') return fail('Ovdje Piko ne jede.');
+      const rest = t.b - total(s, 'away');
+      if (rest <= 0) return fail('Piko je već pojeo ' + t.b + '. Dosta je!');
+      if (value(p) > rest) return fail('Piko treba pojesti još samo ' + rest + '. Mrežica ima 10 — to je previše. ' + (count(s, 'mat', 'one') < rest ? 'Odveži jednu mrežicu.' : 'Uzmi pojedinačne mrkvice.'));
+    } else return fail('Dovuci mrkvicu na označeno mjesto.');
+    s.pieces = s.pieces.filter(x => x.id !== id);
+    p.loc = dest;
+    s.pieces.push(p);
+    s.moves++;
+    return { ok: true, state: s, message: describe(s) };
+  }
+  function pack(orig) {
+    if (!canPack(orig)) return { ok: false, state: orig, message: 'Za mrežicu treba 10 mrkvica na tanjuru.' };
+    const s = clone(orig);
+    const ids = new Set(s.pieces.filter(p => p.loc === 'mat' && p.kind === 'one').slice(0, 10).map(p => p.id));
+    s.pieces = s.pieces.filter(p => !ids.has(p.id));
+    s.pieces.push({ id: 'p' + s.nextId++, kind: 'ten', loc: 'mat', grp: 'a' });
+    s.packs++; s.moves++;
+    const T = count(s, 'mat', 'ten'), O = count(s, 'mat', 'one');
+    return { ok: true, state: s, message: '10 mrkvica spakirano je u mrežicu i zavezano mašnom. Sada je ' + T + ' ' + desNom(T) + ' i ' + O + ' ' + jedNom(O) + '.' };
+  }
+  function unpack(orig) {
+    if (!canUnpack(orig)) return { ok: false, state: orig, message: orig.task.type === 'exchange' && orig.unpacks > 0 ? 'Odveži samo jednu mrežicu.' : 'Ovdje nema mrežice za odvezivanje.' };
+    const s = clone(orig);
+    const tens = s.pieces.filter(p => p.loc === 'mat' && p.kind === 'ten');
+    const ten = tens[tens.length - 1];
+    s.pieces = s.pieces.filter(p => p !== ten);
+    const fresh = [];
+    for (let i = 0; i < 10; i++) fresh.push({ id: 'p' + s.nextId++, kind: 'one', loc: 'mat', grp: ten.grp });
+    s.pieces = fresh.concat(s.pieces);
+    s.unpacks++; s.moves++;
+    const T = count(s, 'mat', 'ten'), O = count(s, 'mat', 'one');
+    return { ok: true, state: s, message: 'Mašna je odvezana i iz mrežice je izašlo 10 mrkvica. Sada je ' + T + ' ' + desNom(T) + ' i ' + O + ' ' + jedNom(O) + ' — ukupno i dalje ' + total(s, 'mat') + '.' };
+  }
+  function ready(s) {
+    const t = s.task, n = total(s, 'mat'), O = count(s, 'mat', 'one');
+    if (t.type === 'build') return s.moves > 0 && n === t.target && (!t.placeValue || O < 10);
+    if (t.type === 'recognize') return true;
+    if (t.type === 'add') return total(s, 'bank') === 0 && (!t.placeValue || O < 10);
+    if (t.type === 'sub') return total(s, 'away') === t.b;
+    if (t.type === 'bundle') return s.packs > 0 && O < 10;
+    if (t.type === 'exchange') return s.unpacks === 1;
+    if (t.type === 'miss') return n === t.c && O < 10;
+    return false;
+  }
+  function hint(s) {
+    const t = s.task, n = total(s, 'mat'), O = count(s, 'mat', 'one');
+    if (ready(s)) return needsAnswer(t) ? 'Sve je složeno. Sada odaberi broj.' : 'Izgleda dobro. Odaberi Provjeri.';
+    if (t.type === 'build') {
+      if (t.placeValue && n === t.target && O >= 10) return 'Broj je točan, ali ima ' + O + ' pojedinačnih mrkvica. Zaveži 10 u mrežicu.';
+      const parts = t.placeValue ? ' Broj ' + t.target + ' ima ' + Math.floor(t.target / 10) + ' ' + desAcc(Math.floor(t.target / 10)) + ' i ' + t.target % 10 + ' ' + jedAcc(t.target % 10) + '.' : '';
+      return n < t.target ? 'Na tanjuru je ' + n + '. Treba ' + t.target + '. Dodaj još ' + (t.target - n) + '.' + parts : 'Na tanjuru je ' + n + '. To je previše — vrati ' + (n - t.target) + ' u košaru.' + parts;
+    }
+    if (t.type === 'add') return total(s, 'bank') ? 'Donesi još ' + total(s, 'bank') + ' na tanjur. Dodirni ih ili ih dovuci.' : 'Ima ' + O + ' pojedinačnih mrkvica — više od 9. Zaveži 10 u mrežicu.';
+    if (t.type === 'sub') {
+      const rest = t.b - total(s, 'away');
+      if (rest % 10 > O && count(s, 'mat', 'ten')) return 'Piko treba pojesti ' + rest % 10 + ' pojedinačnih, a ima ih samo ' + O + '. Odveži jednu mrežicu — dobit ćeš 10 mrkvica.';
+      return 'Piko treba pojesti još ' + rest + '. Dodirni mrkvice na tanjuru.';
+    }
+    if (t.type === 'bundle') return 'Kutija je puna: 10 mrkvica. Dodirni „Spakiraj 10 u mrežicu”.';
+    if (t.type === 'exchange') return 'Dodirni „Odveži mrežicu”. Mrežica postaje 10 mrkvica.';
+    if (t.type === 'miss') { if (n === t.c) return 'Na tanjuru je ' + t.c + '. Ima ' + O + ' pojedinačnih — zaveži 10 u mrežicu.'; return n < t.c ? 'Na tanjuru je ' + n + '. Piko želi ' + t.c + '. Donesi još iz vrta.' : 'Na tanjuru je ' + n + '. To je previše — vrati ' + (n - t.c) + ' u vrt.'; }
+    return '';
+  }
+  function nextStep(s) {
+    if (ready(s)) return null;
+    const t = s.task;
+    const pick = (loc, kind) => s.pieces.find(p => p.loc === loc && (!kind || p.kind === kind));
+    const mv = (p, dest, label) => p ? { kind: 'move', id: p.id, dest, label } : null;
+    if (t.type === 'build') {
+      const diff = t.target - total(s, 'mat');
+      if (diff > 0) { const p = (diff >= 10 && pick('bank', 'ten')) || pick('bank', 'one') || pick('bank', 'ten'); return mv(p, 'mat', p && p.kind === 'ten' ? 'Stavljamo jednu mrežicu.' : 'Stavljamo jednu mrkvicu.'); }
+      if (diff < 0) { const p = (-diff >= 10 && pick('mat', 'ten')) || pick('mat', 'one') || pick('mat', 'ten'); return mv(p, 'bank', 'Vraćamo višak u košaru.'); }
+      return canPack(s) ? { kind: 'pack', label: 'Zavezujemo 10 mrkvica u mrežicu.' } : null;
+    }
+    if (t.type === 'add') {
+      const p = pick('bank', 'ten') || pick('bank', 'one');
+      if (p) return mv(p, 'mat', p.kind === 'ten' ? 'Donosimo jednu mrežicu.' : 'Donosimo jednu mrkvicu.');
+      return canPack(s) ? { kind: 'pack', label: 'Ima 10 pojedinačnih — zavezujemo ih u mrežicu.' } : null;
+    }
+    if (t.type === 'sub') {
+      const rest = t.b - total(s, 'away'), O = count(s, 'mat', 'one');
+      if (rest % 10 > O && pick('mat', 'ten')) return { kind: 'unpack', label: 'Nema dovoljno pojedinačnih. Odvezujemo jednu mrežicu — broj ostaje isti.' };
+      if (rest % 10 && O) { const p = s.pieces.filter(x => x.loc === 'mat' && x.kind === 'one'); return mv(p.find(x => x.grp === 'b') || p[p.length - 1], 'away', 'Piko jede jednu mrkvicu.'); }
+      if (rest >= 10 && pick('mat', 'ten')) return mv(pick('mat', 'ten'), 'away', 'Piko jede cijelu mrežicu — to je 10.');
+      return mv(pick('mat', 'one'), 'away', 'Piko jede jednu mrkvicu.');
+    }
+    if (t.type === 'bundle') return { kind: 'pack', label: 'Kutija je puna — zavezujemo 10 mrkvica u mrežicu.' };
+    if (t.type === 'exchange') return { kind: 'unpack', label: 'Odvezujemo jednu mrežicu na 10 mrkvica.' };
+    if (t.type === 'miss') {
+      const diff = t.c - total(s, 'mat');
+      if (diff > 0) { const p = (diff >= 10 && pick('bank', 'ten')) || pick('bank', 'one'); return mv(p, 'mat', p && p.kind === 'ten' ? 'Donosimo jednu mrežicu.' : 'Donosimo jednu mrkvicu.'); }
+      if (diff < 0) { const p = s.pieces.find(x => x.loc === 'mat' && x.grp === 'b' && (-diff >= 10 || x.kind === 'one')); return mv(p, 'bank', 'Vraćamo višak u vrt.'); }
+      return canPack(s) ? { kind: 'pack', label: 'Ima 10 pojedinačnih — zavezujemo ih u mrežicu.' } : null;
+    }
+    return null;
+  }
+  function apply(s, step) { if (!step) return { ok: false, state: s }; return step.kind === 'move' ? move(s, step.id, step.dest) : step.kind === 'pack' ? pack(s) : unpack(s); }
+  function validTarget(type, pv, n) {
+    if (type === 'bundle') return n >= 10 && n <= 19;
+    if (type === 'exchange') return n >= 10 && n <= 99;
+    return pv ? n >= 10 && n <= 99 : n >= 1 && n <= 10;
+  }
+  function variant(task) {
+    const t = clone(task);
+    t.id += '-retry'; delete t.link;
+    if (['build', 'recognize', 'bundle', 'exchange'].includes(t.type)) {
+      const c = [t.target + 1, t.target - 1, t.target + 2].find(n => validTarget(t.type, t.placeValue, n));
+      if (c !== undefined) t.target = c;
+    } else if (t.type === 'miss') {
+      const c = [[t.a + 1, t.c], [t.a - 1, t.c], [t.a, t.c + 1], [t.a, t.c - 1]].find(([a, c]) => a >= 10 && c <= 100 && c - a >= 2 && (a % 10 > c % 10) === (t.a % 10 > t.c % 10));
+      if (c) [t.a, t.c] = c;
+    } else {
+      const crossing = (a, b) => t.type === 'add' ? a % 10 + b % 10 >= 10 : a % 10 < b % 10;
+      const ok = ([a, b]) => a > 0 && b > 0 && a <= 100 && b <= 99 && (t.type === 'add' ? a + b <= (t.placeValue ? 100 : 10) : a >= b && (t.placeValue || a <= 10)) && (!t.placeValue || crossing(a, b) === crossing(t.a, t.b));
+      const c = [[t.a + 1, t.b], [t.a - 1, t.b], [t.a, t.b + 1], [t.a, t.b - 1], [t.b, t.a]].find(ok);
+      if (c) [t.a, t.b] = c;
+    }
+    return t;
+  }
+  function choices(t, rnd = Math.random) {
+    const c = answerOf(t), out = [c];
+    const add = n => { if (Number.isInteger(n) && n >= 0 && n <= 100 && !out.includes(n) && out.length < 3) out.push(n); };
+    if (t.type === 'sub' && t.placeValue && t.a % 10 < t.b % 10) add((Math.floor(t.a / 10) - Math.floor(t.b / 10)) * 10 + (t.b % 10 - t.a % 10));
+    if (t.type === 'add' && t.placeValue && t.a % 10 + t.b % 10 >= 10) add(c - 10);
+    if (t.type === 'exchange') { add(t.target % 10 + 10); add(t.target - 10); }
+    if (t.type === 'miss' && t.a % 10 > t.c % 10) add((Math.floor(t.c / 10) - Math.floor(t.a / 10)) * 10 + (t.a % 10 - t.c % 10));
+    if (t.type === 'bundle') add(t.target % 10 || t.target + 10);
+    if (t.placeValue && c >= 10 && c % 10 !== Math.floor(c / 10)) add((c % 10) * 10 + Math.floor(c / 10));
+    add(c + 1); add(c - 1); add(c + 10); add(c + 2);
+    for (let i = out.length - 1; i > 0; i--) { const j = Math.floor(rnd() * (i + 1)); [out[i], out[j]] = [out[j], out[i]]; }
+    return out;
+  }
+  return { create, move, pack, unpack, apply, ready, hint, nextStep, variant, choices, value, clone, at, total, count, canPack, canUnpack, needsAnswer, answerOf, desNom, desAcc, jedNom, jedAcc };
+})();
+
+const CURRICULUM = (() => {
+  // 20 susreta × 10 zadataka. Svaki dan: 5 parova (plus pa isti minus), redom teže → lakše → teže → lakše → teže.
+  const PER_DAY = 10;
+  const rng = seed => () => { seed |= 0; seed = seed + 0x6D2B79F5 | 0; let t = Math.imul(seed ^ seed >>> 15, 1 | seed); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; };
+  const int = (r, lo, hi) => lo + Math.floor(r() * (hi - lo + 1));
+  // Each level returns one pair of tasks: [type, ...numbers, placeValue].
+  const L = {
+    cnt: r => [['build', int(r, 1, 10), false], ['recognize', int(r, 1, 10), false]],
+    p1: r => { const b = int(r, 1, 2), a = int(r, 1, 10 - b); return [['add', a, b, false], ['sub', a + b, b, false]]; },
+    p2: r => { const b = int(r, 2, 5), a = int(r, 1, 10 - b); return [['add', a, b, false], ['sub', a + b, b, false]]; },
+    p10: r => { const a = int(r, 3, 9); return [['add', a, 10 - a, false], ['sub', 10, 10 - a, false]]; },
+    pvb: r => [['build', int(r, 11, 49), true], ['recognize', int(r, 11, 59), true]],
+    pvx: r => [['bundle', int(r, 11, 19), true], ['exchange', int(r, 12, 45), true]],
+    u1: r => { const a = int(r, 11, 78), b = int(r, 1, Math.max(1, 9 - a % 10)); return a % 10 + b > 9 ? L.u1(r) : [['add', a, b, true], ['sub', a + b, b, true]]; },
+    t1: r => { const b = 10 * int(r, 1, 4), a = int(r, 10, 100 - b); return [['add', a, b, true], ['sub', a + b, b, true]]; },
+    u2: r => { const a = int(r, 11, 69), b = int(r, 11, 49); return a % 10 + b % 10 > 9 || a + b > 100 ? L.u2(r) : [['add', a, b, true], ['sub', a + b, b, true]]; },
+    t10: r => { const a = int(r, 11, 17), b = int(r, 1, 9 - a % 10); return [['add', a, b, true], ['sub', a + b, b, true]]; },
+    c1: r => { const a = int(r, 11, 19), b = int(r, Math.max(2, 10 - a % 10), 9); return [['add', a, b, true], ['sub', a + b, b, true]]; },
+    c2: r => { const a = int(r, 12, 94), b = int(r, 10 - a % 10, 9); return a % 10 + b < 10 || a + b > 100 ? L.c2(r) : [['add', a, b, true], ['sub', a + b, b, true]]; },
+    c3: r => { const a = int(r, 11, 79), b = int(r, 11, 59); return a % 10 + b % 10 < 10 || a + b > 100 ? L.c3(r) : [['add', a, b, true], ['sub', a + b, b, true]]; },
+    mi: r => { const a = int(r, 11, 79), d = int(r, 3, 29), c = a + d; return c > 100 || d % 10 === 0 ? L.mi(r) : [['miss', a, c, true], ['sub', c, a, true]]; },
+    s100: r => { const a = int(r, 11, 89); return a % 10 === 0 ? L.s100(r) : [['add', a, 100 - a, true], ['sub', 100, 100 - a, true]]; }
+  };
+  const D = [
+    ['Brojevi do dvadeset', 'Mrežica i još malo mrkvica.', 'Ljubičasta znamenka broji mrežice (desetice), narančasta pojedinačne mrkvice (jedinice). 14 je 1 mrežica i 4 mrkvice.', 't10', 'pvb'],
+    ['Zaveži i odveži', 'Isti broj, drukčije složen.', 'Puna kutija postaje mrežica. Odvezana mrežica opet je 10 mrkvica. Broj ostaje isti — pitajte to naglas.', 'pvx', 't10'],
+    ['Plus i minus jedinica', 'Mijenja se samo narančasta znamenka.', '21 + 3 = 24, pa 24 − 3 = 21. Mrežice se ne miču.', 'u1', 't10'],
+    ['Plus i minus mrežica', 'Mijenja se samo ljubičasta znamenka.', 'Brojite mrežice: dvadeset, trideset… Pojedinačne mrkvice ostaju iste.', 't1', 'u1'],
+    ['Dva broja', 'Mrežice s mrežicama, mrkvice s mrkvicama.', '22 + 13 = 35, pa 35 − 13 = 22. Isti brojevi, put natrag.', 'u2', 'pvb'],
+    ['Dva broja i mrežice', 'Dvoznamenkasto bez prijelaza.', 'Najprije pojedinačne, zatim mrežice. Svaki potez vidi se u znamenkama.', 'u2', 't1'],
+    ['Preko dvadeset', 'Zaveži pa odveži.', '15 + 7: kutija se napuni, zaveže se nova mrežica → 22. Zatim 22 − 7: mrežica se odveže da Piko može pojesti 7.', 'c1', 'u1'],
+    ['Preko i natrag', 'Prijelaz s brojevima do trideset.', 'Kad je težak zadatak gotov, slijedi lakši. Pohvali kako je radila, ne samo rezultat.', 'c1', 't10'],
+    ['Nova mrežica', 'Prijelaz kod dvoznamenkastih brojeva.', '18 + 5 = 23 i 23 − 5 = 18. Ništa se ne pamti „za kasnije” — sve se vidi.', 'c2', 'u2'],
+    ['Odveži kad treba', 'Minus s odvezivanjem.', 'Kad nema dovoljno pojedinačnih mrkvica, odveže se mrežica. Broj ostaje isti, tek tada Piko jede.', 'c2', 't1'],
+    ['Mala i velika mrežica', 'Prijelaz, lakše i teže.', 'Pitaj nakon minusa: „Je li ovo broj od kojeg smo krenuli?”', 'c2', 'c1'],
+    ['Veliki prijelaz', 'Dva dvoznamenkasta broja s prijelazom.', 'Ljubičasta znamenka poraste kad se zaveže mrežica i smanji se kad se odveže.', 'c3', 'u1'],
+    ['Korak po korak', 'Zbroj i razlika s prijelazom.', 'Kod 22 − 15: odveži mrežicu → 1 mrežica i 12 mrkvica. Piko pojede 5, pa 1 mrežicu. Ostaje 7.', 'c3', 'c1'],
+    ['Sigurnije s prijelazom', 'Ponovi prijelaz.', 'Ako zapne, „Piko, pokaži mi” vodi korak po korak, a zatim dolazi sličan zadatak.', 'c3', 'c2'],
+    ['22 − 15 i slični', 'Oduzimanje uz odvezivanje.', 'Prvi par je 15 + 7 = 22 i 22 − 15 = 7. Neka sama kaže zašto treba odvezati mrežicu.', 'c3', 'u2'],
+    ['Sve zajedno', 'Pregled svega.', 'Miješani zadaci od lakših do težih. Ponovite ovaj dan koliko god želite.', 'c3', 'c2'],
+    ['Do sto', 'Zbrajanje i oduzimanje do 100.', '64 + 36 = 100: deset mrežica. Pa 100 − 36: odveži jednu mrežicu da Piko može jesti. Ostaje 64.', 's100', 'c3']
+  ];
+  const UP = { t10: 'u1', pvb: 'u1', pvx: 'u1', u1: 't1', t1: 'u2', u2: 'c1', c1: 'c2', c2: 'c3', c3: 's100', s100: 's100' };
+  const easyMix = { 16: ['c1', 'u2', 't1', 't10', 'c2'] };
+  const days = D.map((d, i) => {
+    const day = i + 1, r = rng(day * 7919), seen = new Set(), tasks = [];
+    for (let k = 0; k < 5; k++) {
+      const hard = k % 2 === 0, lvl = hard ? d[3] : day >= 5 && k === 3 ? 'mi' : (easyMix[day] ? easyMix[day][k] : d[4]);
+      let pair, g = 0;
+      const key = q => q[0] + q[1];
+      do { pair = day === 15 && k === 0 ? [['add', 15, 7, true], ['sub', 22, 15, true]] : L[lvl](r); } while (pair.some(q => seen.has(key(q))) && g++ < 60);
+      pair.forEach(q => seen.add(key(q)));
+      for (const x of pair) {
+        const t = { id: 'd' + String(day).padStart(2, '0') + '-t' + String(tasks.length + 1).padStart(2, '0'), type: x[0], placeValue: x[x.length - 1], level: hard ? 'teže' : 'lakše' };
+        if (t.type === 'add' || t.type === 'sub') { t.a = x[1]; t.b = x[2]; } else if (t.type === 'miss') { t.a = x[1]; t.c = x[2]; } else t.target = x[1];
+        tasks.push(t);
+      }
+    }
+    // Prva dva para idu plus pa minus. Ostalih šest zadataka dana se izmiješa, tako da par više nije jedan do drugoga.
+    {
+      const head = tasks.slice(0, 4), rest = tasks.slice(4).map((t, j) => ({ t, pair: Math.floor(j / 2) }));
+      const together = a => a.some((x, j) => j > 0 && a[j - 1].pair === x.pair);
+      let mix = rest, g = 0;
+      do { mix = rest.slice(); for (let j = mix.length - 1; j > 0; j--) { const q = Math.floor(r() * (j + 1)); [mix[j], mix[q]] = [mix[q], mix[j]]; } } while (together(mix) && g++ < 200);
+      tasks.length = 0; tasks.push(...head, ...mix.map(x => x.t));
+      // Neki zadaci su samo na brojevnoj crti, bez mrkvica: od 3. dana dva, od 10. dana tri.
+      if (day >= 3) {
+        const can = tasks.map((t, j) => j).filter(j => j >= 4 && ['add', 'sub', 'miss'].includes(tasks[j].type) && tasks[j].placeValue);
+        const want = day >= 10 ? 3 : 2;
+        for (let j = can.length - 1; j > 0; j--) { const q = Math.floor(r() * (j + 1)); [can[j], can[q]] = [can[q], can[j]]; }
+        can.slice(0, want).forEach(j => { tasks[j].line = true; });
+      }
+      tasks.forEach((t, j) => { t.id = 'd' + String(day).padStart(2, '0') + '-t' + String(j + 1).padStart(2, '0'); });
+    }
+    // Šampionski izazov: 5 zadataka jednu razinu teže (2 para + 1 samostalni minus).
+    const cl = UP[d[3]];
+    for (let k = 0; k < 3; k++) {
+      let pair, g = 0; const key = q => q[0] + q[1];
+      do { pair = L[cl](r); } while (pair.some(q => seen.has(key(q))) && g++ < 60);
+      pair.forEach(q => seen.add(key(q)));
+      for (const x of (k < 2 ? pair : [pair[1]])) {
+        const t = { id: 'd' + String(day).padStart(2, '0') + '-c' + (tasks.length - PER_DAY + 1), type: x[0], placeValue: x[x.length - 1], level: 'šampionski', champ: true };
+        if (t.type === 'add' || t.type === 'sub') { t.a = x[1]; t.b = x[2]; } else t.target = x[1];
+        tasks.push(t);
+      }
+    }
+    tasks.forEach((t, j) => { const p = tasks[j - 1]; if (t.type === 'sub' && p && p.type === 'add' && p.a + p.b === t.a && (p.b === t.b || p.a === t.b)) t.link = { a: p.a, b: p.b }; if (t.type === 'sub' && p && p.type === 'miss' && p.c === t.a && p.a === t.b) t.link = { a: p.a, b: p.c - p.a }; });
+    return { day, title: d[0], focus: d[1], parentTip: d[2], tasks };
+  });
+  return { perDay: PER_DAY, champ: 5, days };
+})();
+if (typeof module !== 'undefined' && module.exports) module.exports = { Engine, CURRICULUM };
+
+if (typeof document !== 'undefined') (() => {
+'use strict';
+const E = Engine, data = CURRICULUM;
+const $ = id => document.getElementById(id);
+const KEY = 'pikov-vrt-brojeva-v4';
+const N = data.perDay, LAST = N - 1, CH = data.champ, TOTAL = N + CH, DAYS = data.days.length;
+const isChamp = () => progress.index >= N;
+const WORDS = ['nula', 'jedan', 'dva', 'tri', 'četiri', 'pet', 'šest', 'sedam', 'osam', 'devet', 'deset'];
+const esc = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+const plural = (n, one, few, many) => { const a = n % 10, b = n % 100; return a === 1 && b !== 11 ? one : a >= 2 && a <= 4 && !(b >= 12 && b <= 14) ? few : many; };
+let storageOK = true;
+const freshProgress = () => ({ version: 3, day: 1, index: 0, done: {}, mastery: {}, sessionCarrots: 0, stars: 0, solved: false, finished: false, variant: 0, hadHelp: false, demoSeen: false, settings: { memory: true, sound: false }, board: null, mistakes: {}, facts: { asked: 0, right: 0, missed: [] }, warmDay: 0 });
+let progress = freshProgress();
+let fx = null, fxTimer = null;
+let state, history = [], demo = false, demoCounted = false, memory = false, drag = null, suppressClickUntil = 0, audioContext, counting = null, choices = null, wrong = new Set();
+const dayData = () => data.days[progress.day - 1];
+const baseTask = () => dayData().tasks[progress.index];
+const currentTask = () => progress.variant ? E.variant(baseTask()) : E.clone(baseTask());
+const skillKey = t => t.type + ':' + (t.placeValue ? 'place' : 'small') + ':' + (t.type === 'add' ? t.a % 10 + t.b % 10 >= 10 : t.type === 'sub' ? t.a % 10 < t.b % 10 : t.type === 'miss' ? t.a % 10 > t.c % 10 : false);
+const SKILL_NAMES = { add: 'Plus', sub: 'Minus', miss: 'Koliko nedostaje', build: 'Složi broj', recognize: 'Prepoznaj broj', bundle: 'Zaveži mrežicu', exchange: 'Odveži mrežicu' };
+const skillName = t => (SKILL_NAMES[t.type] || t.type) + (t.type === 'add' && t.a % 10 + t.b % 10 >= 10 ? ' s prelaskom desetice' : t.type === 'sub' && t.a % 10 < t.b % 10 ? ' s odvezivanjem mrežice' : t.type === 'miss' && t.a % 10 > t.c % 10 ? ' s prelaskom desetice' : '');
+
+function validProgress(raw) {
+  if (!raw || raw.version !== 3 || !Number.isInteger(raw.day) || raw.day < 1 || raw.day > DAYS || !Number.isInteger(raw.index) || raw.index < 0 || raw.index > TOTAL - 1) throw Error('Ovo nije kopija napretka za ovu verziju Pikova vrta.');
+  const p = freshProgress();
+  p.day = raw.day; p.index = raw.index;
+  p.sessionCarrots = Math.max(0, Math.min(N, Number(raw.sessionCarrots) || 0));
+  p.stars = Math.max(0, Math.min(CH, Number(raw.stars) || 0));
+  for (const k of ['solved', 'finished', 'hadHelp', 'demoSeen']) p[k] = raw[k] === true;
+  p.variant = raw.variant ? 1 : 0;
+  p.settings.memory = raw.settings?.memory !== false;
+  p.settings.sound = raw.settings?.sound === true;
+  for (const d of data.days) p.done[d.day] = Array.isArray(raw.done?.[d.day]) ? d.tasks.filter(t => raw.done[d.day].includes(t.id)).map(t => t.id) : [];
+  if (raw.mastery && typeof raw.mastery === 'object') for (const d of data.days) for (const t of d.tasks) { const k = skillKey(t); p.mastery[k] = Math.max(0, Math.min(500, Number(raw.mastery[k]) || 0)); }
+  p.board = raw.board || null;
+  if (raw.mistakes && typeof raw.mistakes === 'object') for (const [k, v] of Object.entries(raw.mistakes).slice(0, 40)) if (v && Number.isInteger(v.n)) p.mistakes[String(k).slice(0, 60)] = { n: Math.min(999, v.n), ex: Array.isArray(v.ex) ? v.ex.slice(-3).map(x => String(x).slice(0, 30)) : [] };
+  if (raw.facts && typeof raw.facts === 'object') p.facts = { asked: Math.min(99999, Number(raw.facts.asked) || 0), right: Math.min(99999, Number(raw.facts.right) || 0), missed: Array.isArray(raw.facts.missed) ? raw.facts.missed.slice(-8).map(x => String(x).slice(0, 20)) : [] };
+  p.warmDay = Number(raw.warmDay) || 0;
+  return p;
+}
+function validatedBoard(c, task) {
+  const initial = E.create(task);
+  if (!c || !Array.isArray(c.pieces) || c.pieces.length > 150 || c.task?.id !== task.id) return initial;
+  const ids = new Set();
+  for (const p of c.pieces) {
+    if (!p || typeof p !== 'object' || !/^p[1-9][0-9]{0,5}$/.test(p.id) || ids.has(p.id) || !['one', 'ten'].includes(p.kind) || !['mat', 'bank', 'away'].includes(p.loc) || !['a', 'b'].includes(p.grp)) return initial;
+    ids.add(p.id);
+  }
+  const sum = s => s.pieces.reduce((a, p) => a + E.value(p), 0);
+  if (sum(c) !== sum(initial)) return initial;
+  const s = E.clone(c); s.task = task;
+  s.nextId = Math.max(1, ...s.pieces.map(p => Number(p.id.slice(1)) + 1));
+  for (const k of ['moves', 'packs', 'unpacks']) s[k] = Math.max(0, Math.min(10000, Math.floor(Number(s[k]) || 0)));
+  return s;
+}
+function save() { if (!demo) progress.board = E.clone(state); try { localStorage.setItem(KEY, JSON.stringify(progress)); storageOK = true; } catch (_) { storageOK = false; } }
+try { const saved = localStorage.getItem(KEY); if (saved) progress = validProgress(JSON.parse(saved)); } catch (_) { storageOK = false; }
+state = validatedBoard(progress.board, currentTask());
+if (progress.solved && !E.ready(state)) { progress.solved = false; progress.finished = false; }
+function shouldRecall() { const t = currentTask(); return progress.settings.memory && progress.day >= 7 && progress.index === LAST && ['add', 'sub'].includes(t.type) && !progress.hadHelp && !progress.demoSeen && !progress.variant && !progress.solved && (progress.mastery[skillKey(t)] || 0) >= 3 && state.moves === 0; }
+memory = shouldRecall();
+
+let lineView = false, lineStep = 0;
+const lineOK = t => ['add', 'sub', 'miss'].includes(t.type) && t.placeValue;
+function lineJumps(t) {
+  const sign = t.type === 'sub' ? -1 : 1, d = t.type === 'add' ? t.b : t.type === 'sub' ? t.b : t.c - t.a;
+  const out = []; let at = t.a;
+  for (let i = 0; i < Math.floor(d / 10); i++) { out.push({ from: at, to: at + sign * 10, size: 10 }); at += sign * 10; }
+  if (d % 10) out.push({ from: at, to: at + sign * (d % 10), size: d % 10 });
+  return out;
+}
+const lineDone = t => lineView && lineOK(t) && lineStep >= lineJumps(t).length;
+const inAnswer = () => !progress.solved && !demo && !memory && E.needsAnswer(currentTask()) && (E.ready(state) || lineDone(currentTask()));
+const busyCounting = () => counting && !counting.done;
+const locked = () => demo || progress.solved || memory || inAnswer() || busyCounting();
+let toastTimer = null;
+let note = null;
+function showInstruction() {
+  const t = currentTask(), el = $('instruction');
+  if (note && !progress.solved) { el.textContent = note; el.className = 'instruction coach'; return; }
+  if (progress.solved && !demo) { el.textContent = resultLine(t); el.className = 'instruction done'; return; }
+  el.textContent = demo ? 'Piko pokazuje korak po korak. Prati kako se mijenja broj.' : memory ? 'Pokušaj bez mrkvica. Možeš ih vratiti kad želiš.' : promptText(t);
+  el.className = 'instruction';
+}
+function feedback(message, kind = '') {
+  const el = $('feedback');
+  note = kind === 'coach' && message ? message : null;
+  el.hidden = true;
+  if (typeof state !== 'undefined' && state) { showInstruction(); fit(); }
+  if (kind === 'success') {
+    const t = $('toast'); t.textContent = message; t.hidden = false; t.classList.remove('show'); void t.offsetWidth; t.classList.add('show');
+    clearTimeout(toastTimer); toastTimer = setTimeout(() => { t.classList.remove('show'); t.hidden = true; }, 2600);
+    return;
+  }
+}
+
+const CARROT = '<svg class="carrot" viewBox="0 0 30 30" aria-hidden="true"><use href="#carrot"/></svg>';
+function numHTML(n, pv) { if (!pv) return '<span>' + n + '</span>'; if (n < 10) return '<span class="dig-o">' + n + '</span>'; return '<span class="dig-t">' + Math.floor(n / 10) + '</span><span class="dig-o">' + n % 10 + '</span>'; }
+function pieceHTML(p, can) {
+  const t = currentTask();
+  const tag = counting && counting.shown.has(p.id) ? '<span class="count-tag">' + counting.labels.get(p.id) + '</span>' : '';
+  const inner = p.kind === 'ten' ? '<svg class="bow" viewBox="0 0 40 24" aria-hidden="true"><use href="#bow"/></svg><span class="rod" aria-hidden="true">' + CARROT.repeat(10) + '</span>' : CARROT;
+  const fi = fx && fx.ids.has(p.id) ? fx.order.indexOf(p.id) : -1;
+  const cls = 'piece ' + p.kind + (p.grp === 'b' && !t.placeValue ? ' grp-b' : '') + (p.loc === 'away' ? ' gone' : '') + (fi >= 0 ? ' fx-' + fx.kind : '');
+  const st = fi >= 0 && p.kind === 'one' ? ' style="animation-delay:' + fi * 45 + 'ms"' : '';
+  return '<button type="button" class="' + cls + '" data-piece="' + p.id + '" aria-label="' + (p.kind === 'ten' ? 'Mrežica, 10 mrkvica' : 'Mrkvica, 1') + '"' + st + (can ? '' : ' disabled') + '>' + inner + tag + '</button>';
+}
+function framesHTML(ones, can, packBtn) {
+  const n = Math.max(1, Math.ceil(ones.length / 10));
+  let h = '<div class="frames">';
+  for (let f = 0; f < n; f++) {
+    const part = ones.slice(f * 10, f * 10 + 10);
+    h += '<div class="frame' + (part.length === 10 ? ' full' : '') + '">' + Array.from({ length: 10 }, (_, i) => '<div class="slot' + (part[i] && part[i].grp === 'b' && !currentTask().placeValue ? ' new' : '') + '">' + (part[i] ? pieceHTML(part[i], can) : '') + '</div>').join('') + '</div>';
+  }
+  h += '</div>';
+  if (packBtn) h += '<button type="button" class="button primary small-btn" data-action="pack">🎀 Spakiraj 10 u mrežicu</button>';
+  return h;
+}
+const pileHTML = (pcs, can) => '<div class="pile">' + (pcs.length ? pcs.map(p => pieceHTML(p, can)).join('') : '<span class="empty-hint">prazno</span>') + '</div>';
+const rodsHTML = (tens, can) => '<div class="rods">' + (tens.length ? tens.map(p => pieceHTML(p, can)).join('') : '<span class="empty-hint">nema mrežica</span>') + '</div>';
+function colsHTML(tens, ones, can, o) {
+  const T = tens.length, O = ones.length;
+  let h = '<div class="pv-cols"><div class="pv-col tens-col"><div class="column-label">Desetice <span>mrežice</span></div>' + rodsHTML(tens, can) + (o.unpack ? '<button type="button" class="button secondary small-btn" data-action="unpack">🎀 Odveži mrežicu</button>' : '') + (o.digits ? '<div class="pv-digit dig-t">' + T + '</div>' : '') + '</div>';
+  h += '<div class="pv-col ones-col"><div class="column-label">Jedinice <span>mrkvice</span></div>' + (o.pile ? pileHTML(ones, can) : framesHTML(ones, can, o.pack)) + (o.digits ? '<div class="pv-digit dig-o' + (O > 9 ? ' over' : '') + '">' + O + '</div>' : '') + '</div></div>';
+  if (o.digits && O > 9) h += '<p class="pv-note">' + T + ' ' + E.desNom(T) + ' i ' + O + ' ' + E.jedNom(O) + ' = ' + (T * 10 + O) + '. ' + (o.pack ? 'Više od 9 pojedinačnih — zaveži 10 u mrežicu.' : 'Isti broj, samo drukčije složen.') + '</p>';
+  return h;
+}
+function areaHTML(loc) {
+  const t = currentTask(), pv = t.placeValue, pcs = E.at(state, loc), can = !locked();
+  const tens = pcs.filter(p => p.kind === 'ten'), ones = pcs.filter(p => p.kind === 'one');
+  const title = loc === 'bank' ? (t.type === 'add' ? 'Donesi još' : t.type === 'miss' ? 'Vrt' : 'Košara') : loc === 'away' ? 'Piko je pojeo' : 'Tanjur';
+  let num = '';
+  if (loc === 'mat') { const show = t.type === 'build' || t.type === 'miss' || progress.solved || (demo && demoCounted); num = '<span class="live-number">' + (show ? numHTML(E.total(state, 'mat'), pv) : '?') + '</span>'; }
+  if (loc === 'away') num = '<span class="live-number small-num">' + E.total(state, 'away') + ' / ' + t.b + '</span>';
+  if (loc === 'bank' && t.type === 'add') num = '<span class="live-number small-num">' + E.total(state, 'bank') + '</span>';
+  let body;
+  if (loc === 'away') body = pileHTML(pcs, can);
+  else if (!pv) body = loc === 'bank' && t.type === 'build' ? pileHTML(ones, can) : framesHTML(ones, can, false);
+  else if (loc === 'bank') body = colsHTML(tens, ones, can, { pile: t.type === 'build' });
+  else body = colsHTML(tens, ones, can, { digits: !(t.type === 'recognize' && !progress.solved), pack: can && E.canPack(state), unpack: can && E.canUnpack(state) });
+  return '<section class="area ' + loc + ' drop-zone" data-dest="' + loc + '" aria-label="' + title + '"><div class="area-header"><h3>' + title + '</h3>' + num + '</div>' + body + '</section>';
+}
+function problemHTML(t) {
+  const pv = t.placeValue, solved = progress.solved || (demo && demoCounted);
+  if (t.type === 'build') return 'Složi ' + numHTML(t.target, pv) + (!pv ? ' <span class="num-word">' + WORDS[t.target] + '</span>' : '');
+  if (t.type === 'recognize') return solved ? 'To je <span class="result-num">' + numHTML(t.target, pv) + '</span>' : 'Koliko je mrkvica?';
+  if (t.type === 'add' || t.type === 'sub') {
+    const A = pv ? numHTML(t.a, true) : '<span class="grp-a-num">' + t.a + '</span>', B = pv ? numHTML(t.b, true) : '<span class="grp-b-num">' + t.b + '</span>';
+    return A + ' ' + (t.type === 'add' ? '+' : '−') + ' ' + B + ' = ' + (solved ? '<span class="result-num">' + numHTML(E.answerOf(t), pv) + '</span>' : '<span class="q">?</span>');
+  }
+  if (t.type === 'miss') return numHTML(t.a, true) + ' + ' + (solved ? '<span class="result-num">' + numHTML(t.c - t.a, true) + '</span>' : '<span class="q">?</span>') + ' = ' + numHTML(t.c, true);
+  if (t.type === 'bundle') return 'Zaveži mrežicu';
+  return 'Odveži mrežicu u broju ' + numHTML(t.target, true);
+}
+function eqPlain(t) { const r = E.answerOf(t); if (t.type === 'miss') return t.a + ' + ' + r + ' = ' + t.c; return t.type === 'add' ? t.a + ' + ' + t.b + ' = ' + r : t.a + ' − ' + t.b + ' = ' + r; }
+function resultHTML(t) {
+  const pv = t.placeValue, r = E.answerOf(t);
+  const w = h => '<span class="n">' + h + '</span>', A = w(pv ? numHTML(t.a, true) : '<span class="grp-a-num">' + t.a + '</span>'), B = w(pv ? numHTML(t.b, true) : '<span class="grp-b-num">' + t.b + '</span>');
+  if (t.type === 'add' || t.type === 'sub') {
+    const before = t.type === 'sub' && t.link && !progress.variant ? '<div class="result-before">Malo prije: ' + t.link.a + ' + ' + t.link.b + ' = ' + t.a + '</div>' : '';
+    return before + '<div class="result-eq">' + A + '<span class="op">' + (t.type === 'add' ? '+' : '−') + '</span>' + B + '<span class="op">=</span><span class="result-num">' + numHTML(r, pv) + '</span></div>' + (before ? '<div class="result-after">Minus vraća natrag!</div>' : '');
+  }
+  if (t.type === 'build' || t.type === 'recognize') return '<div class="result-eq"><span class="result-num">' + numHTML(r, pv) + '</span>' + (!pv && r <= 10 ? '<span class="num-word">' + WORDS[r] + '</span>' : '') + '</div>' + (pv && r >= 10 ? '<div class="result-after">' + Math.floor(r / 10) + ' ' + E.desNom(Math.floor(r / 10)) + ' i ' + r % 10 + ' ' + E.jedNom(r % 10) + '</div>' : '');
+  if (t.type === 'bundle') return '<div class="result-eq"><span class="result-num">' + numHTML(r, true) + '</span><span class="op">=</span><span class="dig-t">10</span><span class="op">+</span><span class="dig-o">' + r % 10 + '</span></div><div class="result-after">Isti broj, sada s mrežicom.</div>';
+  const T = Math.floor(r / 10) - 1, O = r % 10 + 10;
+  return '<div class="result-eq"><span class="result-num">' + numHTML(r, true) + '</span><span class="op">=</span>' + (T ? '<span class="dig-t">' + T * 10 + '</span><span class="op">+</span>' : '') + '<span class="dig-o">' + O + '</span></div><div class="result-after">Isti broj, samo drukčije složen.</div>';
+}
+function resultLine(t) {
+  const r = E.answerOf(t);
+  const aloud = lineView ? '' : state && state.unpacks > 0 && (t.type === 'sub') ? ' Reci naglas: zašto si odvezala mrežicu?' : state && state.packs > 0 && (t.type === 'add' || t.type === 'miss') ? ' Reci naglas: zašto si zavezala mrežicu?' : '';
+  return resultLineBase(t, r) + aloud;
+}
+function resultLineBase(t, r) {
+  if (t.type === 'add') { const next = dayData().tasks[progress.index + 1]; return 'Točno! ' + eqPlain(t) + '.' + (!progress.variant && next?.link ? ' Zapamti, sljedeći zadatak ide natrag.' : ''); }
+  if (t.type === 'sub') return t.link && !progress.variant ? 'Malo prije: ' + t.link.a + ' + ' + t.link.b + ' = ' + t.a + '. Minus vraća natrag!' : 'Točno! ' + eqPlain(t) + '.';
+  if (t.type === 'miss') return 'Točno! ' + eqPlain(t) + '. Toliko je nedostajalo do ' + t.c + '.';
+  if (t.type === 'build' || t.type === 'recognize') return t.placeValue && r >= 10 ? Math.floor(r / 10) + ' ' + E.desNom(Math.floor(r / 10)) + ' i ' + r % 10 + ' ' + E.jedNom(r % 10) + '.' : 'Točno!';
+  if (t.type === 'bundle') return r + ' = 10 + ' + r % 10 + '. Isti broj, sada s mrežicom.';
+  const T = Math.floor(r / 10) - 1, O = r % 10 + 10;
+  return r + ' = ' + (T ? T * 10 + ' + ' : '') + O + '. Isti broj, samo drukčije složen.';
+}
+function promptText(t) {
+  const n = t.target;
+  if (t.type === 'build') return t.placeValue ? 'Složi broj ' + n + ' od mrežica i mrkvica.' : 'Stavi ' + n + ' ' + plural(n, 'mrkvicu', 'mrkvice', 'mrkvica') + ' na tanjur.';
+  if (t.type === 'recognize') return t.placeValue ? 'Pogledaj mrežice i mrkvice. Koji je to broj?' : 'Pogledaj kutiju. Koliko mrkvica vidiš?';
+  if (t.type === 'add') return 'Na tanjuru je ' + t.a + '. Donesi još ' + t.b + '. Koliko ih je sada?';
+  if (t.type === 'miss') return 'Piko ima ' + t.a + ' mrkvica, a želi ' + t.c + '. Donosi iz vrta dok na tanjuru ne bude ' + t.c + '.';
+  if (t.type === 'sub') return t.link && !progress.variant ? 'Malo prije: ' + t.link.a + ' + ' + t.link.b + ' = ' + t.a + '. Sada Piko pojede onih ' + t.b + '. Koliko ostane?' : 'Na tanjuru je ' + t.a + '. Piko pojede ' + t.b + '. Koliko ostane?';
+  if (t.type === 'bundle') return 'Na tanjuru je ' + n + ' mrkvica. Kad je kutija puna, zaveži 10 u jednu mrežicu.';
+  return 'Odveži jednu mrežicu na 10 mrkvica. Je li se broj promijenio?';
+}
+function questionText(t) {
+  if (t.type === 'add') return 'Koliko je sada mrkvica?';
+  if (t.type === 'miss') return 'Koliko si donijela?';
+  if (t.type === 'sub') return 'Koliko je ostalo?';
+  if (t.type === 'recognize') return t.placeValue ? 'Koji je to broj?' : 'Koliko mrkvica vidiš?';
+  return 'Koji je broj sada?';
+}
+const carrotSVG = '<svg viewBox="0 0 30 30" aria-hidden="true"><path d="M13 9Q7 13 5 25Q16 21 20 15Q23 10 18 8Z" fill="currentColor"/><path d="M17 8L17 2M19 8L25 3M20 10L28 9" fill="none" stroke="#478f50" stroke-width="3" stroke-linecap="round"/><path d="M10 15L13 17M7 21L9 22" stroke="#a14f21" stroke-width="1.3"/></svg>';
+function render() {
+  const t = currentTask(), d = dayData();
+  $('pet-caption').textContent = isChamp() && !progress.finished ? '★ Šampionski zadatak ' + (progress.index - N + 1) + ' od ' + CH : progress.sessionCarrots === N ? 'Piko uživa u svojoj užini. Hvala ti!' : 'Još ' + (N - progress.sessionCarrots) + ' ' + plural(N - progress.sessionCarrots, 'mrkvica', 'mrkvice', 'mrkvica') + ' do Pikove užine.';
+  $('carrot-progress').innerHTML = Array.from({ length: N }, (_, i) => '<span class="carrot-slot ' + (i < progress.sessionCarrots ? 'earned' : '') + (i === progress.sessionCarrots && !progress.finished ? ' now' : '') + '">' + carrotSVG + '</span>').join('') + '<span class="star-sep"></span>' + Array.from({ length: CH }, (_, i) => '<span class="star-slot' + (i < progress.stars ? ' earned' : '') + '" aria-hidden="true">★</span>').join('');
+  $('carrot-progress').setAttribute('aria-label', progress.sessionCarrots + ' od ' + N + ' mrkvica, ' + progress.stars + ' od ' + CH + ' zvjezdica');
+  $('pet').querySelector('svg').dataset.fed = String(Math.floor(progress.sessionCarrots * 4 / N));
+  $('exercise-label').textContent = isChamp() ? '★ Šampionski zadatak ' + (progress.index - N + 1) + ' od ' + CH : 'Vježba ' + (progress.index + 1) + ' od ' + N + (t.level ? ' · ' + t.level : '');
+  $('game').classList.toggle('champ', isChamp());
+  $('mode-label').textContent = isChamp() && !demo ? 'Šampionski izazov' : demo ? 'Piko pokazuje' : memory ? 'Pokušaj se prisjetiti' : progress.variant ? 'Sada ti, korak po korak' : t.type === 'sub' && t.link ? 'Put natrag' : 'Složi i istraži';
+  $('problem').innerHTML = problemHTML(t);
+  showInstruction();
+  $('game').hidden = progress.finished;
+  $('day-finish').hidden = !progress.finished;
+  $('next-day').hidden = progress.day === DAYS;
+  $('memory-panel').hidden = !memory || progress.solved;
+  $('board').hidden = memory || !!warm;
+  $('problem').hidden = !!warm; $('instruction').hidden = !!warm;
+  $('board').className = 'board' + (['recognize', 'bundle', 'exchange'].includes(t.type) ? ' single' : '') + (progress.day >= 10 ? ' tens-compact' : '');
+  let html = '';
+  if (t.type === 'build' || t.type === 'add' || t.type === 'miss') html = areaHTML('bank') + areaHTML('mat');
+  else if (t.type === 'sub') html = areaHTML('mat') + areaHTML('away');
+  else html = areaHTML('mat');
+  $('board').innerHTML = lineView && lineOK(t) ? lineHTML(t) : html;
+  $('line-btn').hidden = !lineOK(t) || memory || progress.solved || demo || !!t.line;
+  $('line-btn').textContent = lineView ? '🥕 Mrkvice' : '📏 Crta';
+  const ans = inAnswer();
+  $('answer-panel').hidden = !ans || !!warm;
+  if (ans) {
+    if (!choices) choices = E.choices(t);
+    $('answer-question').textContent = questionText(t);
+    $('choices').innerHTML = choices.map(n => '<button type="button" class="choice' + (wrong.has(n) ? ' wrong' : '') + '" data-choice="' + n + '"' + (wrong.has(n) || busyCounting() ? ' disabled' : '') + ' aria-label="Broj ' + n + '">' + numHTML(n, t.placeValue) + '</button>').join('');
+    $('count-btn').disabled = !!busyCounting(); $('count-btn').hidden = lineView;
+  }
+  $('demo-controls').hidden = !demo;
+  $('task-controls').hidden = demo || !!warm;
+  $('undo').disabled = !history.length || progress.solved || memory || !!busyCounting();
+  $('reset').disabled = progress.solved || !!busyCounting();
+  $('hint').disabled = progress.solved;
+  $('show-demo').disabled = progress.solved;
+  $('check').hidden = progress.solved || ans;
+  $('next').hidden = !progress.solved;
+  $('next').textContent = progress.index === LAST ? 'Pikova užina' : progress.index === TOTAL - 1 ? 'Šampionski pehar' : isChamp() ? 'Sljedeći šampionski' : 'Sljedeća vježba';
+  $('result-panel').hidden = true;
+  const champDone = progress.index === TOTAL - 1 && progress.solved;
+  $('finish-mark').textContent = champDone ? '🏆' : '✦';
+  $('finish-title').textContent = champDone ? 'Šampionka dana!' : 'Deset mrkvica za Pika!';
+  $('finish-text').textContent = champDone ? 'Riješila si i svih ' + CH + ' šampionskih zadataka. Piko je ponosan na tebe!' : 'Piko je sit i sretan. Želiš li još ' + CH + ' težih šampionskih zadataka za zlatne zvjezdice?';
+  $('champ-start').hidden = champDone;
+  $('demo-next').textContent = E.ready(state) ? (E.needsAnswer(t) && !demoCounted ? 'Prebroji i pokaži odgovor' : 'Sada pokušaj ti') : 'Sljedeći korak';
+  $('demo-next').disabled = !!busyCounting();
+  $('memory-enabled').checked = progress.settings.memory;
+  $('sound-enabled').checked = progress.settings.sound;
+  fit();
+}
+function fit() {
+  const board = $('board'), mem = $('memory-panel'); if (!board) return;
+  board.style.zoom = ''; mem.style.zoom = '';
+  if ($('game').hidden) { placePiko(); return; }
+  const b = board.hidden ? mem : board;
+  const fits = () => document.documentElement.scrollHeight <= window.innerHeight;
+  if (fits()) { placePiko(); return; }
+  // largest size at which the whole page still fits on the screen
+  let lo = 0.45, hi = 1;
+  for (let i = 0; i < 7; i++) { const z = (lo + hi) / 2; b.style.zoom = z; if (fits()) lo = z; else hi = z; }
+  b.style.zoom = lo;
+  placePiko();
+}
+function placePiko() {
+  const pet = $('pet'), g = $('game'), m = document.querySelector('#board .area.mat');
+  if (!m || g.hidden || $('board').hidden) { pet.hidden = true; return; }
+  pet.hidden = false;
+  const gr = g.getBoundingClientRect(), mr = m.getBoundingClientRect(), z = parseFloat($('board').style.zoom) || 1;
+  const h = (parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--piko-h')) || 112) * z / 0.8;
+  pet.style.left = (mr.left - gr.left) + 'px'; pet.style.width = mr.width + 'px';
+  pet.style.top = (mr.top - gr.top - h * 0.8) + 'px'; pet.style.height = h + 'px';
+}
+window.addEventListener('resize', () => fit());
+function lineHTML(t) {
+  const J = lineJumps(t), sign = t.type === 'sub' ? -1 : 1, end = t.type === 'miss' ? t.c : E.answerOf(t);
+  const lo = Math.floor(Math.min(t.a, end) / 10) * 10, hi = Math.max(lo + 10, Math.ceil(Math.max(t.a, end) / 10) * 10);
+  const W = 900, L = 30, R = 870, x = n => L + (n - lo) * (R - L) / (hi - lo), Y = 150;
+  let g = '';
+  for (let d = lo; d < hi; d += 10) g += '<rect x="' + x(d) + '" y="' + (Y - 26) + '" width="' + (x(d + 10) - x(d)) + '" height="52" rx="6" class="nl-band ' + ((d / 10) % 2 ? 'odd' : 'even') + '"/>';
+  g += '<line x1="' + L + '" y1="' + Y + '" x2="' + R + '" y2="' + Y + '" class="nl-axis"/>';
+  for (let n = lo; n <= hi; n++) { const big = n % 10 === 0, five = n % 5 === 0; g += '<line x1="' + x(n) + '" y1="' + (Y - (big ? 14 : five ? 9 : 5)) + '" x2="' + x(n) + '" y2="' + (Y + (big ? 14 : five ? 9 : 5)) + '" class="nl-tick"/>'; if (big) g += '<text x="' + x(n) + '" y="' + (Y + 52) + '" class="nl-num nl-ten">' + n + '</text>'; else if (five && hi - lo <= 40) g += '<text x="' + x(n) + '" y="' + (Y + 44) + '" class="nl-num nl-five">' + n + '</text>'; }
+  g += '<circle cx="' + x(t.a) + '" cy="' + Y + '" r="9" class="nl-start"/><text x="' + x(t.a) + '" y="' + (Y - 34) + '" class="nl-num nl-a">' + t.a + '</text>';
+  J.forEach((j, i) => {
+    if (i >= lineStep) return;
+    const x1 = x(j.from), x2 = x(j.to), h = j.size === 10 ? 92 : 62, mid = (x1 + x2) / 2;
+    g += '<path d="M' + x1 + ' ' + (Y - 6) + ' Q' + mid + ' ' + (Y - h * 1.6) + ' ' + x2 + ' ' + (Y - 6) + '" class="nl-jump ' + (j.size === 10 ? 'ten' : 'one') + '"/>';
+    g += '<text x="' + mid + '" y="' + (Y - h * 0.9 - 6) + '" class="nl-lab ' + (j.size === 10 ? 'ten' : 'one') + '">' + (sign > 0 ? '+' : '−') + j.size + '</text>';
+    const last = i === J.length - 1, show = !last || progress.solved || t.type === 'miss';
+    g += '<circle cx="' + x2 + '" cy="' + Y + '" r="7" class="nl-land"/>' + (show && j.to % 10 === 0 ? '' : '<text x="' + x2 + '" y="' + (Y + 80) + '" class="nl-num nl-land-num">' + (show ? j.to : '?') + '</text>');
+  });
+  if (t.type === 'miss') g += '<text x="' + (x(t.c) + 4) + '" y="' + (Y - 118) + '" class="nl-goal">★ ' + t.c + '</text><line x1="' + x(t.c) + '" y1="' + (Y - 110) + '" x2="' + x(t.c) + '" y2="' + (Y - 28) + '" class="nl-goal-line"/>';
+  const left = J.length - lineStep;
+  const say = left > 0 ? (lineStep === 0 ? 'Kreni od ' + t.a + '. ' : '') + 'Skoči ' + (sign > 0 ? 'naprijed ' : 'natrag ') + J[lineStep].size + '.' : t.type === 'miss' ? 'Zbroji skokove: koliko je to ukupno?' : 'Gdje si stala?';
+  return '<div class="numline"><svg viewBox="0 0 ' + W + ' 256" role="img" aria-label="Brojevna crta">' + g + '</svg><div class="nl-bar"><span>' + say + '</span>' + (left > 0 ? '<button type="button" class="button primary" data-line="jump">Skoči ' + (sign > 0 ? '+' : '−') + J[lineStep].size + '</button>' : '') + '</div></div>';
+}
+function stopCount() { if (counting?.timer) clearInterval(counting.timer); counting = null; }
+function startCount(done) {
+  stopCount();
+  const mat = E.at(state, 'mat'), seq = [];
+  let run = 0;
+  mat.filter(p => p.kind === 'ten').forEach(p => seq.push([p.id, run += 10]));
+  mat.filter(p => p.kind === 'one').forEach(p => seq.push([p.id, run += 1]));
+  if (!seq.length) { render(); feedback('Na tanjuru nije ostala nijedna mrkvica. To je 0.', 'coach'); done && done(0); return; }
+  counting = { labels: new Map(seq), shown: new Set(), order: seq.map(x => x[0]), timer: null, done: false };
+  const finish = () => { counting.done = true; render(); done && done(run); };
+  if (window.matchMedia?.('(prefers-reduced-motion: reduce)').matches) { seq.forEach(x => counting.shown.add(x[0])); feedback('Brojimo: ' + seq.map(x => x[1]).join(', ') + '.', 'coach'); finish(); return; }
+  let i = 0; render();
+  counting.timer = setInterval(() => {
+    const id = counting.order[i++]; counting.shown.add(id); tick();
+    render(); feedback('Brojimo: ' + counting.order.slice(0, i).map(x => counting.labels.get(x)).join(', ') + (i < seq.length ? ' …' : '.'), 'coach');
+    if (i >= seq.length) { clearInterval(counting.timer); counting.timer = null; setTimeout(finish, 350); }
+  }, 520);
+}
+function markFx(prev, next, kind) {
+  const old = new Set(prev.pieces.map(p => p.id)), fresh = next.pieces.filter(p => !old.has(p.id)).map(p => p.id);
+  clearTimeout(fxTimer); fx = fresh.length ? { kind, ids: new Set(fresh), order: fresh } : null;
+  fxTimer = setTimeout(() => { fx = null; }, 1300);
+}
+function commit(result, extra, kind) {
+  if (!result.ok) { feedback(result.message, 'coach'); return false; }
+  history.push(E.clone(state)); if (history.length > 100) history.shift();
+  if (kind) markFx(state, result.state, kind); else fx = null;
+  state = result.state; stopCount(); choices = null; wrong.clear();
+  save(); render();
+  feedback(inAnswer() ? result.message + ' Sve je složeno — sada odaberi broj.' : result.message);
+  tone(false); extra && extra(); return true;
+}
+function attempt(id, dest) { if (locked()) return false; return commit(E.move(state, id, dest)); }
+function tapPiece(id) {
+  if (locked()) return;
+  const p = state.pieces.find(x => x.id === id), t = currentTask();
+  if (!p) return;
+  let dest = null;
+  if (p.loc === 'bank' || p.loc === 'away') dest = 'mat';
+  else if (t.type === 'build' || (t.type === 'miss' && p.grp === 'b')) dest = 'bank';
+  else if (t.type === 'sub') dest = 'away';
+  if (!dest) { feedback(t.type === 'add' ? 'Ova mrkvica ostaje na tanjuru. Donesi one iz dijela „Donesi još”.' : t.type === 'bundle' || t.type === 'exchange' ? 'Mrkvice ostaju na tanjuru. Koristi gumb ispod kutije.' : 'Mrkvica ostaje na mjestu.', 'coach'); return; }
+  attempt(id, dest);
+}
+function cleanDrag() { if (drag?.ghost) drag.ghost.remove(); document.querySelectorAll('.drop-hover').forEach(el => el.classList.remove('drop-hover')); drag = null; }
+$('board').addEventListener('pointerdown', ev => {
+  const b = ev.target.closest('[data-piece]');
+  if (!b || b.disabled || locked() || ev.button > 0) return;
+  drag = { id: b.dataset.piece, x: ev.clientX, y: ev.clientY, moved: false, source: b, ghost: null, pointerId: ev.pointerId };
+});
+document.addEventListener('pointermove', ev => {
+  if (!drag || ev.pointerId !== drag.pointerId) return;
+  if (!drag.moved && Math.hypot(ev.clientX - drag.x, ev.clientY - drag.y) > 6) {
+    drag.moved = true;
+    drag.ghost = drag.source.cloneNode(true); drag.ghost.classList.add('drag-ghost'); drag.ghost.removeAttribute('data-piece'); drag.ghost.setAttribute('aria-hidden', 'true');
+    document.body.appendChild(drag.ghost); drag.source.style.opacity = '.3';
+  }
+  if (!drag.moved) return;
+  ev.preventDefault(); drag.ghost.style.left = ev.clientX + 'px'; drag.ghost.style.top = ev.clientY + 'px';
+  document.querySelectorAll('.drop-hover').forEach(el => el.classList.remove('drop-hover'));
+  const target = document.elementFromPoint(ev.clientX, ev.clientY)?.closest('[data-dest]');
+  if (target) target.classList.add('drop-hover');
+}, { passive: false });
+document.addEventListener('pointerup', ev => {
+  if (!drag || ev.pointerId !== drag.pointerId) return;
+  const old = drag;
+  if (old.moved) {
+    const target = document.elementFromPoint(ev.clientX, ev.clientY)?.closest('[data-dest]');
+    suppressClickUntil = Date.now() + 450; old.source.style.opacity = ''; cleanDrag();
+    const p = state.pieces.find(x => x.id === old.id);
+    if (target && p && target.dataset.dest !== p.loc) attempt(old.id, target.dataset.dest);
+    else feedback('Mrkvica je ostala na svom mjestu. Dovuci je na drugo mjesto ili je samo dodirni.');
+  } else cleanDrag();
+});
+document.addEventListener('pointercancel', () => { if (drag?.source) drag.source.style.opacity = ''; cleanDrag(); });
+$('board').addEventListener('click', ev => {
+  const action = ev.target.closest('[data-action]');
+  if (action) { if (locked()) return; const k = action.dataset.action; if (commit(k === 'pack' ? E.pack(state) : E.unpack(state), null, k)) window.PikoStick && PikoStick.pack(k); return; }
+  const piece = ev.target.closest('[data-piece]');
+  if (piece && Date.now() >= suppressClickUntil) tapPiece(piece.dataset.piece);
+});
+$('choices').addEventListener('click', ev => {
+  const b = ev.target.closest('[data-choice]');
+  if (!b || !inAnswer() || busyCounting()) return;
+  const n = Number(b.dataset.choice), t = currentTask(), c = E.answerOf(t);
+  if (n === c) { if (lineView && !E.ready(state)) { let g = 0; while (!E.ready(state) && g++ < 200) { const r = E.apply(state, E.nextStep(state)); if (!r.ok) break; state = r.state; } } completeTask(); return; }
+  wrong.add(n); progress.hadHelp = true; { const k = skillName(t), m = progress.mistakes[k] || { n: 0, ex: [] }; m.n++; m.ex = m.ex.concat(eqPlain(t) + ' (rekla ' + n + ')').slice(-3); progress.mistakes[k] = m; } save();
+  if (lineView) { render(); const J = lineJumps(t); feedback('Još nije ' + n + '. Na crti: od ' + t.a + ' ' + J.map(j => (t.type === 'sub' ? '−' : '+') + j.size).join(', ') + '. Gdje si stala? Taj broj odaberi.', 'coach'); return; }
+  window.PikoStick && PikoStick.think();
+  feedback('Još nije ' + n + '. Pogledaj — Piko broji s tobom.', 'coach');
+  startCount(total => feedback('Ukupno je ' + total + '. Sada ti odaberi taj broj.', 'coach'));
+});
+$('line-btn').addEventListener('click', () => { if (progress.solved || demo || busyCounting()) return; lineView = !lineView; lineStep = 0; choices = null; wrong.clear(); progress.hadHelp = progress.hadHelp || lineView; save(); render(); feedback(lineView ? 'Isti zadatak na brojevnoj crti. Skači po deset, pa po jedan.' : ''); });
+document.addEventListener('click', ev => { const b = ev.target.closest('[data-line="jump"]'); if (!b || !lineView) return; lineStep++; tick(); render(); feedback(''); });
+$('count-btn').addEventListener('click', () => { if (!inAnswer() || busyCounting()) return; progress.hadHelp = true; save(); startCount(total => feedback('Prebrojili smo: ' + total + '. Odaberi taj broj.', 'coach')); });
+
+function startTask(index, variant = 0) {
+  cleanDrag(); stopCount();
+  progress.index = index; progress.variant = variant; progress.solved = false; progress.finished = false;
+  progress.hadHelp = !!variant; progress.demoSeen = !!variant;
+  history = []; demo = false; demoCounted = false; choices = null; wrong.clear(); lineView = !!(progress.variant ? E.variant(baseTask()) : baseTask()).line; lineStep = 0;
+  state = E.create(currentTask()); memory = shouldRecall() && !currentTask().line; $('memory-answer').value = ''; $('show-demo').hidden = true;
+  save(); render();
+  window.PikoStick && PikoStick.task(currentTask());
+  feedback(currentTask().line && !progress.variant ? 'Ovaj zadatak je samo na brojevnoj crti.' : memory ? 'Pokušaj se prisjetiti. Ako zatreba, mrkvice su odmah tu.' : inAnswer() ? 'Pogledaj dobro, pa odaberi broj.' : 'Dodirni mrkvicu ili je dovuci.');
+}
+let warm = null;
+function warmFacts(day) {
+  let seed = day * 104729 + (progress.facts.asked || 0); const r = () => { seed = (seed * 1103515245 + 12345) % 2147483648; return seed / 2147483648; };
+  const out = [];
+  while (out.length < 3) {
+    const a = 2 + Math.floor(r() * 8), b = 2 + Math.floor(r() * 8);
+    const q = out.length === 1 ? { a: a + b, b, op: '−', ans: a } : { a, b, op: '+', ans: a + b };
+    if (a + b < 11 || out.some(o => o.a === q.a && o.b === q.b)) continue;
+    const opts = [q.ans]; for (const d of [1, -1, 2, 10, -2]) { const v = q.ans + d; if (v >= 0 && v <= 20 && !opts.includes(v) && opts.length < 3) opts.push(v); }
+    for (let j = opts.length - 1; j > 0; j--) { const k = Math.floor(r() * (j + 1)); [opts[j], opts[k]] = [opts[k], opts[j]]; }
+    q.opts = opts; out.push(q);
+  }
+  return out;
+}
+function warmRender() {
+  const w = $('warmup');
+  if (!warm) { w.hidden = true; return; }
+  const q = warm.list[warm.i];
+  w.hidden = false;
+  w.innerHTML = '<p class="warm-title">Zagrijavanje ' + (warm.i + 1) + ' od 3 · računi do 20, bez žurbe</p><div class="warm-q">' + q.a + ' ' + q.op + ' ' + q.b + ' = ?</div><div class="choices">' + q.opts.map(n => '<button type="button" class="choice" data-warm="' + n + '"' + (warm.wrong.includes(n) ? ' disabled' : '') + '>' + n + '</button>').join('') + '</div><button type="button" class="button quiet" data-warm="skip">Preskoči zagrijavanje</button>';
+}
+document.addEventListener('click', ev => {
+  const b = ev.target.closest('[data-warm]'); if (!b || !warm) return;
+  if (b.dataset.warm === 'skip') { warm = null; warmRender(); render(); return; }
+  const q = warm.list[warm.i], n = Number(b.dataset.warm);
+  if (!warm.wrong.length) { progress.facts.asked++; if (n === q.ans) progress.facts.right++; else progress.facts.missed = progress.facts.missed.concat(q.a + ' ' + q.op + ' ' + q.b).slice(-8); }
+  if (n !== q.ans) { warm.wrong.push(n); save(); warmRender(); return; }
+  tick(); warm.i++; warm.wrong = [];
+  if (warm.i >= warm.list.length) { warm = null; warmRender(); render(); feedback('Zagrijana si! Sada prvi zadatak.'); } else warmRender();
+  save();
+});
+function startDay(day) {
+  progress.day = day; progress.sessionCarrots = 0; progress.stars = 0; startTask(0); closeParent(); window.scrollTo({ top: 0, behavior: 'auto' });
+  warm = { list: warmFacts(day), i: 0, wrong: [] }; warmRender(); render();
+}
+function tick() {
+  if (!progress.settings.sound) return;
+  try { audioContext = audioContext || new (window.AudioContext || window.webkitAudioContext)(); const now = audioContext.currentTime, o = audioContext.createOscillator(), g = audioContext.createGain(); o.connect(g); g.connect(audioContext.destination); o.frequency.value = 660; g.gain.setValueAtTime(.03, now); g.gain.exponentialRampToValueAtTime(.001, now + .08); o.start(now); o.stop(now + .09); } catch (_) {}
+}
+function tone(success) {
+  if (!progress.settings.sound) return;
+  try {
+    audioContext = audioContext || new (window.AudioContext || window.webkitAudioContext)(); audioContext.resume();
+    const now = audioContext.currentTime;
+    (success ? [523, 659, 784] : [330]).forEach((f, i) => { const o = audioContext.createOscillator(), g = audioContext.createGain(); o.connect(g); g.connect(audioContext.destination); o.frequency.value = f; o.type = 'sine'; g.gain.setValueAtTime(0, now + i * .1); g.gain.linearRampToValueAtTime(.055, now + i * .1 + .01); g.gain.exponentialRampToValueAtTime(.001, now + i * .1 + .2); o.start(now + i * .1); o.stop(now + i * .1 + .22); });
+  } catch (_) {}
+}
+function celebrate() {
+  const pet = $('pet').querySelector('svg'); pet.classList.remove('is-happy', 'is-eating'); void pet.getBoundingClientRect(); pet.classList.add('is-happy', 'is-eating'); setTimeout(() => pet.classList.remove('is-happy', 'is-eating'), 1800);
+  const layer = $('celebration'); layer.replaceChildren();
+  const reduced = window.matchMedia?.('(prefers-reduced-motion: reduce)').matches;
+  const colors = ['#eaa448', '#6da87f', '#8e7bc1', '#5b9ccc', '#d9819e'];
+  for (let i = 0; i < (reduced ? 12 : 42); i++) { const p = document.createElement('i'); p.className = 'spark'; const a = (i / 42) * Math.PI * 2; p.style.setProperty('--dx', Math.cos(a) * (80 + Math.random() * 210) + 'px'); p.style.setProperty('--dy', Math.sin(a) * (60 + Math.random() * 150) + 'px'); p.style.setProperty('--rot', Math.random() * 500 + 'deg'); p.style.setProperty('--spark-color', colors[i % colors.length]); layer.appendChild(p); }
+  setTimeout(() => layer.replaceChildren(), reduced ? 700 : 1400); tone(true);
+}
+function successText(t, fromMemory) {
+  const base = fromMemory ? 'Prisjetila si se! ' : 'Točno! ';
+  const prize = isChamp() ? ' Šampionska zvjezdica!' : ' Jedna mrkvica za Pika.';
+  const next = dayData().tasks[progress.index + 1];
+  if (t.type === 'miss') return base + eqPlain(t) + '.' + prize;
+  if (t.type === 'add' || t.type === 'sub') return base + eqPlain(t) + '.' + (t.type === 'add' && !progress.variant && next?.link ? ' Zapamti — sljedeći zadatak ide natrag.' : '') + prize;
+  if (t.type === 'build') return base + 'Složila si ' + t.target + '.' + prize;
+  if (t.type === 'recognize') return base + 'To je ' + t.target + '.' + prize;
+  return base + 'Broj je ostao ' + t.target + ', samo je drukčije složen.' + prize;
+}
+function completeTask(fromMemory = false) {
+  if (progress.solved || demo) return;
+  if (fromMemory) { let guard = 0; while (!E.ready(state) && guard++ < 200) { const r = E.apply(state, E.nextStep(state)); if (!r.ok) break; state = r.state; } }
+  if (!E.ready(state)) return;
+  stopCount();
+  progress.solved = true; if (isChamp()) progress.stars = Math.min(CH, progress.stars + 1); else progress.sessionCarrots = Math.min(N, progress.sessionCarrots + 1);
+  const key = progress.day; progress.done[key] = progress.done[key] || [];
+  if (!progress.done[key].includes(baseTask().id)) progress.done[key].push(baseTask().id);
+  if (!progress.hadHelp && !progress.demoSeen) { const k = skillKey(currentTask()); progress.mastery[k] = (progress.mastery[k] || 0) + 1; }
+  memory = false; save(); render(); $('show-demo').hidden = true;
+  feedback(successText(currentTask(), fromMemory), 'success'); celebrate(); window.PikoStick && PikoStick.cheer(isChamp(), progress.stars, CH);
+}
+function showBlocks(reason) { memory = false; progress.hadHelp = true; $('memory-answer').value = ''; save(); render(); feedback(reason || 'Mrkvice su tu. Složi ih korak po korak.', 'coach'); }
+$('check').addEventListener('click', () => {
+  if (progress.solved || demo || busyCounting()) return;
+  if (memory) {
+    const input = $('memory-answer').value.trim();
+    if (!/^[0-9]{1,3}$/.test(input)) { feedback('Upiši broj ili odaberi „Trebam mrkvice”.', 'coach'); return; }
+    if (Number(input) === E.answerOf(currentTask())) completeTask(true);
+    else { showBlocks('Pogledajmo zajedno s mrkvicama. Piko ti može pokazati svaki korak.'); $('show-demo').hidden = false; }
+    return;
+  }
+  if (E.ready(state) && !E.needsAnswer(currentTask())) completeTask();
+  else if (lineView) { progress.hadHelp = true; save(); feedback(lineHint(currentTask()), 'coach'); }
+  else { progress.hadHelp = true; save(); feedback(E.hint(state), 'coach'); $('show-demo').hidden = false; }
+});
+$('next').addEventListener('click', () => { if (!progress.solved) return; if (progress.index === LAST || progress.index === TOTAL - 1) { progress.finished = true; save(); render(); celebrate(); window.PikoStick && PikoStick.feast(); } else startTask(progress.index + 1); });
+$('champ-start').addEventListener('click', () => { progress.stars = 0; startTask(N); window.scrollTo({ top: 0, behavior: 'auto' }); });
+$('undo').addEventListener('click', () => { if (demo || progress.solved || memory || !history.length || busyCounting()) return; state = history.pop(); stopCount(); choices = null; wrong.clear(); save(); render(); feedback('Vratili smo jedan potez. Možeš pokušati drukčije.'); });
+$('reset').addEventListener('click', () => { if (progress.solved || demo || busyCounting()) return; state = E.create(currentTask()); stopCount(); history = []; choices = null; wrong.clear(); memory = false; progress.hadHelp = true; save(); render(); feedback('Krenimo ponovno, polako.'); });
+function lineHint(t) {
+  const J = lineJumps(t), left = J.length - lineStep, sign = t.type === 'sub' ? 'natrag' : 'naprijed';
+  if (left > 0) return 'Kreni od ' + t.a + '. ' + (J.filter(j => j.size === 10).length ? 'Najprije skoči ' + sign + ' po deset — svaki skok preskoči jedno obojeno polje. ' : '') + (J[J.length - 1].size < 10 ? 'Zatim ' + J[J.length - 1].size + ' malih koraka.' : '');
+  return t.type === 'miss' ? 'Zbroji sve skokove: desetice pa jedinice.' : 'Pogledaj gdje je zadnji skok stao. Taj broj odaberi.';
+}
+$('hint').addEventListener('click', () => { if (progress.solved) return; if (memory) showBlocks(); progress.hadHelp = true; save(); if (lineView) { feedback(lineHint(currentTask()), 'coach'); return; } feedback(E.hint(state), 'coach'); $('show-demo').hidden = false; });
+$('show-blocks').addEventListener('click', () => showBlocks());
+$('show-demo').addEventListener('click', () => {
+  if (progress.solved) return;
+  progress.hadHelp = true; progress.demoSeen = true; memory = false; history = []; stopCount(); choices = null; wrong.clear();
+  state = E.create(currentTask()); save(); demo = true; demoCounted = false; render();
+  feedback('Piko kreće od početka. Ti biraš kada je sljedeći korak.', 'coach');
+});
+$('demo-next').addEventListener('click', () => {
+  if (!demo || busyCounting()) return;
+  const t = currentTask();
+  if (E.ready(state)) {
+    if (E.needsAnswer(t) && !demoCounted) { demoCounted = true; startCount(() => { render(); feedback('Odgovor je ' + E.answerOf(t) + '. Sada je tvoj red!', 'coach'); }); return; }
+    const again = !!progress.variant; startTask(progress.index, 1);
+    feedback(again ? 'Sada ti! Pokušaj ovaj zadatak sama.' : 'Sada ti! Sličan zadatak, novi brojevi.', 'coach'); return;
+  }
+  const step = E.nextStep(state), r = E.apply(state, step);
+  if (r.ok) { if (step.kind !== 'move') markFx(state, r.state, step.kind); else fx = null; state = r.state; render(); feedback(step.label + ' ' + (E.ready(state) ? 'Sve je složeno.' : r.message), 'coach'); }
+  else feedback('Pokušajmo ponovno od početka.', 'coach');
+});
+$('demo-exit').addEventListener('click', () => startTask(progress.index, 1));
+for (const digit of ['1', '2', '3', '4', '5', '6', '7', '8', '9', '0', 'Obriši']) { const b = document.createElement('button'); b.type = 'button'; b.className = 'button'; b.textContent = digit; b.addEventListener('click', () => { const input = $('memory-answer'); if (digit === 'Obriši') input.value = input.value.slice(0, -1); else if (input.value.length < 3) input.value += digit; input.focus(); }); $('number-pad').appendChild(b); }
+$('memory-answer').addEventListener('keydown', ev => { if (ev.key === 'Enter') $('check').click(); });
+function renderStuck() {
+  const m = Object.entries(progress.mistakes || {}).sort((a, b) => b[1].n - a[1].n);
+  const f = progress.facts || { asked: 0, right: 0, missed: [] };
+  let h = m.length ? '<ul>' + m.map(([k, v]) => '<li><b>' + esc(k) + '</b>: ' + v.n + '× krivo' + (v.ex.length ? ' · npr. ' + v.ex.map(esc).join(', ') : '') + '</li>').join('') + '</ul>' : '<p class="small">Još nema krivih odabira.</p>';
+  h += '<p class="small">Računi do 20 u zagrijavanju: ' + (f.asked ? f.right + ' od ' + f.asked + ' točno iz prve' + (f.missed.length ? ' · zapelo na: ' + f.missed.map(esc).join(', ') : '') : 'još nije igrano') + '.</p>';
+  $('stuck-list').innerHTML = h;
+}
+function renderParent() {
+  renderStuck();
+  const d = dayData(); $('focus-title').textContent = d.focus; $('parent-tip').textContent = d.parentTip;
+  $('storage-note').textContent = storageOK ? 'Napredak se sprema nakon svakog poteza. Kopiju možeš povremeno preuzeti.' : 'Ovaj preglednik trenutačno ne dopušta spremanje napretka. Vježbe rade; prije zatvaranja preuzmi napredak.';
+  $('day-grid').innerHTML = data.days.map(d => '<button type="button" class="day-button' + (progress.day === d.day ? ' current' : '') + '" data-day="' + d.day + '"' + (progress.day === d.day ? ' aria-current="true"' : '') + '><b>Dan ' + d.day + '</b><span>' + esc(d.title) + '</span><small>' + ((progress.done[d.day] || []).length ? (progress.done[d.day].filter(id => id.includes('-t')).length + ' od ' + N + ' riješeno' + (progress.done[d.day].some(id => id.includes('-c')) ? ' · ★' : '')) : 'Spremno za igru') + '</small></button>').join('');
+}
+function openParent() { renderParent(); if (!$('parent-dialog').open) $('parent-dialog').showModal(); }
+function closeParent() { if ($('parent-dialog').open) $('parent-dialog').close(); }
+$('parent-open').addEventListener('click', openParent); $('finish-plan').addEventListener('click', openParent); $('parent-close').addEventListener('click', closeParent);
+$('day-grid').addEventListener('click', ev => { const b = ev.target.closest('[data-day]'); if (b) startDay(Number(b.dataset.day)); });
+$('repeat-day').addEventListener('click', () => startDay(progress.day)); $('next-day').addEventListener('click', () => { if (progress.day < DAYS) startDay(progress.day + 1); });
+$('memory-enabled').addEventListener('change', ev => { progress.settings.memory = ev.target.checked; if (!progress.settings.memory && memory) showBlocks(); save(); });
+$('sound-enabled').addEventListener('change', ev => { progress.settings.sound = ev.target.checked; save(); if (progress.settings.sound) tone(true); });
+$('export-progress').addEventListener('click', () => { save(); const blob = new Blob([JSON.stringify(progress, null, 2)], { type: 'application/json' }), url = URL.createObjectURL(blob), a = document.createElement('a'); a.href = url; a.download = 'piko-napredak.json'; document.body.appendChild(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(url), 1000); $('import-status').textContent = 'Kopija napretka je pripremljena za preuzimanje.'; });
+function restoreTaskFeedback() { if (progress.solved) feedback(''); else if (memory) feedback('Pokušaj se prisjetiti. Mrkvice možeš vratiti kad želiš.'); else if (inAnswer()) feedback('Pogledaj dobro, pa odaberi broj.'); else feedback('Dodirni mrkvicu ili je dovuci.'); }
+$('import-progress').addEventListener('change', async ev => {
+  const file = ev.target.files?.[0]; if (!file) return;
+  try { if (file.size > 500000) throw Error('Odaberi malu JSON kopiju napretka.'); const p = validProgress(JSON.parse(await file.text())); cleanDrag(); stopCount(); progress = p; state = validatedBoard(p.board, currentTask()); if (progress.solved && !E.ready(state)) { progress.solved = false; progress.finished = false; } history = []; demo = false; choices = null; wrong.clear(); memory = shouldRecall(); $('memory-answer').value = ''; $('show-demo').hidden = true; save(); render(); restoreTaskFeedback(); renderParent(); $('import-status').textContent = 'Napredak je uvezen. Možete nastaviti igru.'; }
+  catch (error) { $('import-status').textContent = error.message || 'Datoteka nije prepoznata. Postojeći napredak ostao je spremljen.'; }
+  finally { ev.target.value = ''; }
+});
+$('erase-progress').addEventListener('click', () => { if (!window.confirm('Obrisati spremljeni napredak i krenuti od prvog dana?')) return; cleanDrag(); stopCount(); progress = freshProgress(); state = E.create(currentTask()); history = []; demo = false; memory = false; choices = null; wrong.clear(); $('memory-answer').value = ''; $('show-demo').hidden = true; save(); render(); restoreTaskFeedback(); renderParent(); $('import-status').textContent = 'Napredak je obrisan. Možete krenuti od prvog dana.'; });
+render(); save(); restoreTaskFeedback();
+window.__APP_TEST__ = { getState: () => E.clone(state), getProgress: () => E.clone(progress), getMode: () => ({ demo, memory, inAnswer: inAnswer() }), startDay, startTask, tapPiece, currentTask, choices: () => choices };
+})();
+
+</script>
+<script>if('serviceWorker' in navigator&&(location.protocol==='https:'||location.hostname==='localhost'))navigator.serviceWorker.register('sw.js').catch(()=>{});</script>
+</body>
+</html>

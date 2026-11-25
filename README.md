@@ -1,0 +1,35 @@
+# Piko's Number Garden
+
+A free, offline maths game for children around 7–8 (2nd grade) who find adding and subtracting up to 100 hard, especially when a ten has to be "broken" (22 − 15).
+
+Piko the bunny collects carrots. One carrot is 1. Ten carrots tied in a net bag with a bow is 10. Children bring carrots from the garden to Piko's plate, tie ten loose carrots into a net bag, and untie a bag when Piko needs to eat more single carrots than are on the plate. A stick figure and Piko act out every task.
+
+**Play it:** open `index.html` in any browser. It is one file, needs no internet, no account, and sends no data anywhere. Progress is saved only in that browser on that device.
+
+A Croatian version is in [`hr/`](hr/).
+
+## What a day looks like
+
+- **Warm-up:** 3 sums up to 20 (7 + 8, 15 − 7), untimed, skippable.
+- **10 tasks.** The first two plus tasks are followed straight away by the same task as minus (15 + 7 = 22, then 22 − 15 = 7), so the child sees that minus undoes plus. The other tasks are mixed.
+- **Carrots and the number line.** Some tasks use carrots, some only the number line, where each ten is its own coloured band and the child jumps by 10, then by 1.
+- **How many are missing:** 64 + ? = 81. Bring carrots until the plate shows 81, then say how many you brought.
+- **Champion challenge:** 5 harder tasks for gold stars, optional.
+- No timers, no penalties. After a wrong answer Piko counts with the child, then they choose again.
+
+17 days, from numbers up to 20 to sums of exactly 100. From day 10 a net bag becomes a plain "10" tile, so the picture slowly gives way to the number.
+
+## For parents and teachers
+
+The **For parents** button shows a tip for each day, which task types the child got wrong (with examples), the warm-up score, and what else helps away from the screen.
+
+The design follows common recommendations for children who struggle with maths: concrete objects first, then pictures, then numbers; a ten-frame (two rows of five); the number line; worked examples with feedback; linking addition and subtraction. It is not a diagnosis. If a child keeps struggling, talk to their teacher.
+
+## On an iPad
+
+Open the page in Safari, then Share → Add to Home Screen. It opens full screen like an app. Everything fits on one iPad screen in landscape and portrait.
+
+## Credits and licence
+
+- Game: MIT licence, see `LICENSE`.
+- The stick-figure animation runtime is [stick-scene](https://github.com/nilbuild/stick-scene) by Kamran Ahmed, MIT licence, see `THIRD_PARTY_stick-scene_LICENSE.txt`.
