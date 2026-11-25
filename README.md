@@ -10,6 +10,28 @@ Piko the bunny collects carrots. One carrot is 1. Ten carrots tied in a net bag 
 
 A Croatian version is in [`hr/`](hr/).
 
+## Screenshots
+
+**Bring carrots from the garden to Piko's plate.** Ten loose carrots get tied into a net bag of 10.
+
+![15 + 7: carrots from the garden go onto Piko's plate](screenshots/1-garden-and-plate.png)
+
+**Minus right after plus.** 22 − 15: Piko eats from the plate. When there are not enough single carrots, the child unties a net bag.
+
+![22 − 15: Piko eats carrots, a net bag can be untied](screenshots/3-untie-a-net-bag.png)
+
+**The number line.** Each ten is its own band. Jump back by 10, then by the ones.
+
+![63 − 37 on the number line with tens bands](screenshots/2-number-line.png)
+
+**How many are missing.** 64 + ? = 81: bring carrots until the plate shows 81.
+
+![64 + ? = 81 on the number line](screenshots/4-how-many-are-missing.png)
+
+**Warm-up.** Three sums up to 20 to start the day, no timer.
+
+![Warm-up: 5 + 9](screenshots/5-warm-up.png)
+
 ## What a day looks like
 
 - **Warm-up:** 3 sums up to 20 (7 + 8, 15 − 7), untimed, skippable.
