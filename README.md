@@ -4,7 +4,9 @@ A free, offline maths game for children around 7–8 (2nd grade) who find adding
 
 Piko the bunny collects carrots. One carrot is 1. Ten carrots tied in a net bag with a bow is 10. Children bring carrots from the garden to Piko's plate, tie ten loose carrots into a net bag, and untie a bag when Piko needs to eat more single carrots than are on the plate. A stick figure and Piko act out every task.
 
-**Play it:** open `index.html` in any browser. It is one file, needs no internet, no account, and sends no data anywhere. Progress is saved only in that browser on that device.
+**Play it online:** https://rnfck88qng-a11y.github.io/pikos-number-garden/ (Croatian: https://rnfck88qng-a11y.github.io/pikos-number-garden/hr/)
+
+**Or offline:** download `index.html` and open it in any browser. It is one file, needs no internet, no account, and sends no data anywhere. Progress is saved only in that browser on that device.
 
 A Croatian version is in [`hr/`](hr/).
 
