@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://rnfck88qng-a11y.github.io/pikos-number-garden/sitemap.xml
