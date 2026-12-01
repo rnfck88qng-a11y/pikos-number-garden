@@ -10,6 +10,8 @@ Piko the bunny collects carrots. One carrot is 1. Ten carrots tied in a net bag 
 
 A Croatian version is in [`hr/`](hr/).
 
+The Croatian version is a step ahead: every task starts with a short story the child reads, then she types the story's numbers into the sum, solves it and types the answer. It also teaches the analog clock with geared hands, at a level that moves with the child's own success (full hour, half hour, quarter hours, counting by 5s, where the small hand is, how much time passes). The English version will follow.
+
 ## Screenshots
 
 **Bring carrots from the garden to Piko's plate.** Ten loose carrots get tied into a net bag of 10.
