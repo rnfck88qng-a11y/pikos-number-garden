@@ -10,7 +10,7 @@ Piko the bunny collects carrots. One carrot is 1. Ten carrots tied in a net bag 
 
 A Croatian version is in [`hr/`](hr/).
 
-The Croatian version is a step ahead: every task starts with a short story the child reads, then she types the story's numbers into the sum, solves it and types the answer. It also teaches the analog clock with geared hands, at a level that moves with the child's own success (full hour, half hour, quarter hours, counting by 5s, where the small hand is, how much time passes). The English version will follow.
+The Croatian version is a step ahead: every task starts with a short story the child reads, then she types the story's numbers into the sum, solves it and types the answer. It also teaches the analog clock with geared hands, at a level that moves with the child's own success (full hour, half hour, quarter hours, counting by 5s, where the small hand is, how much time passes). Parents can set a level from 1 to 5 (numbers up to 10, 20, 50, 100, and the hardest sums to 100); every day can be played at any level, the clock and the story length follow it, and from level 3 the field holds more carrots than the sum needs. The English version will follow.
 
 ## Screenshots
 

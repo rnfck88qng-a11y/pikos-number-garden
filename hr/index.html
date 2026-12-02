@@ -259,7 +259,7 @@ html,body{overscroll-behavior:none}body{-webkit-text-size-adjust:100%;touch-acti
 .game{position:relative}
 .pet{position:absolute;z-index:2;pointer-events:none;width:auto;margin:0;align-self:auto}
 .pet svg.piko-avatar{height:100%;width:auto;margin:0 auto}
-.area.mat{margin-top:var(--piko-h);border:3px solid #e8dccb;border-radius:42px;background:radial-gradient(ellipse 62% 58% at 50% 56%,#ffffff 0 66%,#f3ede4 68%,#fffdf9 72%,#f7f1e8 100%);box-shadow:0 6px 0 #e3d6c2,inset 0 0 0 7px #fffdf9}
+.area.mat{border:3px solid #e8dccb;border-radius:42px;background:radial-gradient(ellipse 62% 58% at 50% 56%,#ffffff 0 66%,#f3ede4 68%,#fffdf9 72%,#f7f1e8 100%);box-shadow:0 6px 0 #e3d6c2,inset 0 0 0 7px #fffdf9}
 .area.mat .pv-col{background:#ffffffb8}
 .area.bank{border:0;border-radius:18px;background:linear-gradient(#86c77d 0 16px,#5f9c55 16px 20px,#b48256 20px,#9c6b43);padding-top:26px}
 .area.bank .area-header h3,.area.bank .live-number{color:#fffaf0;text-shadow:0 1px 0 #6b4526}
@@ -298,9 +298,49 @@ html,body{overscroll-behavior:none}body{-webkit-text-size-adjust:100%;touch-acti
 .clk-sep{font-weight:800;margin:0 .1em}.clk-zero{font-weight:800;color:#6a7885;margin-left:.1em}
 .ebox.clk{min-width:1.4em}
 #stuck-list .clk-list{margin:6px 0 0}
+.level-row{display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin:10px 0}
+.level-row .level-buttons{display:flex;gap:8px}
+.level-row .level-buttons .button{min-width:48px;min-height:48px;padding:6px 10px;font-weight:800}
+.level-row .level-buttons .button.on{background:var(--ink,#27472d);color:#fff;box-shadow:0 0 0 3px #f0b429}
+.level-row .small{flex:1 1 100%;margin:0}
+
+/* Round 2. The scene (Piko, Štapko and the place of the story) is part of the page: the story's picture while she reads,
+   a strip above the board while she solves, behind the clock on clock tasks. The source panel looks like its place; the plate is a plate. */
+.pet{position:relative;z-index:2;pointer-events:none;width:100%;height:auto;margin:0;left:auto;top:auto;display:block;--gy:78.5%}
+.pet[hidden]{display:none}
+.pet svg.piko-avatar{display:block;height:78%;width:auto;margin:0 auto}
+.pet.story{border-radius:20px;overflow:hidden;margin:0 0 8px;background:linear-gradient(#dcefff 0,#f5faff var(--gy),#bfe3b0 var(--gy),#dbf1d1 100%);box-shadow:inset 0 0 0 2px #cfe3f2}
+.pet.board,.pet.line,.pet.clock.strip{border-radius:18px 18px 0 0;background:linear-gradient(#e2f2ff 0,#f7fbff var(--gy),transparent var(--gy))}
+.pet.clock.beside{position:absolute;z-index:0;border-radius:20px;overflow:hidden;background:linear-gradient(#dcefff 0,#f5faff var(--gy),#bfe3b0 var(--gy),#dbf1d1 100%);box-shadow:inset 0 0 0 2px #cfe3f2}
+.clock-view{position:relative;z-index:1}
+.clock-view .clk{border-radius:50%;background:radial-gradient(circle closest-side,#fffffff2 0 96%,#ffffff00 100%)}
+.area.mat .pv-note{margin-left:16px;margin-right:16px}
+.story.big{font-size:var(--story-fs,clamp(30px,4.6vw,40px))}
+/* the plate: a white plate with a blue rim on a checked cloth */
+.area.mat{margin-top:0;position:relative;border:3px solid transparent;border-radius:26px;box-shadow:none;
+  background:linear-gradient(90deg,#fbdcd680 50%,transparent 50%) 0 0/30px 30px,linear-gradient(#fbdcd680 50%,transparent 50%) 0 0/30px 30px,#fff9f7}
+.area.mat::before{content:"";position:absolute;inset:3px;border-radius:40px;z-index:0;background:radial-gradient(ellipse 60% 56% at 50% 56%,#fff 0 78%,#f1f6fc 80%,#fff 86%);
+  box-shadow:0 0 0 2px #9fb4cf,inset 0 0 0 8px #fff,inset 0 0 0 10px #c2d2e6,0 5px 0 #9fb4cf,0 9px 12px #20324a26}
+.area.mat>*{position:relative;z-index:1}
+.area.mat .pv-col{background:#ffffffc9}
+.area.mat .area-header h3::before{content:"🍽 "}
+/* the source panel looks like the place of the story */
+.area.bank{border:0;border-radius:18px;padding-top:26px;position:relative}
+.board.piko-narrow .area.mat{margin-top:var(--piko-h)}
+.area.bank .area-header h3{display:inline-block;background:#f3e2c2;color:#5b4023;border:2px solid #a98152;border-radius:9px;padding:1px 11px;margin:-3px 0;text-shadow:none;box-shadow:0 2px 0 #7d5a3a}
+.area.bank.skin-soil{background:repeating-linear-gradient(90deg,#0000000d 0 2px,transparent 2px 52px),linear-gradient(#86c77d 0 12px,#5f9c55 12px 17px,#b48256 17px,#9c6b43)}
+.area.bank.skin-soil::before{content:"";position:absolute;left:10px;right:10px;top:-9px;height:13px;z-index:0;
+  background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='38' height='13'%3E%3Cpath d='M4 13 6 3l3 10M15 13l3-13 3 13M27 13l2-9 3 9' fill='%2374b56a'/%3E%3C/svg%3E") 0 0/38px 13px repeat-x}
+.area.bank.skin-stall{border-radius:6px 6px 16px 16px;background:repeating-linear-gradient(90deg,#e5756b 0 24px,#fffdf6 24px 48px) 0 0/100% 20px no-repeat,repeating-linear-gradient(#0000 0 38px,#7d5a3a1f 38px 40px),linear-gradient(#0000 0 20px,#a98152 20px 23px,#ecd9b8 23px)}
+.area.bank.skin-basket{border-radius:18px 18px 34px 34px;background:repeating-linear-gradient(45deg,#7d5a3a17 0 7px,transparent 7px 14px),repeating-linear-gradient(-45deg,#7d5a3a17 0 7px,transparent 7px 14px),linear-gradient(#a9793f 0 9px,#7d5a3a 9px 12px,#dcb982 12px)}
+.area.bank.skin-stall .live-number,.area.bank.skin-basket .live-number{color:#5b4023;text-shadow:0 1px 0 #fff8}
+.area.bank.skin-stall .empty-hint,.area.bank.skin-basket .empty-hint{color:#5b4023}
+/* levels 3-5: a field with 3 or more bags lays them two by two, so the board keeps its size */
+.area.bank:has(.rods > :nth-child(3)) .pv-cols{grid-template-columns:minmax(118px,1fr) fit-content(68%)} /* the carrot column keeps its size; bags take what is left */
+.area.bank:has(.rods > :nth-child(3)) .rods{display:grid;grid-template-columns:repeat(2,max-content);justify-content:start}
 </style>
 <style>
-.pet .piko-avatar{display:none}.piko-stick{width:100%;height:100%;margin:0}
+.pet svg.piko-avatar{display:none}.piko-stick{display:block;width:100%;height:100%;margin:0}
 </style>
 </head>
 <body>
@@ -312,7 +352,7 @@ html,body{overscroll-behavior:none}body{-webkit-text-size-adjust:100%;touch-acti
       <div class="welcome-copy"><p id="pet-caption">Svaka riješena vježba donosi Piku jednu mrkvicu.</p><div class="progress-row"><div id="carrot-progress" class="carrot-progress" aria-label="Mrkvice za Pika"></div><button id="parent-open" class="button parent-btn" type="button">Za roditelja</button></div></div>
     </section>
     <section id="game" class="game" aria-labelledby="problem">
-      <div id="pet" class="pet"><stick-scene scene="piko" play="idle" no-font no-floor zoom="1.2" class="piko-stick"></stick-scene><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 280 210" role="img" aria-labelledby="piko-title piko-desc" class="piko-avatar">
+      <div id="pet" class="pet"><stick-scene scene="piko" play="idle" no-font no-floor zoom="1.3" class="piko-stick"></stick-scene><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 280 210" role="img" aria-labelledby="piko-title piko-desc" class="piko-avatar">
   <title id="piko-title">Zeko Piko i njegova zdjelica mrkvica</title>
   <desc id="piko-desc">Veseli zeko s ljubičastim ušima sjedi iza zdjelice s četiri mrkvice.</desc>
   <ellipse cx="140" cy="191" rx="91" ry="11" fill="#C9E6C5" opacity=".58"/>
@@ -408,20 +448,22 @@ html,body{overscroll-behavior:none}body{-webkit-text-size-adjust:100%;touch-acti
 <div id="toast" class="toast" role="status" aria-live="polite" hidden></div>
 <dialog id="parent-dialog" aria-labelledby="parent-title">
   <div class="dialog-top"><div><p class="eyebrow">Za zajedničko igranje</p><h2 id="parent-title">Jedan mali susret svaki dan</h2></div><button id="parent-close" class="button quiet" aria-label="Zatvori roditeljski pregled">Zatvori</button></div>
-  <p>17 susreta po 10 kratkih zadataka, svi s brojevima od 10 do 100, s kratkim zagrijavanjem (3 računa do 20) na početku dana. Od 5. dana svaki dan ima i zadatak „koliko nedostaje” (15 + ? = 22). Prva dva plusa odmah prati isti zadatak kao minus. Ostalih šest zadataka dana je izmiješano, pa plus i njegov minus više nisu jedan do drugoga. Dani su prijedlog redoslijeda, bez rokova; ponovite bilo koji dan i prijeđite dalje kad razumije što radi. Može stati i prije desetog zadatka.</p>
+  <p>17 susreta po 10 kratkih zadataka, s kratkim zagrijavanjem na početku dana. <b>Razina</b> (ispod) određuje koliko su veliki brojevi: 1 do 10, 2 do 20, 3 do 50, 4 do 100, 5 najteži računi do 100. Svaki dan može se igrati na bilo kojoj razini, a unutar razine dani idu od lakšeg prema težem. Od 3. razine u vrtu ima više mrkvica nego treba i odgovor dolazi tek nakon „Provjeri”, pa sama mora znati koliko donijeti ili koliko Piko pojede. Od 3. razine svaki dan ima i zadatak „koliko nedostaje” (15 + ? = 22). Prva dva plusa odmah prati isti zadatak kao minus. Ostalih šest zadataka dana je izmiješano, pa plus i njegov minus više nisu jedan do drugoga. Dani su prijedlog redoslijeda, bez rokova; ponovite bilo koji dan i prijeđite dalje kad razumije što radi. Može stati i prije desetog zadatka.</p>
   <div class="parent-tip"><strong id="focus-title"></strong><p id="parent-tip"></p></div>
   <div class="settings"><label><input id="memory-enabled" type="checkbox"> Postupno vježbati prisjećanje</label><label><input id="sound-enabled" type="checkbox"> Tihi zvukovi igre</label></div>
+  <div class="level-row"><b>Razina</b><span id="level-buttons" class="level-buttons"><button type="button" class="button secondary" data-level="1">1</button><button type="button" class="button secondary" data-level="2">2</button><button type="button" class="button secondary" data-level="3">3</button><button type="button" class="button secondary" data-level="4">4</button><button type="button" class="button secondary" data-level="5">5</button></span><p id="level-note" class="small"></p></div>
   <p class="small">Prisjećanje se nudi od 7. dana, u zadnjem zadatku dana, tek nakon 3 riješena zadatka iste vrste bez pomoći. Mrkvice su uvijek dostupne.</p>
   <div class="day-grid" id="day-grid" aria-label="Odaberi dan"></div>
   <details open><summary>Kako igra uči</summary><ul>
     <li><b>Mrkvica = 1, mrežica = 10.</b> Mrežica je uvijek 10 istih mrkvica zavezanih zajedno. Ljubičasta znamenka broji mrežice (desetice), narančasta pojedinačne mrkvice (jedinice).</li>
     <li><b>Kutija od 10</b> ima dva reda po pet. Broj se vidi bez brojanja jedan po jedan: pun gornji red je 5, puna kutija je 10.</li>
     <li><b>Plus pa minus s istim brojevima.</b> Npr. 5 + 3 = 8, a odmah zatim 8 − 3 = 5. Mrkvice donesene u plusu označene su žuto, a u minusu Piko pojede baš njih. Tako vidi da minus vraća natrag.</li>
-    <li><b>Čita, upisuje, rješava.</b> Najprije pročita kratku priču (npr. „Piko ima 15 mrkvica. Donese još 7.”), pa u prazan račun upiše brojeve iz priče, zatim riješi mrkvicama ili na crti i na kraju sama upiše odgovor velikim brojevima na ekranu (tipkovnica se ne otvara). Prvi put kad susretne neku vrstu zadatka bira jedan od tri broja. Prvi krivi odgovor: pokuša ponovno, uz savjet (npr. „Zamijenila si znamenke”). Drugi krivi: Piko prebroji s njom. Mrkvica se ne gubi.</li>
+    <li><b>Čita, upisuje, rješava.</b> Najprije pročita kratku priču (npr. „Piko je u vrtu. Ima 15 mrkvica. Štapko ubere još 7.” Štapko je čovječuljak od crta koji pomaže Piku), pa u prazan račun upiše brojeve iz priče, zatim riješi mrkvicama ili na crti i na kraju sama upiše odgovor velikim brojevima na ekranu (tipkovnica se ne otvara). Prvi put kad susretne neku vrstu zadatka bira jedan od tri broja. Prvi krivi odgovor: pokuša ponovno, uz savjet (npr. „Zamijenila si znamenke”). Drugi krivi: Piko prebroji s njom. Mrkvica se ne gubi.</li>
     <li><b>Zaveži i odveži.</b> Puna kutija → „Spakiraj 10 u mrežicu” (mrežica se zaveže mašnom). Kad nema dovoljno pojedinačnih → „Odveži mrežicu” i mrkvice izađu van. Broj ostaje isti, samo je drukčije složen. Tako se kod 22 − 15 vidi 1 mrežica i 12 mrkvica, bez pamćenja „−1 za kasnije”.</li>
     <li>Mrkvicu je dovoljno dodirnuti (ide na tanjur ili Piku), ili je dovući prstom ili mišem.</li>
     <li><b>Šampionski izazov.</b> Nakon 10 zadataka može odabrati još 5 težih, za zlatne zvjezdice i pehar. Nije obavezno.</li>
     <li><b>Izmiješan dan.</b> Prva dva plusa odmah prati isti zadatak kao minus. Zatim se miješaju priče, mrkvice, brojevna crta i dva zadatka sa satom, lakši prije težih. Na svakom zadatku najprije sama pročita kratku priču, upiše brojeve iz priče, riješi i upiše odgovor.</li>
+    <li><b>Slika prati priču.</b> Iznad zadatka je mjesto iz priče (vrt, trgovina, tržnica, baka, igralište, izlet). Štapko nosi svaku mrkvicu ili mrežicu koju dijete premjesti i hrani Pika kad se oduzima. Na satu Štapko rukama pokazuje kazaljke: kratka ljubičasta ruka su sati, duga narančasta minute. Uvijek pokazuje sat kakav je sada, nikad rješenje.</li>
     <li><b>Sat.</b> Mala kazaljka pokazuje sate, velika minute, i pomiču se zajedno kao na pravom satu. Razine idu redom: puni sat, pola sata, četvrt sata, po pet minuta, gdje je mala kazaljka, koliko vremena prođe. Nova razina dolazi tek nakon tri točna zadatka zaredom.</li>
     <li>„Piko, pokaži mi” vodi korak po korak, a zatim dolazi sličan zadatak koji rješava sama. Nema odbrojavanja ni kazni.</li>
   </ul></details>
@@ -1757,330 +1799,619 @@ html,body{overscroll-behavior:none}body{-webkit-text-size-adjust:100%;touch-acti
 
 </script>
 <script>
-// Pikov vrt: a stick figure and Piko act out each task.
-// plus: the figure brings carrots and tosses them into Piko's bowl. minus: Piko eats them.
-// Also: packing / unpacking a net bag, a cheer on a correct answer, a think on a wrong one, a feast at the end of the day.
-// Load after stick.js. The game calls window.PikoStick.task(t) / .cheer() / .think() / .pack(kind) / .feast().
+// Pikov vrt: the story's picture. Piko, the stick figure Štapko and the place of the story (garden, shop, market,
+// grandma's house, playground, picnic). The scene follows the board: Štapko carries each carrot or net bag the child
+// moves, feeds Piko each one she takes away, ties and unties a bag, cheers and thinks. On clock tasks his two arms
+// are the two hands of the clock, short purple (hours) and long orange (minutes), always showing the clock as it is now.
+// Load after stick.js. The game calls window.PikoStick.sync(snapshot) after every render and .event(name, data).
 (function () {
   const SC = (window.SCENES = window.SCENES || {});
   const R = window.RIG;
-  const { C, E, P, mix, legs, walkSeg, fig, inkFill, rr, ln, text, seg, breathe, pulse, lp, sparks, bubble, star } = R;
+  const { C, E, P, mix, legs, fig, inkFill, rr, ln, text, seg, breathe, pulse, sparks, bubble, star, circle, poly, hash } = R;
+  const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
+  const lerp = (a, b, k) => a + (b - a) * k;
 
-  const ORANGE = '#ec9150', ORANGE_DK = '#ad632f', LEAF = '#6ea276', NET = '#8e7bc1', BOW = '#e5679a', BOW_DK = '#a83d6b', GOLD = '#d59829';
-  // Piko is the game's own drawing (280 x 210), drawn into the scene.
-  const PW = 140, PH = 105, PX = 5, PY = -PH + (19 / 210) * PH;
-  const pk = (sx, sy) => [PX + (sx * PW) / 280, PY + (sy * PH) / 210];
-  const BOWL = pk(141, 166), MOUTH = pk(141, 112);
-  const HOME = -112, TOSS = -38, PACKX = -90;
+  const ORANGE = '#ec9150', ORANGE_DK = '#ad632f', LEAF = '#6ea276', LEAF_DK = '#4e8259', NET = '#8e7bc1', BOW = '#e5679a', BOW_DK = '#a83d6b', GOLD = '#d59829';
+  const WOOD = '#ecd9b8', WOOD_DK = '#a98152', SOIL = '#b48a62', SOIL_DK = '#7d5a3a', CREAM = '#fff7e8', ROOF = '#e0796c', ROOF_DK = '#a8483e', GLASS = '#dcf0fb', LINE = '#8a7f72';
+  const HOUR_COL = '#7a52b3', MIN_COL = '#e28a3b';
+  const BAKA = '#8a5a9e', BAKA_FAR = '#c9b1d6';
 
+  // ------------------------------------------------------------------ Piko (the game's own drawing, 280 x 210)
+  const PW = 140, PH = 105, PY = -PH + (19 / 210) * PH;
   let img = null;
   function piko() {
     if (img) return img;
-    const el = document.querySelector('#pet svg');
-    const src = window.PIKO_SVG || (el && el.outerHTML);
+    const el = document.querySelector('svg.piko-avatar') || document.querySelector('#pet svg');
+    let src = window.PIKO_SVG;
+    if (!src && el) { const c = el.cloneNode(true); c.removeAttribute('style'); src = c.outerHTML; } // the page may place the plain picture with a margin; the drawing must not carry it
     if (!src) return null;
     img = new Image();
     img.src = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(src.includes('xmlns=') ? src : src.replace('<svg', '<svg xmlns="http://www.w3.org/2000/svg"'));
     return img;
   }
-  function drawPiko(g, hop, chew, t) {
-    const im = piko();
+  // cx: centre of Piko. hop 0..1, chew 0..1 (0 = not chewing)
+  function drawPiko(g, cx, hop, chew, t, k) {
+    const im = piko(), s = k || 1;
     const bob = Math.sin(t * 2.1) * 0.6;
-    const y = PY - hop * 14 + bob;
+    const sq = chew > 0 ? 1 + Math.sin(chew * Math.PI * 7) * 0.035 : 1;
     g.save();
-    // squash a little while chewing, anchored at the feet
-    const sq = 1 + Math.sin(chew * Math.PI * 10) * 0.03 * (chew > 0 && chew < 1 ? 1 : 0);
-    g.translate(PX + PW / 2, y + PH);
-    g.scale(1 / sq, sq);
-    g.translate(-(PX + PW / 2), -(y + PH));
-    if (im && im.complete && im.naturalWidth) g.drawImage(im, PX, y, PW, PH);
+    g.translate(cx, -hop * 14 + bob);
+    g.scale(s / sq, s * sq);
+    g.fillStyle = 'rgba(0,0,0,.08)';
+    g.beginPath(); g.ellipse(0, 1, 44, 4, 0, 0, Math.PI * 2); g.fill();
+    if (im && im.complete && im.naturalWidth) g.drawImage(im, -PW / 2, PY, PW, PH);
     g.restore();
   }
+  const pk = (cx, sx, sy) => [cx - PW / 2 + (sx * PW) / 280, PY + (sy * PH) / 210];
 
+  // ------------------------------------------------------------------ small props
   function carrot(g, x, y, rot, s, a) {
     if (a <= 0) return;
     g.save();
     g.globalAlpha *= a;
-    g.translate(x, y);
-    g.rotate(rot);
-    g.scale(s, s);
-    ln(g, -1, -6, -4, -11, 1.6, LEAF);
-    ln(g, 0, -6, 0, -12, 1.6, LEAF);
-    ln(g, 1, -6, 4, -11, 1.6, LEAF);
-    g.beginPath();
-    g.moveTo(-4, -6);
-    g.quadraticCurveTo(0, -8, 4, -6);
-    g.lineTo(0, 9);
-    g.closePath();
+    g.translate(x, y); g.rotate(rot); g.scale(s, s);
+    ln(g, -1, -6, -4, -11, 1.6, LEAF); ln(g, 0, -6, 0, -12, 1.6, LEAF); ln(g, 1, -6, 4, -11, 1.6, LEAF);
+    g.beginPath(); g.moveTo(-4, -6); g.quadraticCurveTo(0, -8, 4, -6); g.lineTo(0, 9); g.closePath();
     inkFill(g, ORANGE, 1.1, ORANGE_DK);
     g.restore();
   }
-  // a net bag of ten, with a bow on top
+  function bow(g, k) {
+    const z = E.back(Math.min(1, k));
+    if (z <= 0) return;
+    g.save(); g.translate(0, -11); g.scale(z, z);
+    g.beginPath(); g.ellipse(-5, 0, 5, 3, -0.3, 0, Math.PI * 2); inkFill(g, BOW, 1, BOW_DK);
+    g.beginPath(); g.ellipse(5, 0, 5, 3, 0.3, 0, Math.PI * 2); inkFill(g, BOW, 1, BOW_DK);
+    g.beginPath(); g.arc(0, 0, 2, 0, Math.PI * 2); inkFill(g, '#c94f82', 1, BOW_DK);
+    g.restore();
+  }
+  // a net bag of ten with a bow on top
   function netBag(g, x, y, s, a, bowK) {
     if (a <= 0) return;
     g.save();
     g.globalAlpha *= a;
-    g.translate(x, y);
-    g.scale(s, s);
+    g.translate(x, y); g.scale(s, s);
     for (let i = 0; i < 10; i++) carrot(g, -8 + (i % 5) * 4, -2 + Math.floor(i / 5) * 6, 0.6, 0.55, 1);
     rr(g, -13, -10, 26, 22, 7);
-    g.strokeStyle = NET;
-    g.lineWidth = 1.6;
-    g.stroke();
-    g.save();
-    g.clip();
-    g.globalAlpha *= 0.55;
-    for (let k = -30; k < 30; k += 5) {
-      ln(g, k, -12, k + 22, 14, 0.8, NET);
-      ln(g, k + 22, -12, k, 14, 0.8, NET);
-    }
+    g.strokeStyle = NET; g.lineWidth = 1.6; g.stroke();
+    g.save(); g.clip(); g.globalAlpha *= 0.55;
+    for (let k = -30; k < 30; k += 5) { ln(g, k, -12, k + 22, 14, 0.8, NET); ln(g, k + 22, -12, k, 14, 0.8, NET); }
     g.restore();
-    if (bowK > 0) {
-      const z = E.back(Math.min(1, bowK));
-      g.save();
-      g.translate(0, -11);
-      g.scale(z, z);
-      g.beginPath();
-      g.ellipse(-5, 0, 5, 3, -0.3, 0, Math.PI * 2);
-      inkFill(g, BOW, 1, BOW_DK);
-      g.beginPath();
-      g.ellipse(5, 0, 5, 3, 0.3, 0, Math.PI * 2);
-      inkFill(g, BOW, 1, BOW_DK);
-      g.beginPath();
-      g.arc(0, 0, 2, 0, Math.PI * 2);
-      inkFill(g, '#c94f82', 1, BOW_DK);
-      g.restore();
-    }
+    bow(g, bowK);
     g.restore();
   }
   // what is carried or eaten: net bags for tens, carrots for ones (drawn up to a readable number)
   function items(n) {
-    const tens = Math.min(3, Math.floor(n / 10)), ones = Math.min(9, n % 10);
-    const out = [];
+    const tens = Math.min(4, Math.floor(n / 10)), ones = Math.min(9, n % 10), out = [];
     for (let i = 0; i < tens; i++) out.push('ten');
     for (let i = 0; i < ones; i++) out.push('one');
     return out;
   }
-  function basket(g, x, y, list, k) {
-    rr(g, x - 16, y - 2, 32, 13, 4);
-    inkFill(g, C.wood, 1.4);
+  function basket(g, x, y, list) {
     list.forEach((kind, i) => {
-      if (i >= k) return;
       const px = x - 11 + (i % 6) * 4.5, py = y - 4 - Math.floor(i / 6) * 4;
-      if (kind === 'ten') netBag(g, px, py - 3, 0.45, 1, 1);
-      else carrot(g, px, py, 0.4, 0.6, 1);
+      if (kind === 'ten') netBag(g, px, py - 4, 0.5, 1, 1); else carrot(g, px, py, 0.4, 0.7, 1);
     });
+    rr(g, x - 17, y - 2, 34, 14, 4); inkFill(g, WOOD, 1.4, WOOD_DK);
+    ln(g, x - 13, y + 3, x + 13, y + 3, 1, WOOD_DK); ln(g, x - 12, y + 7, x + 12, y + 7, 1, WOOD_DK);
+  }
+  const box = (g, x, y, w, h, r, fill, lw, col) => { rr(g, x, y, w, h, r); inkFill(g, fill, lw ?? 1.5, col || LINE); };
+  // text that stays readable when the place is drawn mirrored
+  let MIR = 1;
+  function label(g, s, x, y, size, col) { g.save(); g.translate(x, y); g.scale(MIR, 1); text(g, s, 0, 0, size, col); g.restore(); }
+  function board(g, s, cx, y, size, fill) {
+    g.save(); g.font = `400 ${size}px 'Balsamiq Sans','Comic Sans MS',system-ui,sans-serif`;
+    const w = g.measureText(s).width + 16, h = size + 10; g.restore();
+    box(g, cx - w / 2, y - h, w, h, 4, fill || WOOD, 1.5, WOOD_DK);
+    label(g, s, cx, y - h / 2 + size * 0.36, size, '#5b4023');
+    return w;
+  }
+  function tree(g, x, h, r, t) {
+    const sway = Math.sin(t * 0.9 + x) * 1.2;
+    box(g, x - 5, -h, 10, h, 3, '#c9a37a', 1.5, WOOD_DK);
+    for (const [dx, dy, rr2] of [[-r * 0.55, 4, r * 0.7], [r * 0.55, 6, r * 0.66], [0, -r * 0.35, r * 0.85]]) { circle(g, x + dx + sway, -h - r * 0.5 + dy, rr2); inkFill(g, '#a9d6a0', 1.5, LEAF_DK); }
+  }
+  function flower(g, x, col, t) {
+    const sw = Math.sin(t * 1.4 + x) * 1.2;
+    ln(g, x, 0, x + sw, -11, 1.4, LEAF_DK);
+    for (let i = 0; i < 5; i++) { const a = (i / 5) * Math.PI * 2; circle(g, x + sw + Math.cos(a) * 3, -12 + Math.sin(a) * 3, 2.2); g.fillStyle = col; g.fill(); }
+    circle(g, x + sw, -12, 1.8); g.fillStyle = '#f5c542'; g.fill();
+  }
+  function crate(g, x, w, h, cols) {
+    for (let i = 0; i < Math.floor(w / 7); i++) { circle(g, x + 5 + i * 7, -h - 1 - (i % 2) * 2, 3.6); g.fillStyle = cols[i % cols.length]; g.fill(); g.lineWidth = 0.8; g.strokeStyle = 'rgba(0,0,0,.25)'; g.stroke(); }
+    box(g, x, -h, w, h, 2, WOOD, 1.3, WOOD_DK);
+    ln(g, x + 2, -h * 0.5, x + w - 2, -h * 0.5, 1, WOOD_DK);
+  }
+  function carrotCrate(g, x, w, h) {
+    for (let i = 0; i < Math.floor(w / 7); i++) carrot(g, x + 5 + i * 7, -h - 3, (i % 2 ? 0.25 : -0.2), 0.8, 1);
+    box(g, x, -h, w, h, 2, WOOD, 1.3, WOOD_DK);
+    ln(g, x + 2, -h * 0.5, x + w - 2, -h * 0.5, 1, WOOD_DK);
+  }
+  function awning(g, x, y, w, h, a, b) {
+    const n = Math.max(3, Math.round(w / 14)), sw = w / n;
+    for (let i = 0; i < n; i++) {
+      g.beginPath(); g.moveTo(x + i * sw, y); g.lineTo(x + (i + 1) * sw, y); g.lineTo(x + (i + 1) * sw, y + h - 4);
+      g.quadraticCurveTo(x + (i + 0.5) * sw, y + h + 3, x + i * sw, y + h - 4); g.closePath();
+      inkFill(g, i % 2 ? a : b, 1.2, LINE);
+    }
   }
 
+  // ------------------------------------------------------------------ places. Local x: 0 is the gate (where Štapko picks things up), the place runs to -L.
+  const PLACE = {
+    vrt(g, L, t) {
+      const x1 = -Math.max(110, L - 12);
+      ln(g, -44, -24, x1, -24, 2.2, '#d8c7a4'); ln(g, -44, -11, x1, -11, 2.2, '#d8c7a4');
+      for (let x = -48; x > x1; x -= 13) { g.beginPath(); g.moveTo(x - 4, 0); g.lineTo(x - 4, -30); g.lineTo(x, -36); g.lineTo(x + 4, -30); g.lineTo(x + 4, 0); g.closePath(); inkFill(g, '#fffdf6', 1.2, '#b9a98c'); }
+      if (L > 250) tree(g, x1 + 34, 62, 30, t);
+      rr(g, x1 + 8, -8, -56 - (x1 + 8), 10, 5); inkFill(g, SOIL, 1.4, SOIL_DK);
+      for (let x = -66, i = 0; x > x1 + 16; x -= 22, i++) {
+        const sw = Math.sin(t * 1.5 + i) * 1.4;
+        for (const d of [-5, 0, 5]) ln(g, x, -8, x + d + sw, -22 - (d === 0 ? 4 : 0), 2, i % 2 ? LEAF : LEAF_DK);
+        g.beginPath(); g.ellipse(x, -7, 4.5, 3, 0, Math.PI, 0); inkFill(g, ORANGE, 1, ORANGE_DK);
+      }
+      ln(g, -24, 0, -24, -56, 3.2, WOOD_DK);
+      board(g, 'VRT', -24, -52, 12);
+      // a butterfly
+      const bx = x1 * 0.5 + Math.sin(t * 0.7) * 40, by = -62 + Math.sin(t * 1.9) * 9, fl = Math.abs(Math.sin(t * 9));
+      g.beginPath(); g.ellipse(bx - 3, by, 3.2 * fl + 0.6, 4, -0.3, 0, Math.PI * 2); g.ellipse(bx + 3, by, 3.2 * fl + 0.6, 4, 0.3, 0, Math.PI * 2); g.fillStyle = '#f2a7c3'; g.fill();
+    },
+    trgovina(g, L, t) {
+      if (L > 250) tree(g, -L + 30, 60, 28, t);
+      box(g, -168, -96, 132, 96, 3, CREAM, 1.7);
+      box(g, -72, -58, 28, 58, 2, '#c9a37a', 1.5, WOOD_DK); circle(g, -50, -30, 1.8); g.fillStyle = '#5b4023'; g.fill();
+      box(g, -160, -66, 76, 40, 2, GLASS, 1.5);
+      ln(g, -160, -46, -84, -46, 1.2, LINE);
+      for (let i = 0; i < 6; i++) { circle(g, -152 + i * 12, -51, 3.4); g.fillStyle = ['#e5756b', '#f5c542', '#8cc084'][i % 3]; g.fill(); carrot(g, -152 + i * 12, -33, 0, 0.6, 1); }
+      awning(g, -174, -98, 144, 20, '#e5756b', '#fffdf6');
+      board(g, 'TRGOVINA', -102, -104, 11, '#fffdf6');
+      carrotCrate(g, -30, 30, 16);
+    },
+    trznica(g, L, t) {
+      if (L > 270) { // a second stall further back
+        ln(g, -L + 60, -34, -L + 60, -104, 2.4, WOOD_DK);
+        g.beginPath(); g.moveTo(-L + 12, -92); g.quadraticCurveTo(-L + 60, -128, -L + 108, -92); g.closePath(); inkFill(g, '#f7d98a', 1.5, LINE);
+        box(g, -L + 22, -34, 76, 34, 2, '#f3e3c5', 1.4, WOOD_DK);
+        crate(g, -L + 28, 30, 12, ['#e5756b', '#8cc084']); crate(g, -L + 62, 30, 12, ['#f5c542', '#b58bd6']);
+      }
+      ln(g, -92, -36, -92, -112, 2.6, WOOD_DK);
+      const n = 6, w = 126;
+      g.save();
+      g.beginPath(); g.ellipse(-92, -100, w / 2, 34, 0, Math.PI, 0); g.closePath(); g.clip();
+      for (let i = 0; i < n; i++) { g.beginPath(); g.moveTo(-92, -140); g.lineTo(-92 - w / 2 + (i * w) / n, -98); g.lineTo(-92 - w / 2 + ((i + 1) * w) / n, -98); g.closePath(); g.fillStyle = i % 2 ? '#fffdf6' : '#8cc084'; g.fill(); }
+      g.restore();
+      g.beginPath(); g.ellipse(-92, -100, w / 2, 34, 0, Math.PI, 0); g.closePath(); inkFill(g, null, 1.5, LINE);
+      for (let i = 1; i < n; i++) ln(g, -92, -134, -92 - w / 2 + (i * w) / n, -100, 1, LINE);
+      box(g, -150, -36, 116, 36, 2, '#f3e3c5', 1.5, WOOD_DK);
+      for (let x = -146; x < -40; x += 12) ln(g, x, -34, x, -2, 1, '#dcc7a0');
+      crate(g, -146, 34, 13, ['#e5756b', '#f5c542']); carrotCrate(g, -108, 34, 13); crate(g, -70, 32, 13, ['#8cc084', '#b58bd6']);
+      board(g, 'TRŽNICA', -92, -62, 10, '#fffdf6');
+      carrotCrate(g, -28, 28, 15);
+    },
+    baka(g, L, t) {
+      if (L > 250) tree(g, -L + 30, 66, 30, t);
+      // smoke
+      for (let i = 0; i < 3; i++) { const k = ((t * 0.35 + i / 3) % 1); circle(g, -74 + Math.sin(k * 5 + i) * 5, -128 - k * 12, 3 + k * 4); g.fillStyle = `rgba(190,190,190,${0.5 * (1 - k)})`; g.fill(); }
+      box(g, -82, -128, 14, 26, 1, ROOF, 1.5, ROOF_DK);
+      box(g, -176, -78, 122, 78, 3, CREAM, 1.7);
+      g.beginPath(); g.moveTo(-186, -76); g.lineTo(-115, -128); g.lineTo(-44, -76); g.closePath(); inkFill(g, ROOF, 1.7, ROOF_DK);
+      box(g, -96, -52, 26, 52, 2, '#c9a37a', 1.5, WOOD_DK); circle(g, -76, -26, 1.8); g.fillStyle = '#5b4023'; g.fill();
+      box(g, -160, -58, 40, 30, 2, GLASS, 1.5); ln(g, -140, -58, -140, -28, 1.2, LINE); ln(g, -160, -43, -120, -43, 1.2, LINE);
+      box(g, -164, -28, 48, 7, 2, WOOD, 1.2, WOOD_DK);
+      for (let i = 0; i < 4; i++) { circle(g, -156 + i * 11, -31, 3); g.fillStyle = ['#e5679a', '#f5c542'][i % 2]; g.fill(); }
+      for (const x of [-196, -206, -36]) if (x > -L + 6) flower(g, x, x === -206 ? '#b58bd6' : '#e5679a', t);
+      // grandma: a second figure with a bun, by the door
+      const wv = pulse(t, 5.5, 1.2, 1.6);
+      let p = breathe(P({ hF: [12, -60], hB: [-4, -52] }), t + 2);
+      p = mix(p, P({ hF: [22, -118], hB: [-4, -52], head: [3, -117] }), wv);
+      if (wv > 0) p.hF = [p.hF[0] + Math.sin(t * 9) * 4 * wv, p.hF[1]];
+      const J = fig(g, p, -30, 0, { ink: BAKA, far: BAKA_FAR, s: 0.8 });
+      circle(g, J.w.head[0] - 5, J.w.head[1] - 6.5, 3.6); g.fillStyle = BAKA; g.fill();
+      g.beginPath(); g.moveTo(-36, -52); g.lineTo(-24, -52); g.lineTo(-21, -26); g.lineTo(-39, -26); g.closePath(); inkFill(g, '#fffdf6', 1.1, BAKA);
+    },
+    igraliste(g, L, t) {
+      if (L > 240) { // slide
+        const x = -L + 20;
+        ln(g, x + 10, 0, x + 10, -78, 2.6, LINE); ln(g, x + 26, 0, x + 26, -78, 2.6, LINE);
+        for (let y = -14; y > -74; y -= 14) ln(g, x + 10, y, x + 26, y, 2, LINE);
+        g.beginPath(); g.moveTo(x + 26, -74); g.quadraticCurveTo(x + 62, -66, x + 92, -8); g.lineTo(x + 104, -6); g.lineTo(x + 104, 0); g.lineTo(x + 86, 0); g.quadraticCurveTo(x + 58, -52, x + 26, -62); g.closePath();
+        inkFill(g, '#f7d98a', 1.6, LINE);
+      } else tree(g, -L + 26, 58, 26, t);
+      // swing
+      const a = Math.sin(t * 1.7) * 0.42, tx = -104, ty = -104;
+      ln(g, -142, 0, -112, ty, 3, '#e5756b'); ln(g, -82, 0, -112, ty, 3, '#e5756b'); ln(g, -112, ty, -66, ty, 3, '#e5756b'); ln(g, -96, 0, -66, ty, 3, '#e5756b'); ln(g, -36, 0, -66, ty, 3, '#e5756b');
+      const sx = tx + 15 + Math.sin(a) * 66, sy = ty + Math.cos(a) * 66;
+      ln(g, tx + 8, ty, sx - 8, sy, 1.4, LINE); ln(g, tx + 22, ty, sx + 8, sy, 1.4, LINE);
+      box(g, sx - 11, sy - 2, 22, 5, 2, '#8cc7e8', 1.3, LINE);
+      // a ball
+      const bb = Math.abs(Math.sin(t * 2.2)) * 7;
+      circle(g, -22, -8 - bb, 8); inkFill(g, '#fffdf6', 1.4, LINE);
+      g.beginPath(); g.arc(-22, -8 - bb, 8, -0.6, 0.9); g.lineTo(-22, -8 - bb); g.closePath(); g.fillStyle = '#e5756b'; g.fill();
+    },
+    izlet(g, L, t) {
+      // far hills
+      g.beginPath(); g.moveTo(-L + 6, 0); g.quadraticCurveTo(-L * 0.72, -64, -L * 0.42, 0); g.closePath(); g.fillStyle = '#dff0d8'; g.fill();
+      g.beginPath(); g.moveTo(-L * 0.6, 0); g.quadraticCurveTo(-L * 0.3, -44, -24, 0); g.closePath(); g.fillStyle = '#eaf6e4'; g.fill();
+      tree(g, -128, 70, 34, t);
+      if (L > 260) tree(g, -L + 40, 54, 26, t + 3);
+      // blanket
+      g.beginPath(); g.moveTo(-96, 0); g.lineTo(-88, -7); g.lineTo(-22, -7); g.lineTo(-14, 0); g.closePath(); inkFill(g, '#fffdf6', 1.3, LINE);
+      for (let x = -90; x < -20; x += 12) { g.beginPath(); g.moveTo(x, 0); g.lineTo(x + 3, -7); g.lineTo(x + 9, -7); g.lineTo(x + 6, 0); g.closePath(); g.fillStyle = '#f2a7a0'; g.fill(); }
+      // backpack
+      box(g, -44, -31, 24, 26, 7, '#8cc7e8', 1.5, LINE); box(g, -40, -19, 16, 11, 3, '#bfe1f3', 1.2, LINE);
+      g.beginPath(); g.arc(-32, -31, 6, Math.PI, 0); g.strokeStyle = LINE; g.lineWidth = 1.6; g.stroke();
+      carrot(g, -37, -34, -0.3, 0.8, 1); carrot(g, -29, -35, 0.25, 0.8, 1);
+      for (const x of [-70, -150]) if (x > -L + 6) flower(g, x, '#f5c542', t);
+    }
+  };
+
+  // ------------------------------------------------------------------ sky and ground
+  function sky(g, V, t, sunX) {
+    const top = -V.sky;
+    if (V.w > 300) {
+      const sx = sunX, sy = top + 30;
+      g.save(); g.translate(sx, sy); g.rotate(t * 0.15);
+      for (let i = 0; i < 10; i++) { const a = (i / 10) * Math.PI * 2; ln(g, Math.cos(a) * 19, Math.sin(a) * 19, Math.cos(a) * 25, Math.sin(a) * 25, 2, '#f1c453'); }
+      g.restore();
+      circle(g, sx, sy, 14); inkFill(g, '#fcd96b', 1.5, '#d9a833');
+    }
+    const n = V.w > 600 ? 3 : V.w > 300 ? 2 : 1;
+    for (let i = 0; i < n; i++) {
+      const span = V.w + 160, x = ((t * (5 + i * 2) + i * span / n + 70) % span) - span / 2, y = top + 22 + i * 15, s = 0.8 + (i % 2) * 0.3;
+      const blobs = [[x, y, 22 * s, 8 * s], [x - 12 * s, y - 5 * s, 11 * s, 8 * s], [x + 8 * s, y - 7 * s, 13 * s, 9 * s]];
+      g.strokeStyle = '#d3e2ee'; g.lineWidth = 2.4;
+      for (const b of blobs) { g.beginPath(); g.ellipse(b[0], b[1], b[2], b[3], 0, 0, Math.PI * 2); g.stroke(); }
+      g.fillStyle = '#ffffff';
+      for (const b of blobs) { g.beginPath(); g.ellipse(b[0], b[1], b[2], b[3], 0, 0, Math.PI * 2); g.fill(); }
+    }
+  }
+  function grass(g, V, t, skip) {
+    for (let x = Math.ceil(-V.w / 2 / 34) * 34; x < V.w / 2; x += 34) {
+      const hx = x + (hash(x) - 0.5) * 18;
+      if (skip && skip.some(([a, b]) => hx > a && hx < b)) continue;
+      const sw = Math.sin(t * 1.2 + x) * 0.8;
+      ln(g, hx - 3, 0, hx - 5 + sw, -6, 1.5, LEAF); ln(g, hx, 0, hx + sw, -8, 1.5, LEAF_DK); ln(g, hx + 3, 0, hx + 5 + sw, -6, 1.5, LEAF);
+      if (hash(x + 7) > 0.78) flower(g, hx + 9, hash(x + 3) > 0.5 ? '#e5679a' : '#f5c542', t);
+    }
+  }
+
+  // ------------------------------------------------------------------ poses
   const REST = P({ hF: [12, -60], hB: [-4, -52] });
   const CHIN = P({ hF: [10, -96], head: [7, -116], hB: [-4, -54] });
-  const CARRY = P({ hF: [20, -64], hB: [14, -62], hang: 0, head: [6, -116] });
-  const CHEER = P({ hF: [14, -132], hB: [-10, -130], head: [3, -118] });
-  const POINT = P({ hF: [40, -100], hB: [-4, -54], head: [10, -116] });
-
-  // ---------------------------------------------------------------- modes
-  const MODES = {
-    bring: { dur: 5.4 },
-    eat: { dur: 4.4 },
-    pack: { dur: 3.6 },
-    unpack: { dur: 3.6 },
-    cheer: { dur: 2.8 },
-    think: { dur: 2.6 },
-    feast: { dur: 5.0 },
+  const POSE = {
+    carry: P({ hF: [20, -64], hB: [14, -62], hang: 0, head: [6, -116] }),
+    reach: P({ hF: [26, -38], hB: [17, -42], hang: 0, head: [12, -108], chest: [6, -86] }),
+    toss: P({ hF: [31, -82], hB: [23, -78], hang: 0, head: [9, -116] }),
+    feed: P({ hF: [36, -84], hB: [-4, -54], head: [9, -115] }),
+    down: P({ hF: [24, -34], hB: [-4, -54], head: [12, -107], chest: [6, -86] }),
+    cheer: P({ hF: [14, -132], hB: [-10, -130], head: [3, -118] }),
+    think: CHIN,
+    tuck: P({ hF: [3, -84], hB: [-2, -84], hang: 0 })
   };
-  const cur = { mode: 'cheer', n: 7, champ: false, trophy: false };
 
-  function drawMode(g, S, mode, dur, o) {
-    const T = S.on ? S.u * dur : -1;
-    const t = S.t;
-    const fade = T < 0 ? 0 : 1 - seg(T, dur - 0.4, dur);
-    let x = HOME, gait = { ph: 0, amp: 0 };
-    let pose = breathe(REST, t);
-    let hop = 0, chew = 0;
-    const list = items(o.n);
-    let carryK = 0, flyK = -1, eatK = -1, packK = -1, cheerK = 0, thinkK = 0, label = '', labelK = 0;
+  // ------------------------------------------------------------------ state
+  const st = {
+    snap: null, jobs: [], fx: [], labels: [], lastT: null, now: 0,
+    A: { x: null, tx: null, d0: 0, face: 1, ph: 0, amp: 0, stride: 1, job: null, step: 0, ts: 0, load: [], w: {}, pose: '' },
+    hopT: -9, chewT: -9, chewLen: 0.7, packK: -1, cheer: null, hmm: -9, clk: null, placeK: 0, placeKey: ''
+  };
+  const view = () => { const el = document.querySelector('stick-scene[scene="piko"]'); return el && el.v; };
+  const still = () => !!(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches); // Reduce Motion: no walking or flying, everything is shown where it ends
+  function poke() { const v = view(); if (v) { v.dirty = true; if (still()) v.draw(); } }
 
-    if (T < 0) {
-      pose = mix(pose, CHIN, pulse(t, 7, 3, 2));
-    } else if (mode === 'bring') {
-      const w1 = walkSeg(T, 0.3, 1.2, HOME, TOSS), w2 = walkSeg(T, 3.6, 4.6, TOSS, HOME);
-      const ws = T < 2.5 ? w1 : w2;
-      x = ws.x;
-      gait = T < 2.5 ? ws : { ph: -ws.ph, amp: ws.amp, stride: ws.stride };
-      carryK = 1 - E.soft(seg(T, 2.5, 2.8));
-      pose = mix(pose, CARRY, E.soft(seg(T, 0, 0.3)) * carryK);
-      const toss = E.soft(seg(T, 1.3, 1.5)) * (1 - E.soft(seg(T, 2.4, 2.7)));
-      pose = mix(pose, P({ hF: [30, -80], hB: [22, -76], hang: 0, head: [9, -116] }), toss);
-      cheerK = E.soft(seg(T, 2.8, 3.15)) * (1 - E.soft(seg(T, 3.4, 3.7)));
-      pose = mix(pose, CHEER, cheerK);
-      flyK = seg(T, 1.4, 2.6);
-      hop = Math.sin(Math.PI * seg(T, 2.7, 3.2));
-      label = '+' + o.n;
-      labelK = seg(T, 1.6, 3.4);
-    } else if (mode === 'eat' || mode === 'feast') {
-      const pt = E.soft(seg(T, 0.3, 0.6)) * (1 - E.soft(seg(T, 2.8, 3.1)));
-      pose = mix(pose, POINT, pt);
-      eatK = seg(T, 0.5, 2.9);
-      chew = seg(T, 0.6, 3.2);
-      label = mode === 'feast' ? 'njam!' : '−' + o.n;
-      labelK = seg(T, 0.8, 3.0);
-      if (mode === 'feast') {
-        cheerK = E.soft(seg(T, 3.2, 3.6)) * (1 - E.soft(seg(T, 4.2, 4.6)));
-        pose = mix(pose, CHEER, cheerK);
-        hop = Math.sin(Math.PI * seg(T, 3.2, 3.8)) + Math.sin(Math.PI * seg(T, 3.8, 4.4)) * 0.6;
-      } else {
-        hop = Math.sin(Math.PI * seg(T, 3.0, 3.5)) * 0.6;
+  function geometry(v) {
+    const S = v.S || 1, W = v.w / S, skyH = v.h / S - 38, s = st.snap || {};
+    const fx = f => (f - 0.5) * W;
+    const V = { w: W, sky: skyH, view: s.view || 'board' };
+    if (V.view === 'clock') {
+      if (s.gap) { // the scene lies behind the clock: Štapko on its left, Piko on its right
+        const l1 = fx(s.gap[0]), r0 = fx(s.gap[1]);
+        V.fig = (-W / 2 + l1) / 2; V.piko = (r0 + W / 2) / 2; V.pikoS = clamp((W / 2 - r0 - 16) / PW, 0.5, 1.1); V.beside = true;
+      } else { const wide = W >= 300; V.fig = wide ? -W * 0.2 : 0; V.piko = wide ? W * 0.22 : null; V.pikoS = wide ? Math.min(1, (W * 0.5) / PW) : 0; }
+      V.home = V.fig; V.dir = 1; return V;
+    }
+    const plate = s.plate || [0.5, 0.96], side = s.side || null, pc = (plate[0] + plate[1]) / 2;
+    const dir = side ? ((side[0] + side[1]) / 2 < pc ? 1 : -1) : 1;
+    const pw = (plate[1] - plate[0]) * W;
+    V.dir = dir;
+    if (side) {
+      const near = dir > 0 ? fx(plate[0]) : fx(plate[1]);
+      V.piko = near + dir * clamp(pw * 0.4, PW / 2 + 60, 300);
+      V.gate = dir > 0 ? fx(side[1]) - 34 : fx(side[0]) + 34;
+      V.L = Math.abs(V.gate - (dir > 0 ? fx(side[0]) : fx(side[1]))) - 6;
+    } else {
+      V.piko = fx(pc) + Math.min(60, pw * 0.1);
+      V.gate = fx(plate[0]) + Math.min(250, pw * 0.3);
+      V.L = V.gate - fx(plate[0]) - 6;
+    }
+    V.drop = V.piko - dir * (PW / 2 + 22);
+    V.pick = V.gate + dir * 22;
+    if ((V.drop - V.pick) * dir < 30) V.pick = V.drop - dir * 30;
+    V.home = s.kind === 'sub' ? V.drop : V.pick + dir * Math.min(46, Math.abs(V.drop - V.pick) * 0.4);
+    // when the source panel is not under the strip, Štapko fetches from just past the edge and waits inside the picture
+    const edge = W / 2 - 30; V.pick = clamp(V.pick, -edge - 60, edge + 60); V.home = clamp(V.home, -edge, edge);
+    V.bowl = pk(V.piko, 141, 166); V.mouth = pk(V.piko, 141, 112);
+    return V;
+  }
+
+  // ------------------------------------------------------------------ Štapko: jobs run by time, so quick taps queue up or join the trip in progress
+  function walkTo(x, dt) {
+    const A = st.A, d = x - A.x;
+    if (A.tx !== x) { A.tx = x; A.d0 = Math.abs(d); }
+    if (Math.abs(d) < 1.2) { A.x = x; return true; }
+    const sp = clamp(A.d0 / 0.75, 120, 340), ease = Math.min(1, (A.d0 - Math.abs(d) + 14) / 44, (Math.abs(d) + 10) / 44);
+    const v = sp * Math.max(0.3, ease), step = Math.min(Math.abs(d), v * dt);
+    A.x += Math.sign(d) * step; A.face = Math.sign(d);
+    A.stride = clamp(v / 105, 1, 2.2); A.ph += step / (45.76 * A.stride); A.walking = true;
+    return false;
+  }
+  function throwItems(list, from, to, arc, gap, onLand) {
+    list.slice(0, 8).forEach((kind, i) => st.fx.push({ kind, from: [from[0], from[1]], to: [to[0] + ((i % 5) - 2) * 4, to[1]], t0: st.now + i * gap, dur: 0.42, arc, onLand, rot: 0.3 + i }));
+  }
+  function runJobs(dt, V) {
+    const A = st.A;
+    A.walking = false; A.pose = '';
+    if (!A.job) { A.job = st.jobs.shift() || null; A.step = 0; A.ts = 0; }
+    const j = A.job, next = () => { A.step++; A.ts = 0; }, done = () => { A.job = null; A.step = 0; A.ts = 0; };
+    if (!j) { if (walkTo(V.home, dt)) A.face = V.dir; A.pose = A.load.length ? 'carry' : ''; return; }
+    A.ts += dt;
+    if (j.type === 'carry') {
+      const from = j.dir > 0 ? V.pick : V.drop, to = j.dir > 0 ? V.drop : V.pick;
+      if (A.step === 0) { if (walkTo(from, dt)) next(); }
+      else if (A.step === 1) { A.face = j.dir > 0 ? -V.dir : V.dir; A.pose = 'reach'; if (A.ts > 0.2) { A.load = j.items.slice(); j.picked = true; next(); } }
+      else if (A.step === 2) { A.pose = 'carry'; if (walkTo(to, dt)) next(); }
+      else {
+        A.face = j.dir > 0 ? V.dir : -V.dir; A.pose = 'toss';
+        if (A.ts > 0.1 && !j.thrown) {
+          j.thrown = true;
+          const hand = [A.x + A.face * 28, -66];
+          if (j.dir > 0) throwItems(A.load, hand, V.bowl, 18, 0.07, () => { st.hopT = st.now; });
+          else throwItems(A.load, hand, [V.gate - V.dir * 6, -16], 12, 0.07, null);
+          A.load = [];
+        }
+        if (A.ts > 0.38) done();
       }
-    } else if (mode === 'pack' || mode === 'unpack') {
-      const p1 = walkSeg(T, 0.05, 0.45, HOME, PACKX), p2 = walkSeg(T, 2.9, 3.3, PACKX, HOME);
-      const ps = T < 2.6 ? p1 : p2;
-      x = ps.x;
-      gait = T < 2.6 ? ps : { ph: -ps.ph, amp: ps.amp, stride: ps.stride };
-      const reach = E.soft(seg(T, 0.45, 0.7)) * (1 - E.soft(seg(T, 2.2, 2.5)));
-      pose = mix(pose, P({ hF: lp([-72, -46], x, 0, 1), hB: [-4, -54], head: [10, -112], chest: [4, -88] }), reach);
-      packK = mode === 'pack' ? seg(T, 0.5, 2.2) : 1 - seg(T, 0.5, 2.2);
-      cheerK = E.soft(seg(T, 2.4, 2.65)) * (1 - E.soft(seg(T, 2.7, 2.9)));
-      pose = mix(pose, P({ hF: [22, -110], hB: [-4, -54], head: [5, -117] }), cheerK);
-    } else if (mode === 'cheer') {
-      cheerK = E.soft(seg(T, 0.05, 0.45)) * (1 - E.soft(seg(T, 1.9, 2.4)));
-      pose = mix(pose, CHEER, cheerK);
-      hop = Math.sin(Math.PI * seg(T, 0.2, 0.75)) + Math.sin(Math.PI * seg(T, 0.75, 1.3)) * 0.6;
-    } else if (mode === 'think') {
-      thinkK = E.soft(seg(T, 0.1, 0.4)) * (1 - E.soft(seg(T, 1.9, 2.3)));
-      pose = mix(pose, CHIN, thinkK);
+    } else if (j.type === 'feed') {
+      if (A.step === 0) { if (walkTo(V.drop, dt)) next(); }
+      else {
+        A.face = V.dir;
+        const k = (A.ts % 0.5) / 0.5;
+        A.pose = j.sent < j.items.length ? (k < 0.45 ? 'down' : 'feed') : 'feed';
+        while (j.sent < j.items.length && A.ts > 0.22 + j.sent * 0.2) {
+          const kind = j.items[j.sent++];
+          st.fx.push({ kind, from: [A.x + V.dir * 30, -40], to: V.mouth, t0: st.now, dur: 0.36, arc: 20, eat: true, onLand: () => { st.chewT = st.now; st.chewLen = 0.7; }, rot: 0.4 });
+          j.last = A.ts;
+        }
+        if (j.sent >= j.items.length && A.ts > (j.last || 0) + 0.7) done();
+      }
+    } else if (j.type === 'pack' || j.type === 'unpack') {
+      const spot = V.drop - V.dir * 46;
+      if (A.step === 0) { if (walkTo(spot, dt)) next(); }
+      else {
+        A.face = V.dir; A.pose = A.ts < 1.5 ? 'reach' : 'cheer';
+        st.packK = j.type === 'pack' ? seg(A.ts, 0.1, 1.4) : 1 - seg(A.ts, 0.1, 1.4);
+        st.packX = spot + V.dir * 40; st.packSpark = j.type === 'pack' ? seg(A.ts, 1.4, 1.9) : 0;
+        if (A.ts > 2.0) { st.packK = -1; done(); }
+      }
+    } else if (j.type === 'cheer' || j.type === 'feast') {
+      A.face = V.dir; A.pose = 'cheer'; st.cheer = { t: A.ts, champ: j.champ, trophy: j.trophy };
+      if (j.type === 'feast' && !j.fed) { j.fed = true; throwItems(['one', 'one', 'one', 'one', 'one', 'one'], V.bowl, V.mouth, 16, 0.22, () => { st.chewT = st.now; st.chewLen = 0.5; }); }
+      if (A.ts > (j.type === 'feast' ? 3.2 : 2.3)) { st.cheer = null; done(); }
+    } else if (j.type === 'think') {
+      A.pose = 'think'; st.hmm = A.ts;
+      if (A.ts > 1.9) { st.hmm = -9; done(); }
+    } else done();
+  }
+  function push(job) {
+    const q = st.jobs, A = st.A, last = q[q.length - 1];
+    if (job.type === 'carry') {
+      if (last && last.type === 'carry' && last.dir === job.dir) { last.items.push(...job.items); return; }
+      if (!last && A.job && A.job.type === 'carry' && A.job.dir === job.dir && !A.job.picked) { A.job.items.push(...job.items); return; }
     }
-    pose = legs(pose, gait.ph, gait.amp, { arms: false, stride: gait.stride });
-
-    // Piko and his bowl
-    drawPiko(g, hop, chew, t);
-
-    // carrots eaten: they hop from the bowl to Piko's mouth one after another
-    if (eatK >= 0) {
-      const eaten = mode === 'feast' ? ['one', 'one', 'one', 'one', 'one', 'one'] : list;
-      const m = eaten.length;
-      eaten.forEach((kind, i) => {
-        const a = i / Math.max(1, m), b = Math.min(1, a + 0.35);
-        const k = seg(eatK, a * 0.75, b * 0.75 + 0.25);
-        if (k <= 0 || k >= 1) return;
-        const p = R.arcPt([BOWL[0] - 10 + (i % 5) * 5, BOWL[1] - 4], [MOUTH[0], MOUTH[1]], 16, E.soft(k));
-        const s = 1 - 0.6 * seg(k, 0.7, 1);
-        if (kind === 'ten') netBag(g, p[0], p[1], 0.5 * s, 1, 1);
-        else carrot(g, p[0], p[1], 0.5, 0.8 * s, 1);
-      });
+    if (job.type === 'feed') {
+      if (last && last.type === 'feed') { last.items.push(...job.items); return; }
+      if (!last && A.job && A.job.type === 'feed') { A.job.items.push(...job.items); return; }
     }
-    // the figure
-    const J = fig(g, pose, x, 0, { wave: S.wave, wt: S.wt });
-    if (mode === 'bring' && T >= 0 && carryK > 0) {
+    if (job.type === 'cheer' || job.type === 'feast' || job.type === 'think') { // feelings go first: drop what is waiting
+      q.length = 0;
+      if (A.job && A.job.type !== 'carry') { A.job = null; A.step = 0; A.ts = 0; st.packK = -1; st.cheer = null; st.hmm = -9; }
+    }
+    if (q.length > 3) q.shift();
+    q.push(job);
+  }
+  const itemsOf = d => (d === 10 ? ['ten'] : d < 10 ? Array(d).fill('one') : items(d));
+
+  // ------------------------------------------------------------------ drawing one frame
+  function drawScene(g, S, v) {
+    const t = S.t, dt = st.lastT == null ? 0 : clamp(t - st.lastT, 0, 0.05);
+    st.lastT = t; st.now += dt;
+    const s = st.snap || {}, A = st.A;
+    let z = s.view === 'story' ? 1.25 : 1.3;
+    if (s.view === 'clock') z = s.gap ? clamp((s.gap[0] * v.w) / (116 * (v.h / 230)), 0.45, 1) : 1.3;
+    if (Math.abs((v.zoom || 1) - z) > 0.01) { v.zoom = z; v.resize(); }
+    const V = geometry(v);
+    if (A.x == null) { A.x = V.home; A.face = V.dir; }
+
+    if (V.view === 'clock') { drawClock(g, V, s, t, dt); return; }
+
+    sky(g, V, t, V.dir > 0 ? V.w / 2 - 44 : -V.w / 2 + 44);
+    // the place
+    const kind = PLACE[s.place] ? s.place : 'vrt';
+    g.save(); g.translate(V.gate, 0); g.scale(V.dir, 1); MIR = V.dir;
+    PLACE[kind](g, V.L, t);
+    g.restore(); MIR = 1;
+    const a0 = Math.min(V.gate, V.gate - V.dir * V.L), a1 = Math.max(V.gate, V.gate - V.dir * V.L);
+    grass(g, V, t, [[a0 - 6, a1 + 26], [V.piko - PW / 2, V.piko + PW / 2]]);
+
+    runJobs(dt, V);
+
+    // Piko
+    const hop = Math.sin(Math.PI * clamp((st.now - st.hopT) / 0.45, 0, 1)) * 0.5 + (st.cheer ? Math.abs(Math.sin(st.cheer.t * 5.2)) * (st.cheer.t < 1.8 ? 0.9 : 0) : 0);
+    const chew = clamp((st.now - st.chewT) / st.chewLen, 0, 1);
+    drawPiko(g, V.piko, hop, chew < 1 ? chew : 0, t);
+    // Piko is hungry while the story says he eats and nothing is eaten yet
+    if (s.kind === 'sub' && !s.solved && s.view === 'story') bubble(g, V.piko + 62, PY - 6, '🥕 ?', 0.6 + 0.4 * pulse(t, 3, 0.2, 2.4), { tail: -30, size: 12 });
+    if (s.view === 'story' && s.typed >= 1 && s.a != null) { // the number she has typed stands by Piko
+      const bx = V.piko + (V.dir > 0 ? -1 : 1) * 2, by = PY - 4;
+      box(g, bx - 22, by - 22, 44, 22, 6, '#fffdf6', 1.5, ORANGE_DK); text(g, String(s.a), bx - 5, by - 6, 13, '#5b4023'); carrot(g, bx + 13, by - 10, 0.5, 0.7, 1);
+    }
+
+    // packing ten loose carrots into a net bag on the ground
+    if (st.packK >= 0) {
+      const cx = st.packX, cy = -14, k0 = st.packK;
+      for (let i = 0; i < 10; i++) {
+        const lx = cx - 30 + (i % 5) * 15, ly = cy + 2 - Math.floor(i / 5) * 12, tx = cx - 8 + (i % 5) * 4, ty = cy - 2 + Math.floor(i / 5) * 6;
+        const k = E.soft(seg(k0, i * 0.04, 0.6 + i * 0.04));
+        carrot(g, lx + (tx - lx) * k, ly + (ty - ly) * k, 0.6 * k, 0.9 - 0.35 * k, 1 - seg(k0, 0.75, 0.85));
+      }
+      netBag(g, cx, cy, 1, seg(k0, 0.7, 0.85), seg(k0, 0.82, 1));
+      if (st.packSpark > 0) sparks(g, cx, cy - 22, st.packSpark, 14, 6, BOW);
+    }
+
+    // Štapko
+    drawStapko(g, S, V, t, dt);
+
+    // flying carrots and bags
+    st.fx = st.fx.filter(f => {
+      const k = (st.now - f.t0) / f.dur;
+      if (k < 0) return true;
+      if (k >= 1) { if (f.onLand) f.onLand(); return false; }
+      const p = R.arcPt(f.from, f.to, f.arc, E.soft(k)), z = f.eat ? 1 - 0.55 * seg(k, 0.7, 1) : 1;
+      if (f.kind === 'ten') netBag(g, p[0], p[1], 0.62 * z, 1, 1); else carrot(g, p[0], p[1], f.rot + k * 2, 0.95 * z, 1);
+      return true;
+    });
+    // labels
+    st.labels = st.labels.filter(l => {
+      const k = (st.now - l.t0) / l.dur;
+      if (k >= 1) return false;
+      if (k >= 0) { const lx = l.at === 'piko' ? V.piko - V.dir * 50 : l.at === 'gate' ? V.pick : A.x; g.save(); g.globalAlpha *= Math.sin(Math.PI * Math.min(1, k * 1.15)); text(g, l.s, lx, l.y - k * 18, l.size, l.col); g.restore(); }
+      return true;
+    });
+    if (st.cheer) {
+      const c = st.cheer;
+      sparks(g, A.x, -124, seg(c.t, 0.1, 0.7), 18, 7, c.champ ? GOLD : C.greenInk);
+      sparks(g, V.piko, PY - 8, seg(c.t, 0.25, 0.85), 16, 7, c.champ ? GOLD : BOW);
+      if (c.champ) { const z = E.back(seg(c.t, 0.3, 0.7)) * (1 - seg(c.t, 1.9, 2.3)); if (z > 0) { g.save(); g.translate(A.x + V.dir * 34, -132); g.scale(z, z); star(g, 0, 0, 9, 5, 0.45); inkFill(g, '#fcd34d', 1.4, GOLD); g.restore(); } }
+      if (c.trophy) { const z = E.back(seg(c.t, 0.5, 0.9)) * (1 - seg(c.t, 1.9, 2.3)); if (z > 0) { g.save(); g.translate(A.x - V.dir * 26, -118); g.scale(z, z); text(g, '🏆', 0, 0, 22); g.restore(); } }
+    }
+    if (st.hmm >= 0) bubble(g, A.x + A.face * 40, -122, 'hmm…', seg(st.hmm, 0.15, 0.35) * (1 - seg(st.hmm, 1.5, 1.8)), { tail: -A.face * 24, size: 10 });
+  }
+  function drawStapko(g, S, V, t, dt) {
+    const A = st.A;
+    A.amp = clamp(A.amp + (A.walking ? 1 : -1) * dt / 0.12, 0, 1);
+    let pose = breathe(REST, t);
+    if (!A.job && !A.walking) pose = mix(pose, CHIN, pulse(t, 7, 3, 2));
+    for (const k in POSE) { const w = (A.w[k] = clamp((A.w[k] || 0) + (A.pose === k ? 1 : -1) * dt / 0.14, 0, 1)); if (w > 0) pose = mix(pose, POSE[k], E.soft(w)); }
+    if (A.amp > 0) pose = legs(pose, A.ph, A.amp, { arms: !A.pose, stride: A.stride });
+    const hop = st.cheer ? Math.abs(Math.sin(st.cheer.t * 5.2 + 0.6)) * (st.cheer.t < 1.8 ? 9 : 0) : 0;
+    const J = fig(g, pose, A.x, -hop, { sx: A.face, floor: 0, wave: S.wave, wt: S.wt });
+    if (A.load.length) {
       const h = J.w.handF;
-      const left = list.length - Math.floor(list.length * Math.min(1, Math.max(0, flyK)));
-      basket(g, h[0] - 4, h[1] + 2, list, left);
+      if (A.load.length === 1 && A.load[0] === 'one') carrot(g, h[0] + A.face * 2, h[1] - 6, A.face * 0.2, 1.25, 1);
+      else if (A.load.length === 1) netBag(g, h[0] - A.face * 3, h[1] - 8, 0.8, 1, 1);
+      else basket(g, h[0] - A.face * 4, h[1] + 1, A.load);
       R.frontArm(g, J);
     }
-    // carrots flying into the bowl
-    if (mode === 'bring' && flyK > 0 && flyK < 1.2) {
-      const from = [TOSS + 26, -62];
-      list.forEach((kind, i) => {
-        const a = i / Math.max(1, list.length);
-        const k = seg(flyK, a * 0.7, a * 0.7 + 0.3);
-        if (k <= 0 || k >= 1) return;
-        const p = R.arcPt(from, [BOWL[0] - 14 + (i % 5) * 5, BOWL[1] - 2], 6, E.soft(k));
-        if (kind === 'ten') netBag(g, p[0], p[1], 0.55, 1, 1);
-        else carrot(g, p[0], p[1], 0.3 + k * 2, 0.8, 1);
-      });
-    }
-    // packing ten loose carrots into a net bag on the ground
-    if (packK >= 0) {
-      const cx = -45, cy = -14;
-      for (let i = 0; i < 10; i++) {
-        const lx = cx - 30 + (i % 5) * 15, ly = cy + 2 - Math.floor(i / 5) * 12;
-        const tx = cx - 8 + (i % 5) * 4, ty = cy - 2 + Math.floor(i / 5) * 6;
-        const k = E.soft(seg(packK, i * 0.04, 0.6 + i * 0.04));
-        carrot(g, lx + (tx - lx) * k, ly + (ty - ly) * k, 0.6 * k, 0.9 - 0.35 * k, 1 - seg(packK, 0.75, 0.85));
-      }
-      netBag(g, cx, cy, 1, seg(packK, 0.7, 0.85), seg(packK, 0.82, 1) * 1.0);
-      if (mode === 'pack') sparks(g, cx, cy - 22, seg(T, 2.2, 2.8), 14, 6, BOW);
-    }
-    if (label) R.floatText(g, label, mode === 'bring' ? BOWL[0] - 56 : MOUTH[0] - 46, BOWL[1] - 64, labelK, mode === 'bring' ? C.greenInk : C.redInk, 15);
-    if (cheerK > 0 && (mode === 'cheer' || mode === 'feast')) {
-      sparks(g, x, -124, seg(T, mode === 'feast' ? 3.2 : 0.15, mode === 'feast' ? 3.8 : 0.75), 18, 7, o.champ ? GOLD : C.greenInk);
-      if (o.champ && mode === 'cheer') {
-        const z = E.back(seg(T, 0.3, 0.7)) * fade;
-        if (z > 0) {
-          g.save();
-          g.translate(x + 54, -132);
-          g.scale(z, z);
-          star(g, 0, 0, 9, 5, 0.45);
-          inkFill(g, '#fcd34d', 1.4, GOLD);
-          g.restore();
-        }
-      }
-      if (o.trophy && mode === 'cheer') {
-        const z = E.back(seg(T, 0.5, 0.9)) * fade;
-        if (z > 0) {
-          g.save();
-          g.translate(x + 30, -112);
-          g.scale(z, z);
-          text(g, '🏆', 0, 0, 22);
-          g.restore();
-        }
-      }
-    }
-    if (mode === 'think') bubble(g, x + 40, -122, 'hmm…', seg(T, 0.3, 0.5) * (1 - seg(T, 1.9, 2.1)), { tail: -24, size: 10 });
+    return J;
   }
 
-  for (const m of Object.keys(MODES)) {
-    SC['piko-' + m] = {
-      dur: MODES[m].dur,
-      width: 300,
-      label: 'Piko',
-      draw(g, S) {
-        drawMode(g, S, m, this.dur, { n: 15, champ: true, trophy: m === 'cheer' });
-      },
+  // ------------------------------------------------------------------ the clock: his arms are the hands
+  function drawClock(g, V, s, t, dt) {
+    const c = s.clock || { h: 12, m: 0, hour: true, minute: true }, A = st.A;
+    const want = { h: ((c.h % 12) + c.m / 60) * 30, m: c.m * 6 };
+    if (!st.clk) st.clk = { h: want.h, m: want.m };
+    const turn = (a, b) => { let d = ((b - a + 540) % 360) - 180; return Math.abs(d) < 0.2 ? b : a + d * Math.min(1, dt * 9); };
+    st.clk.h = turn(st.clk.h, want.h); st.clk.m = turn(st.clk.m, want.m);
+    A.walking = false; A.pose = '';
+    if (A.job) { // feelings still play on the clock
+      A.ts += dt; const j = A.job;
+      if (j.type === 'cheer') { st.cheer = { t: A.ts, champ: j.champ, trophy: j.trophy }; if (A.ts > 2.3) { st.cheer = null; A.job = null; } }
+      else if (j.type === 'think') { st.hmm = A.ts; if (A.ts > 1.9) { st.hmm = -9; A.job = null; } }
+      else A.job = null;
+    } else if (st.jobs.length) { A.job = st.jobs.shift(); A.ts = 0; }
+    A.x = V.fig; A.tx = null;
+    if (V.w > 300) sky(g, V, t, V.beside ? V.fig - 60 : V.w / 2 - 40);
+    grass(g, V, t, V.piko != null ? [[V.piko - 60, V.piko + 60]] : null);
+    const hop = st.cheer ? Math.abs(Math.sin(st.cheer.t * 5.2)) * (st.cheer.t < 1.8 ? 8 : 0) : 0;
+    const cx = V.fig, cy = -79 - hop, RD = 52;
+    // the dial behind him
+    circle(g, cx, cy, RD); inkFill(g, 'rgba(255,255,255,.9)', 2.4, '#dce5e8');
+    for (let i = 0; i < 12; i++) { const a = (i / 12) * Math.PI * 2, big = i % 3 === 0; ln(g, cx + Math.sin(a) * (RD - (big ? 7 : 5)), cy - Math.cos(a) * (RD - (big ? 7 : 5)), cx + Math.sin(a) * (RD - 2), cy - Math.cos(a) * (RD - 2), big ? 2 : 1.2, big ? '#20324a' : '#9aa9b6'); if (big) text(g, String(i || 12), cx + Math.sin(a) * (RD - 14), cy - Math.cos(a) * (RD - 14) + 3.4, 9.5, '#20324a'); }
+    const DOWN = { hF: [0.4, -49], hB: [-0.4, -49], ef: 0, eb: 0, hang: 0 }; // his own arms hang hidden along the body; the coloured arms are the hands
+    let pose = P(DOWN); pose.head = [0, -116 - Math.sin(t * 2.1) * 0.8];
+    if (st.hmm >= 0) pose = mix(pose, P(Object.assign({ head: [6, -114] }, DOWN)), seg(st.hmm, 0.1, 0.4) * (1 - seg(st.hmm, 1.5, 1.8)));
+    fig(g, pose, cx, -hop, { floor: 0, far: C.ink });
+    // the two arms: short purple shows the hour, long orange shows the minutes
+    const arm = (deg, len, col, lw) => {
+      const a = (deg * Math.PI) / 180, x = cx + Math.sin(a) * len, y = cy - Math.cos(a) * len;
+      ln(g, cx, cy, x, y, lw + 2.4, '#ffffff'); ln(g, cx, cy, x, y, lw, col);
+      circle(g, x, y, lw * 0.62); inkFill(g, '#fffdf6', 1.3, col);
     };
+    if (c.minute !== false) arm(st.clk.m, 44, MIN_COL, 5);
+    if (c.hour !== false) arm(st.clk.h, 27, HOUR_COL, 7);
+    circle(g, cx, cy, 3.4); g.fillStyle = '#20324a'; g.fill();
+    if (V.piko != null) {
+      const chew = c.act === 'jelo' ? (t * 1.3) % 1 : 0;
+      drawPiko(g, V.piko, st.cheer ? Math.abs(Math.sin(st.cheer.t * 5.2 + 1)) * (st.cheer.t < 1.8 ? 0.8 : 0) : 0, chew, t, V.pikoS);
+      const ic = { jelo: '🥕', igra: '⚽', san: '💤', skola: '🎒', vrt: '🌱', trgovina: '🧺', crta: '🖍️' }[c.act];
+      if (ic) bubble(g, V.piko + 34 * V.pikoS, (PY - 4) * V.pikoS, ic, 0.75 + 0.25 * pulse(t, 3.2, 0.3, 2.4), { tail: -18, size: 13 });
+    }
+    if (st.cheer) { sparks(g, cx, cy - RD - 6, seg(st.cheer.t, 0.1, 0.7), 18, 7, st.cheer.champ ? GOLD : C.greenInk); }
+    if (st.hmm >= 0) bubble(g, cx + 44, cy - RD + 6, 'hmm…', seg(st.hmm, 0.15, 0.35) * (1 - seg(st.hmm, 1.5, 1.8)), { tail: -24, size: 10 });
   }
+
   SC['piko'] = {
-    get dur() {
-      return MODES[cur.mode].dur;
-    },
-    width: 300,
-    label: 'Zeko Piko i djevojčica koja mu donosi mrkvice',
+    dur: 1,
+    get width() { return 300; },
+    label: 'Zeko Piko i Štapko u priči zadatka',
     draw(g, S) {
-      drawMode(g, S, cur.mode, this.dur, cur);
-    },
+      const v = view();
+      if (!v) return;
+      drawScene(g, S, v);
+    }
   };
 
-  // ---------------------------------------------------------------- what the game calls
-  function run(mode, o) {
-    Object.assign(cur, { n: 0, champ: false, trophy: false }, o, { mode });
-    const el = document.querySelector('stick-scene[scene="piko"]');
-    const v = el && el.v;
-    if (!v) return;
-    v.on = false;
-    v.u = 0;
-    v.play();
+  // ------------------------------------------------------------------ what the game calls
+  function reset() {
+    const A = st.A;
+    st.jobs.length = 0; st.fx.length = 0; st.labels.length = 0; st.packK = -1; st.cheer = null; st.hmm = -9;
+    A.job = null; A.step = 0; A.ts = 0; A.load = []; A.x = null; A.tx = null; A.amp = 0;
   }
   window.PikoStick = {
-    task(t) {
-      if (!t) return;
-      if (t.type === 'add') run('bring', { n: t.b });
-      else if (t.type === 'sub') run('eat', { n: t.b });
-      else if (t.type === 'exchange') run('unpack', {});
-      else if (t.type === 'bundle') run('pack', {});
-      else if (t.type === 'miss') run('think', {});
+    // snapshot of the board after every render. Fields: key, view ('story' | 'board' | 'clock'), kind, place, a, b, typed,
+    // bank, mat, away, solved, plate [x0, x1], side [x0, x1] | null (fractions of the scene's width), clock { h, m, hour, minute, act }
+    sync(s) {
+      const p = st.snap; st.snap = s;
+      const v = view();
+      if (!p || p.key !== s.key) { reset(); st.clk = null; }
+      else if (p.view !== s.view) { st.A.x = null; st.A.tx = null; st.fx.length = 0; }
+      else if (s.view === 'board') {
+        const dMat = s.mat - p.mat, dBank = s.bank - p.bank, dAway = s.away - p.away;
+        if (dAway > 0 && dMat < 0) push({ type: 'feed', items: itemsOf(Math.min(dAway, 60)), sent: 0 });
+        else if (dMat > 0 && dBank < 0) push({ type: 'carry', dir: 1, items: itemsOf(Math.min(dMat, 60)) });
+        else if (dMat < 0 && dBank > 0) push({ type: 'carry', dir: -1, items: itemsOf(Math.min(-dMat, 60)) });
+      }
+      if (p && p.key === s.key && s.typed > p.typed) {
+        if (s.typed === 1 && s.view === 'story' && s.a != null) push({ type: 'carry', dir: 1, items: items(s.a) });
+        if (s.typed >= 2 && s.b != null && (s.kind === 'add' || s.kind === 'sub')) st.labels.push({ s: (s.kind === 'add' ? '+' : '−') + s.b, at: s.kind === 'add' ? 'gate' : 'piko', y: -98, t0: st.now + 0.15, dur: 2.2, col: s.kind === 'add' ? C.greenInk : C.redInk, size: 17 });
+      }
+      if (still()) { reset(); st.clk = null; }
+      if (v && (!p || p.view !== s.view)) v.resize();
+      poke();
     },
-    cheer(champ, stars, total) {
-      run('cheer', { champ: !!champ, trophy: !!champ && stars >= total });
+    event(name, d) {
+      const o = d || {};
+      if (still()) return;
+      if (name === 'cheer') push({ type: 'cheer', champ: !!o.champ, trophy: !!o.trophy });
+      else if (name === 'think') push({ type: 'think' });
+      else if (name === 'feast') push({ type: 'feast' });
+      else if (name === 'pack' || name === 'unpack') push({ type: name });
+      poke();
     },
-    think() {
-      run('think', {});
-    },
-    pack(kind) {
-      run(kind === 'unpack' ? 'unpack' : 'pack', {});
-    },
-    feast() {
-      run('feast', {});
-    },
+    // kept for the older hooks
+    task() {}, cheer(champ, stars, total) { this.event('cheer', { champ, trophy: !!champ && stars >= total }); }, think() { this.event('think'); },
+    pack(kind) { this.event(kind === 'unpack' ? 'unpack' : 'pack'); }, feast() { this.event('feast'); },
+    _state: st
   };
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', piko); else piko(); // load Piko's picture before the first frame
 })();
 
 </script>
@@ -2179,6 +2510,27 @@ html,body{overscroll-behavior:none}body{-webkit-text-size-adjust:100%;touch-acti
     }
   }
 
+  // What Piko does at each hour of his day (12-hour clock). [sentence with the time for "set", sentence without the time for "read", act]
+  var DAY = {
+    1:  [['Piko ruča {T}.', 'Piko ruča.', 'jelo'], ['Piko je gladan. Nahrani ga {T}.', 'Piko je gladan i jede.', 'jelo']],
+    2:  [['Piko ruča {T}.', 'Piko ruča.', 'jelo'], ['Piko odmara {T}.', 'Piko odmara.', 'san']],
+    3:  [['Piko se igra {T}.', 'Piko se igra.', 'igra'], ['Štapko dolazi {T}.', 'Štapko je došao.', 'igra']],
+    4:  [['Piko ide na igralište {T}.', 'Piko je na igralištu.', 'igra'], ['Piko jede užinu {T}.', 'Piko jede užinu.', 'jelo']],
+    5:  [['Piko zalijeva vrt {T}.', 'Piko zalijeva vrt.', 'vrt'], ['Piko se igra {T}.', 'Piko se igra.', 'igra']],
+    6:  [['Piko večera {T}.', 'Piko večera.', 'jelo'], ['Piko je gladan. Nahrani ga {T}.', 'Piko je gladan i jede.', 'jelo']],
+    7:  [['Piko doručkuje {T}.', 'Piko doručkuje.', 'jelo'], ['Piko večera {T}.', 'Piko večera.', 'jelo']],
+    8:  [['Piko ide u školu {T}.', 'Piko ide u školu.', 'skola'], ['Piko ide spavati {T}.', 'Piko ide spavati.', 'san']],
+    9:  [['Piko ide spavati {T}.', 'Piko ide spavati.', 'san'], ['Piko crta {T}.', 'Piko crta.', 'crta']],
+    10: [['Piko jede užinu {T}.', 'Piko jede užinu.', 'jelo'], ['Piko je gladan. Nahrani ga {T}.', 'Piko je gladan i jede.', 'jelo']],
+    11: [['Piko bere mrkve {T}.', 'Piko bere mrkve.', 'vrt'], ['Piko ide u trgovinu {T}.', 'Piko ide u trgovinu.', 'trgovina']],
+    12: [['Piko ruča {T}.', 'Piko ruča.', 'jelo'], ['Piko je gladan. Nahrani ga {T}.', 'Piko je gladan i jede.', 'jelo']]
+  };
+  // level 7: [what happens, question, act]; {D} is the phrase 'za 1 sat' / 'za 2 sata' / 'za 30 minuta'
+  var SOON = [['Ručak je {D}.', 'Kada je ručak?', 'jelo'], ['Štapko dolazi {D}.', 'Kada dolazi?', 'igra'], ['Piko ide spavati {D}.', 'Kada ide spavati?', 'san'], ['Igra počinje {D}.', 'Kada počinje igra?', 'igra']];
+  // Story choice uses its own hash of (seed, level), never the task's random sequence.
+  function storyHash(seed, level) { return (((seed | 0) * 2654435761) ^ (level * 40503)) >>> 0; }
+  function timePhrase(h, m) { return m === 0 ? 'u ' + h + ' ' + hourNoun(h) : 'u ' + formatTime(h, m); }
+
   function makeTask(level, seed, kind) {
     level = Math.max(1, Math.min(7, level | 0));
     var r = rng((seed | 0) * 7919 + level * 131 + 17);
@@ -2194,17 +2546,19 @@ html,body{overscroll-behavior:none}body{-webkit-text-size-adjust:100%;touch-acti
       var total = h0 * 60 + startM + o[1];
       target = { h: hour12(Math.floor(total / 60)), m: total % 60 };
       h = h0; m = startM;
-      text = 'Sada je ' + formatTime(h, m) + '. ' + o[0].charAt(0).toUpperCase() + o[0].slice(1) + ' bit će …';
+      var story = SOON[storyHash(seed, level) % SOON.length];
+      text = 'Sada je ' + formatTime(h, m) + '. ' + story[0].replace('{D}', o[0]) + ' ' + story[1];
       short = 'Sada ' + formatTime(h, m) + ', ' + o[0];
-      return { level: level, kind: k, h: h, m: m, target: target, text: text, short: short, show: showFor(level, k) };
+      return { level: level, kind: k, h: h, m: m, target: target, text: text, act: story[2], short: short, show: showFor(level, k) };
     }
 
     if (k !== 'read' && k !== 'set') k = r() < 0.6 ? 'read' : 'set';
     var th = 1 + Math.floor(r() * 12), tm = pickMinute(level, r);
     target = { h: th, m: tm };
+    var day = DAY[th][storyHash(seed, level) % 2], act = day[2];
     if (k === 'read') {
       h = th; m = tm;
-      text = level === 6 ? 'Gdje je mala kazaljka? Koliko je sati?' : 'Koliko je sati na satu?';
+      text = day[1] + (level === 6 ? ' Gdje je mala kazaljka? Koliko je sati?' : ' Koliko je sati?');
       short = 'Čitaj sat';
     } else {
       // start at 12:00 (or another time that differs from the target)
@@ -2215,20 +2569,11 @@ html,body{overscroll-behavior:none}body{-webkit-text-size-adjust:100%;touch-acti
         if (sh !== th || sm !== tm) { h = sh; m = sm; }
       }
       if (level === 1) m = 0;
-      if (tm === 0 && r() < 0.3) text = storyText(th);
-      else text = 'Pokaži na satu ' + formatTime(th, tm) + '.';
+      if (tm === 0) r(); // kept so the random sequence is unchanged (was the 30% story pick)
+      text = day[0].replace('{T}', timePhrase(th, tm)) + ' Namjesti sat.';
       short = 'Namjesti sat';
     }
-    return { level: level, kind: k, h: h, m: m, target: target, text: text, short: short, show: showFor(level, k) };
-  }
-
-  // A full hour told as a small story, with a time of day that makes sense (7, 8, 9 sleep; 12, 1, 2 lunch; 3, 4, 5 play).
-  function storyText(h) {
-    var at = 'u ' + h + ' ' + hourNoun(h);
-    if (h >= 7 && h <= 9) return 'Piko ide spavati ' + at + '. Pokaži to na satu.';
-    if (h === 12 || h === 1 || h === 2) return 'Piko ruča ' + at + '. Pokaži to na satu.';
-    if (h >= 3 && h <= 5) return 'Piko se igra ' + at + '. Pokaži to na satu.';
-    return 'Pokaži na satu ' + h + ' ' + hourNoun(h) + '.';
+    return { level: level, kind: k, h: h, m: m, target: target, text: text, act: act, short: short, show: showFor(level, k) };
   }
 
   function showFor(level, kind) {
@@ -2468,7 +2813,7 @@ const Engine = (() => {
       else put('one', Math.min(12, task.target + 2), 'bank');
     }
     if (task.type === 'recognize' || task.type === 'exchange') number(task.target, 'mat');
-    if (task.type === 'add') { number(task.a, 'mat', 'a'); number(task.b, 'bank', 'b'); }
+    if (task.type === 'add') { number(task.a, 'mat', 'a'); number(task.b, 'bank', 'b'); if (task.extra) { put('ten', task.extra.tens, 'bank', 'x'); put('one', task.extra.ones, 'bank', 'x'); } }
     if (task.type === 'sub') {
       // Linked minus task: the carrots that were added a moment ago stay marked, so she sees she takes back the same ones.
       if (task.link && !task.placeValue) { put('one', task.a - task.b, 'mat', 'a'); put('one', task.b, 'mat', 'b'); }
@@ -2498,12 +2843,12 @@ const Engine = (() => {
       const ok = (p.loc === 'bank' && ['build', 'add', 'miss'].includes(t.type)) || (p.loc === 'away' && t.type === 'sub');
       if (!ok) return fail('Ova mrkvica ostaje gdje jest.');
     } else if (dest === 'bank') {
-      if (!(p.loc === 'mat' && (t.type === 'build' || (t.type === 'miss' && p.grp === 'b')))) return fail(t.type === 'add' ? 'Donesene mrkvice ostaju na tanjuru. Za povratak odaberi Vrati.' : 'Ovdje ne vraćamo mrkvice.');
+      if (!(p.loc === 'mat' && (t.type === 'build' || ((t.type === 'miss' || (t.type === 'add' && t.free)) && p.grp !== 'a')))) return fail(t.type === 'add' ? 'Donesene mrkvice ostaju na tanjuru. Za povratak odaberi Vrati.' : 'Ovdje ne vraćamo mrkvice.');
     } else if (dest === 'away') {
       if (t.type !== 'sub' || p.loc !== 'mat') return fail('Ovdje Piko ne jede.');
       const rest = t.b - total(s, 'away');
-      if (rest <= 0) return fail('Piko je već pojeo ' + t.b + '. Dosta je!');
-      if (value(p) > rest) return fail('Piko treba pojesti još samo ' + rest + '. Mrežica ima 10 — to je previše. ' + (count(s, 'mat', 'one') < rest ? 'Odveži jednu mrežicu.' : 'Uzmi pojedinačne mrkvice.'));
+      if (!t.over && rest <= 0) return fail('Piko je već pojeo ' + t.b + '. Dosta je!');
+      if (!t.over && value(p) > rest) return fail('Piko treba pojesti još samo ' + rest + '. Mrežica ima 10 — to je previše. ' + (count(s, 'mat', 'one') < rest ? 'Odveži jednu mrežicu.' : 'Uzmi pojedinačne mrkvice.'));
     } else return fail('Dovuci mrkvicu na označeno mjesto.');
     s.pieces = s.pieces.filter(x => x.id !== id);
     p.loc = dest;
@@ -2539,7 +2884,7 @@ const Engine = (() => {
     if (t.type === 'clock') return true;
     if (t.type === 'build') return s.moves > 0 && n === t.target && (!t.placeValue || O < 10);
     if (t.type === 'recognize') return true;
-    if (t.type === 'add') return total(s, 'bank') === 0 && (!t.placeValue || O < 10);
+    if (t.type === 'add') return (t.free ? n === t.a + t.b : total(s, 'bank') === 0) && (!t.placeValue || O < 10);
     if (t.type === 'sub') return total(s, 'away') === t.b;
     if (t.type === 'bundle') return s.packs > 0 && O < 10;
     if (t.type === 'exchange') return s.unpacks === 1;
@@ -2554,9 +2899,12 @@ const Engine = (() => {
       const parts = t.placeValue ? ' Broj ' + t.target + ' ima ' + Math.floor(t.target / 10) + ' ' + desAcc(Math.floor(t.target / 10)) + ' i ' + t.target % 10 + ' ' + jedAcc(t.target % 10) + '.' : '';
       return n < t.target ? 'Na tanjuru je ' + n + '. Treba ' + t.target + '. Dodaj još ' + (t.target - n) + '.' + parts : 'Na tanjuru je ' + n + '. To je previše — vrati ' + (n - t.target) + ' u košaru.' + parts;
     }
+    // counted by what she brought against the story's number, so the hint never says the result
+    if (t.type === 'add' && t.free) { const got = n - t.a; if (got < t.b) return 'Donijela si ' + got + '. U priči ih stiže ' + t.b + '. Donesi još ' + (t.b - got) + '.'; if (got > t.b) return 'Donijela si ' + got + '. U priči ih stiže samo ' + t.b + '. Vrati ' + (got - t.b) + '.'; return 'Ima ' + O + ' pojedinačnih mrkvica — više od 9. Zaveži 10 u mrežicu.'; }
     if (t.type === 'add') return total(s, 'bank') ? 'Donesi još ' + total(s, 'bank') + ' na tanjur. Dodirni ih ili ih dovuci.' : 'Ima ' + O + ' pojedinačnih mrkvica — više od 9. Zaveži 10 u mrežicu.';
     if (t.type === 'sub') {
       const rest = t.b - total(s, 'away');
+      if (rest < 0) return 'Piko je pojeo ' + total(s, 'away') + '. To je previše — vrati ' + (-rest) + ' na tanjur.';
       if (rest % 10 > O && count(s, 'mat', 'ten')) return 'Piko treba pojesti ' + rest % 10 + ' pojedinačnih, a ima ih samo ' + O + '. Odveži jednu mrežicu — dobit ćeš 10 mrkvica.';
       return 'Piko treba pojesti još ' + rest + '. Dodirni mrkvice na tanjuru.';
     }
@@ -2576,6 +2924,12 @@ const Engine = (() => {
       if (diff < 0) { const p = (-diff >= 10 && pick('mat', 'ten')) || pick('mat', 'one') || pick('mat', 'ten'); return mv(p, 'bank', 'Vraćamo višak u košaru.'); }
       return canPack(s) ? { kind: 'pack', label: 'Zavezujemo 10 mrkvica u mrežicu.' } : null;
     }
+    if (t.type === 'add' && t.free) {
+      const diff = t.a + t.b - total(s, 'mat');
+      if (diff > 0) { const p = (diff >= 10 && pick('bank', 'ten')) || pick('bank', 'one') || pick('bank', 'ten'); return mv(p, 'mat', p && p.kind === 'ten' ? 'Donosimo jednu mrežicu.' : 'Donosimo jednu mrkvicu.'); }
+      if (diff < 0) { const p = s.pieces.find(x => x.loc === 'mat' && x.grp !== 'a' && (-diff >= 10 || x.kind === 'one')); return mv(p, 'bank', 'Vraćamo višak.'); }
+      return canPack(s) ? { kind: 'pack', label: 'Ima 10 pojedinačnih — zavezujemo ih u mrežicu.' } : null;
+    }
     if (t.type === 'add') {
       const p = pick('bank', 'ten') || pick('bank', 'one');
       if (p) return mv(p, 'mat', p.kind === 'ten' ? 'Donosimo jednu mrežicu.' : 'Donosimo jednu mrkvicu.');
@@ -2583,6 +2937,7 @@ const Engine = (() => {
     }
     if (t.type === 'sub') {
       const rest = t.b - total(s, 'away'), O = count(s, 'mat', 'one');
+      if (rest < 0) { const p = s.pieces.find(x => x.loc === 'away' && (-rest >= 10 || x.kind === 'one')); return mv(p, 'mat', 'Vraćamo višak na tanjur.'); }
       if (rest % 10 > O && pick('mat', 'ten')) return { kind: 'unpack', label: 'Nema dovoljno pojedinačnih. Odvezujemo jednu mrežicu — broj ostaje isti.' };
       if (rest % 10 && O) { const p = s.pieces.filter(x => x.loc === 'mat' && x.kind === 'one'); return mv(p.find(x => x.grp === 'b') || p[p.length - 1], 'away', 'Piko jede jednu mrkvicu.'); }
       if (rest >= 10 && pick('mat', 'ten')) return mv(pick('mat', 'ten'), 'away', 'Piko jede cijelu mrežicu — to je 10.');
@@ -2637,18 +2992,64 @@ const Engine = (() => {
   }
   const hasStory = t => ['add', 'sub', 'miss'].includes(t.type);
   const hashId = id => [...String(id)].reduce((h, c) => (h * 31 + c.charCodeAt(0)) >>> 0, 7);
-  // Short story for add / sub / miss. Same frames, so the words repeat. nums[i] is the i-th number the child types into the empty sum.
-  // level 2 adds a third line that asks the question.
+  // Stories with a place: a scene sentence (no digits), the two number sentences, a fun sentence (reading level 3) and a question (level 2 and up).
+  const PLACES = ['vrt', 'trgovina', 'igraliste', 'baka', 'trznica', 'izlet'];
+  // [scene sentence, first number, second number, fun sentence (level 3), question for the second number]
+  const ADD_S = {
+    vrt:       ['Piko je u vrtu.', 'Ima {0} M.', 'Štapko ubere još {1}.', 'Sunce lijepo sja.', 'koliko ih Štapko još ubere?'],
+    trgovina:  ['Piko ide u trgovinu.', 'U košari ima {0} M.', 'Kupi još {1}.', 'Trgovina je puna povrća.', 'koliko ih još kupi?'],
+    igraliste: ['Piko je na igralištu.', 'Ima {0} M.', 'Štapko mu donese još {1}.', 'Ljuljačka ide gore i dolje.', 'koliko mu ih Štapko još donese?'],
+    baka:      ['Piko je kod bake.', 'Ima {0} M.', 'Baka mu da još {1}.', 'Baka ga jako voli.', 'koliko mu ih baka još da?'],
+    trznica:   ['Piko je na tržnici.', 'Ima {0} M.', 'Štapko mu kupi još {1}.', 'Na tržnici je gužva.', 'koliko mu ih Štapko još kupi?'],
+    izlet:     ['Piko ide na izlet.', 'U ruksaku ima {0} M.', 'Spremi još {1}.', 'Put je dug i veseo.', 'koliko ih još spremi?']
+  };
+  const SUB_S = {
+    igraliste: ['Piko se igrao na igralištu.', 'Ima {0} M.', 'Gladan je i pojede {1}.', 'Puno je trčao i skakao.'],
+    vrt:       ['Piko je kopao u vrtu.', 'Ima {0} M.', 'Za užinu pojede {1}.', 'Šape su mu pune zemlje.'],
+    izlet:     ['Piko je na izletu.', 'Ima {0} M.', 'Za ručak pojede {1}.', 'Sjedi na mekoj travi.'],
+    baka:      ['Piko je kod bake.', 'Ima {0} M.', 'Za večeru pojede {1}.', 'Baka mu priča priču.'],
+    trgovina:  ['Piko se vraća iz trgovine.', 'Ima {0} M.', 'Putem pojede {1}.', 'Košara mu je teška.'],
+    trznica:   ['Piko šeće tržnicom.', 'Ima {0} M.', 'Usput pojede {1}.', 'Sve lijepo miriše.']
+  };
+  // The minus right after its plus (t.link) goes on with the same story, in the same place.
+  const BACK_S = { vrt: 'Od branja je Piko ogladnio.', trgovina: 'Piko je stigao kući gladan.', igraliste: 'Od igre je Piko ogladnio.', baka: 'Kod bake je vrijeme za jelo.', trznica: 'Na tržnici Piko ogladni.', izlet: 'Na izletu je vrijeme za jelo.' };
+  const MISS_S = [
+    ['Piko peče kolač od mrkve.', 'Ima {0} M.', 'Za kolač treba {1}.', 'Kolač će biti jako fin.', 'koliko mrkvica treba za kolač?'],
+    ['Piko zove prijatelje na ručak.', 'Ima {0} M.', 'Želi imati {1}.', 'Doći će puno zečeva.', 'koliko ih Piko želi imati?'],
+    ['Piko sprema mrkvice za zimu.', 'Ima {0} M.', 'Želi imati {1}.', 'Zima je duga i hladna.', 'koliko ih Piko želi imati?']
+  ];
+  // Levels 4 and 5: one more line about the place, and on level 5 one more line after the numbers.
+  const ADD_F2 = { vrt: 'Štapko nosi veliku košaru.', trgovina: 'Štapko gura mala kolica.', igraliste: 'Djeca se smiju i trče.', baka: 'U kuhinji miriše kolač.', trznica: 'Prodavač im veselo maše.', izlet: 'Ptice pjevaju na grani.' };
+  const SUB_F2 = { igraliste: 'Sada je jako gladan.', vrt: 'Sjedne pod veliko drvo.', izlet: 'Štapko mu doda vode.', baka: 'Na stolu je topla juha.', trgovina: 'Putem gleda kroz izloge.', trznica: 'Štapko nosi punu vrećicu.' };
+  const MISS_F2 = ['Štapko mu pomaže mijesiti.', 'Stol je već postavljen.', 'Spremit će ih u podrum.'];
+  const AFTER = { add: 'Piko broji svoje mrkvice.', sub: 'Poslije jela Piko se odmara.', miss: 'Piko malo razmišlja.' };
+  // Place of a story task. Plus and the minus linked to it share a place; a minus linked to a "miss" task is in the garden.
+  function placeOf(t) {
+    if (t.type === 'miss') return 'vrt';
+    if (t.link && t.link.kind === 'miss') return 'vrt';
+    const m = /^d(\d+)-([tc])(\d+)/.exec(String(t.id));
+    if (!m) return PLACES[hashId(t.id) % 6];
+    const n = Number(m[3]) - (t.link ? 1 : 0);
+    return PLACES[(Number(m[1]) * 2 + n + (m[2] === 'c' ? 3 : 0)) % 6];
+  }
+  // Story for add / sub / miss. nums[i] is the i-th number the child types into the empty sum.
+  // level 1: scene + two number lines; level 2: + the question; level 3: scene, a fun line, the numbers, the question.
   function story(t, level = 1) {
     if (!hasStory(t)) return null;
-    const f = hashId(t.id) % 3, second = t.type === 'miss' ? t.c : t.b, first = t.a;
-    let l1 = 'Piko ima {0} ' + jedAcc(first) + '.', l2, ask2;
-    if (t.type === 'add') { l2 = ['Donese još {1}.', 'Ubere još {1}.', 'Dobije još {1}.'][f]; ask2 = ['koliko ih još donese?', 'koliko ih još ubere?', 'koliko ih još dobije?'][f]; }
-    else if (t.type === 'sub') { l2 = ['Pojede {1}.', 'Piko pojede {1}.', 'Pojede {1}.'][f]; ask2 = 'koliko ih Piko pojede?'; if (t.link) l1 = 'Sada Piko ima {0} ' + jedAcc(first) + '.'; }
-    else { l2 = ['Želi imati {1}.', 'Piko želi imati {1}.', 'Želi imati {1}.'][f]; ask2 = 'koliko ih Piko želi imati?'; }
-    const nums = [first, second], tpl = [l1, l2];
-    if (level >= 2) tpl.push(t.type === 'add' ? 'Koliko ih sada ima?' : t.type === 'sub' ? 'Koliko mu ostane?' : 'Koliko mu još treba?');
-    return { tpl, nums, asks: ['koliko mrkvica Piko ima?', ask2], lines: tpl.map(l => l.replace(/\{(\d)\}/g, (m, i) => nums[i])) };
+    const first = t.a, second = t.type === 'miss' ? t.c : t.b, place = placeOf(t);
+    let sc, l1, l2, fun, q, ask2, linkedMiss = !!(t.link && t.link.kind === 'miss');
+    let fun2;
+    if (t.type === 'add') { [sc, l1, l2, fun, ask2] = ADD_S[place]; q = 'Koliko ih sada ima?'; fun2 = ADD_F2[place]; }
+    else if (t.type === 'sub') {
+      if (t.link) { sc = linkedMiss ? 'Piko je sada jako gladan.' : BACK_S[place]; l1 = 'Sada ima {0} M.'; l2 = 'Pojede {1}.'; fun = 'Mrkvice su slatke i hrskave.'; }
+      else [sc, l1, l2, fun] = SUB_S[place];
+      fun2 = t.link ? 'Piko sjedne za stol.' : SUB_F2[place];
+      ask2 = 'koliko ih Piko pojede?'; q = 'Koliko mu ostane?';
+    } else { [sc, l1, l2, fun, ask2] = MISS_S[hashId(t.id) % 3]; q = 'Koliko mu još treba?'; fun2 = MISS_F2[hashId(t.id) % 3]; }
+    l1 = l1.replace('{0} M', '{0} ' + jedAcc(first));
+    const nums = [first, second];
+    const tpl = level >= 5 ? [sc, fun, fun2, l1, l2, AFTER[t.type], q] : level === 4 ? [sc, fun, fun2, l1, l2, q] : level === 3 ? [sc, fun, l1, l2, q] : level === 2 ? [sc, l1, l2, q] : [sc, l1, l2];
+    return { place, tpl, nums, asks: ['koliko mrkvica Piko ima?', ask2], lines: tpl.map(l => l.replace(/\{(\d)\}/g, (m, i) => nums[i])) };
   }
   // Which common slip does a wrong typed answer look like? 'reverse' | 'regroup' | 'tenoff' | null
   function slip(t, n) {
@@ -2663,7 +3064,7 @@ const Engine = (() => {
     if (c >= 10 && c % 10 !== 0 && c % 10 !== Math.floor(c / 10) && n === (c % 10) * 10 + Math.floor(c / 10)) return 'reverse';
     return null;
   }
-  return { create, move, pack, unpack, apply, ready, hint, nextStep, variant, choices, value, clone, at, total, count, canPack, canUnpack, needsAnswer, answerOf, desNom, desAcc, jedNom, jedAcc, hasStory, story, slip };
+  return { create, move, pack, unpack, apply, ready, hint, nextStep, variant, choices, value, clone, at, total, count, canPack, canUnpack, needsAnswer, answerOf, desNom, desAcc, jedNom, jedAcc, hasStory, story, placeOf, slip };
 })();
 
 const CURRICULUM = (() => {
@@ -2672,44 +3073,63 @@ const CURRICULUM = (() => {
   const rng = seed => () => { seed |= 0; seed = seed + 0x6D2B79F5 | 0; let t = Math.imul(seed ^ seed >>> 15, 1 | seed); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; };
   const int = (r, lo, hi) => lo + Math.floor(r() * (hi - lo + 1));
   // Each level returns one pair of tasks: [type, ...numbers, placeValue].
+  // Each generator returns one pair of tasks: [type, ...numbers, placeValue]. M is the biggest number of the level.
   const L = {
-    cnt: r => [['build', int(r, 1, 10), false], ['recognize', int(r, 1, 10), false]],
-    p1: r => { const b = int(r, 1, 2), a = int(r, 1, 10 - b); return [['add', a, b, false], ['sub', a + b, b, false]]; },
-    p2: r => { const b = int(r, 2, 5), a = int(r, 1, 10 - b); return [['add', a, b, false], ['sub', a + b, b, false]]; },
-    p10: r => { const a = int(r, 3, 9); return [['add', a, 10 - a, false], ['sub', 10, 10 - a, false]]; },
-    pvb: r => [['build', int(r, 11, 49), true], ['recognize', int(r, 11, 59), true]],
-    pvx: r => [['bundle', int(r, 11, 19), true], ['exchange', int(r, 12, 45), true]],
-    u1: r => { const a = int(r, 11, 78), b = int(r, 1, Math.max(1, 9 - a % 10)); return a % 10 + b > 9 ? L.u1(r) : [['add', a, b, true], ['sub', a + b, b, true]]; },
-    t1: r => { const b = 10 * int(r, 1, 4), a = int(r, 10, 100 - b); return [['add', a, b, true], ['sub', a + b, b, true]]; },
-    u2: r => { const a = int(r, 11, 69), b = int(r, 11, 49); return a % 10 + b % 10 > 9 || a + b > 100 ? L.u2(r) : [['add', a, b, true], ['sub', a + b, b, true]]; },
+    cnt: r => [['build', int(r, 3, 10), false], ['recognize', int(r, 3, 10), false]],
+    p1: r => { const b = int(r, 1, 3), a = int(r, 2, 10 - b); return [['add', a, b, false], ['sub', a + b, b, false]]; },
+    p2: r => { const b = int(r, 2, 5), a = int(r, 2, 10 - b); return [['add', a, b, false], ['sub', a + b, b, false]]; },
+    p3: r => { const b = int(r, 4, 7), a = int(r, 2, 10 - b); return [['add', a, b, false], ['sub', a + b, b, false]]; },
+    p20: r => { const a = int(r, 11, 17), b = 20 - a; return [['add', a, b, true], ['sub', 20, b, true]]; },
+    p10: r => { const a = int(r, 3, 8); return [['add', a, 10 - a, false], ['sub', 10, 10 - a, false]]; },
+    pvb: (r, M) => [['build', int(r, 11, Math.min(49, M - 1)), true], ['recognize', int(r, 11, Math.min(59, M)), true]],
+    pvx: (r, M) => [['bundle', int(r, 11, 19), true], ['exchange', int(r, 12, Math.min(45, M)), true]],
     t10: r => { const a = int(r, 11, 17), b = int(r, 1, 9 - a % 10); return [['add', a, b, true], ['sub', a + b, b, true]]; },
+    c20: r => { const a = int(r, 5, 9), b = int(r, 11 - a, 9); return a + b > 18 ? L.c20(r) : [['add', a, b, true], ['sub', a + b, b, true]]; },
+    u1: (r, M) => { const a = int(r, 11, M - 2), b = int(r, 1, Math.max(1, 9 - a % 10)); return a % 10 + b > 9 || a + b > M ? L.u1(r, M) : [['add', a, b, true], ['sub', a + b, b, true]]; },
+    t1: (r, M) => { const b = 10 * int(r, 1, Math.min(4, Math.floor((M - 10) / 10))), a = int(r, 10, M - b); return [['add', a, b, true], ['sub', a + b, b, true]]; },
+    u2: (r, M) => { const a = int(r, 11, M - 12), b = int(r, 11, Math.min(49, M - 11)); return a % 10 + b % 10 > 9 || a + b > M ? L.u2(r, M) : [['add', a, b, true], ['sub', a + b, b, true]]; },
     c1: r => { const a = int(r, 11, 19), b = int(r, Math.max(2, 10 - a % 10), 9); return [['add', a, b, true], ['sub', a + b, b, true]]; },
-    c2: r => { const a = int(r, 12, 94), b = int(r, 10 - a % 10, 9); return a % 10 + b < 10 || a + b > 100 ? L.c2(r) : [['add', a, b, true], ['sub', a + b, b, true]]; },
-    c3: r => { const a = int(r, 11, 79), b = int(r, 11, 59); return a % 10 + b % 10 < 10 || a + b > 100 ? L.c3(r) : [['add', a, b, true], ['sub', a + b, b, true]]; },
-    mi: r => { const a = int(r, 11, 79), d = int(r, 3, 29), c = a + d; return c > 100 || d % 10 === 0 ? L.mi(r) : [['miss', a, c, true], ['sub', c, a, true]]; },
+    c2: (r, M) => { const a = int(r, 12, M - 3), b = int(r, Math.max(2, 10 - a % 10), 9); return a % 10 + b < 10 || a + b > M ? L.c2(r, M) : [['add', a, b, true], ['sub', a + b, b, true]]; },
+    c3: (r, M) => { const a = int(r, 11, M - 12), b = int(r, 11, Math.min(59, M - 11)); return a % 10 + b % 10 < 10 || a + b > M ? L.c3(r, M) : [['add', a, b, true], ['sub', a + b, b, true]]; },
+    mi: (r, M) => { const a = int(r, 11, M - 5), d = int(r, 3, Math.min(29, M - a)), c = a + d; return c > M || d % 10 === 0 || d < 3 ? L.mi(r, M) : [['miss', a, c, true], ['sub', c, a, true]]; },
     s100: r => { const a = int(r, 11, 89); return a % 10 === 0 ? L.s100(r) : [['add', a, 100 - a, true], ['sub', 100, 100 - a, true]]; }
   };
-  const D = [
-    ['Brojevi do dvadeset', 'Mrežica i još malo mrkvica.', 'Ljubičasta znamenka broji mrežice (desetice), narančasta pojedinačne mrkvice (jedinice). 14 je 1 mrežica i 4 mrkvice.', 't10', 'pvb'],
-    ['Zaveži i odveži', 'Isti broj, drukčije složen.', 'Puna kutija postaje mrežica. Odvezana mrežica opet je 10 mrkvica. Broj ostaje isti — pitajte to naglas.', 'pvx', 't10'],
-    ['Plus i minus jedinica', 'Mijenja se samo narančasta znamenka.', '21 + 3 = 24, pa 24 − 3 = 21. Mrežice se ne miču.', 'u1', 't10'],
-    ['Plus i minus mrežica', 'Mijenja se samo ljubičasta znamenka.', 'Brojite mrežice: dvadeset, trideset… Pojedinačne mrkvice ostaju iste.', 't1', 'u1'],
-    ['Dva broja', 'Mrežice s mrežicama, mrkvice s mrkvicama.', '22 + 13 = 35, pa 35 − 13 = 22. Isti brojevi, put natrag.', 'u2', 'pvb'],
-    ['Dva broja i mrežice', 'Dvoznamenkasto bez prijelaza.', 'Najprije pojedinačne, zatim mrežice. Svaki potez vidi se u znamenkama.', 'u2', 't1'],
-    ['Preko dvadeset', 'Zaveži pa odveži.', '15 + 7: kutija se napuni, zaveže se nova mrežica → 22. Zatim 22 − 7: mrežica se odveže da Piko može pojesti 7.', 'c1', 'u1'],
-    ['Preko i natrag', 'Prijelaz s brojevima do trideset.', 'Kad je težak zadatak gotov, slijedi lakši. Pohvali kako je radila, ne samo rezultat.', 'c1', 't10'],
-    ['Nova mrežica', 'Prijelaz kod dvoznamenkastih brojeva.', '18 + 5 = 23 i 23 − 5 = 18. Ništa se ne pamti „za kasnije” — sve se vidi.', 'c2', 'u2'],
-    ['Odveži kad treba', 'Minus s odvezivanjem.', 'Kad nema dovoljno pojedinačnih mrkvica, odveže se mrežica. Broj ostaje isti, tek tada Piko jede.', 'c2', 't1'],
-    ['Mala i velika mrežica', 'Prijelaz, lakše i teže.', 'Pitaj nakon minusa: „Je li ovo broj od kojeg smo krenuli?”', 'c2', 'c1'],
-    ['Veliki prijelaz', 'Dva dvoznamenkasta broja s prijelazom.', 'Ljubičasta znamenka poraste kad se zaveže mrežica i smanji se kad se odveže.', 'c3', 'u1'],
-    ['Korak po korak', 'Zbroj i razlika s prijelazom.', 'Kod 22 − 15: odveži mrežicu → 1 mrežica i 12 mrkvica. Piko pojede 5, pa 1 mrežicu. Ostaje 7.', 'c3', 'c1'],
-    ['Sigurnije s prijelazom', 'Ponovi prijelaz.', 'Ako zapne, „Piko, pokaži mi” vodi korak po korak, a zatim dolazi sličan zadatak.', 'c3', 'c2'],
-    ['22 − 15 i slični', 'Oduzimanje uz odvezivanje.', 'Prvi par je 15 + 7 = 22 i 22 − 15 = 7. Neka sama kaže zašto treba odvezati mrežicu.', 'c3', 'u2'],
-    ['Sve zajedno', 'Pregled svega.', 'Miješani zadaci od lakših do težih. Ponovite ovaj dan koliko god želite.', 'c3', 'c2'],
-    ['Do sto', 'Zbrajanje i oduzimanje do 100.', '64 + 36 = 100: deset mrežica. Pa 100 − 36: odveži jednu mrežicu da Piko može jesti. Ostaje 64.', 's100', 'c3']
+  // Five levels (the switch on the parent page). Every one of the 17 days can be played at any level: the level sets how big
+  // and how hard the numbers are, the day sets where she is on the way from easy to hard inside that level.
+  // Level 1: up to 10. Level 2: up to 20. Level 3: up to 50. Level 4: up to 100. Level 5: up to 100, the hardest.
+  const LEVELS = [
+    { max: 10,  lo: [2, 6],   hi: [7, 10],    clock: [1, 1], read: 1, intro: 'cnt', side: 'cnt', ladder: ['p1', 'p2', 'p3', 'p10'] },
+    { max: 20,  lo: [8, 12],  hi: [15, 20],   clock: [2, 3], read: 2, intro: 'pvb', side: 'pvx', ladder: ['t10', 't10', 'c20', 'c20', 'p20'] },
+    { max: 50,  lo: [15, 30], hi: [35, 50],   clock: [3, 4], read: 3, ladder: ['t10', 'u1', 't1', 'u2', 'c1', 'c2'] },
+    { max: 100, lo: [25, 40], hi: [70, 100],  clock: [5, 6], read: 4, ladder: ['u1', 't1', 'u2', 'c2'] },
+    { max: 100, lo: [30, 45], hi: [80, 100], clock: [6, 7], read: 5, ladder: ['c2', 'c3', 'c3', 'c3'] }
   ];
-  const UP = { t10: 'u1', pvb: 'u1', pvx: 'u1', u1: 't1', t1: 'u2', u2: 'c1', c1: 'c2', c2: 'c3', c3: 's100', s100: 's100' };
-  const easyMix = { 16: ['c1', 'u2', 't1', 't10', 'c2'] };
+  // What each kind of task is about: [title, focus, tip for parents]
+  const GEN_INFO = {
+    cnt: ['Brojimo do deset', 'Mrkvice do 10.', 'Brojite mrkvice naglas. Kutija od 10 ima dva reda po pet: pun gornji red je 5.'],
+    p1: ['Malo više, malo manje', 'Dodaj jednu, dvije ili tri.', '4 + 2 = 6, pa 6 − 2 = 4. Minus vraća natrag.'],
+    p2: ['Plus i minus do 10', 'Dodaj pa vrati.', '4 + 3 = 7, pa 7 − 3 = 4. Pitajte: koliko je bilo na početku?'],
+    p3: ['Veći skokovi do 10', 'Dodaj puno odjednom.', '3 + 6 = 9. Neka pokaže prstima koliko je donijela.'],
+    p10: ['Do punih deset', 'Puna kutija je 10.', '6 + 4 = 10: kutija se napuni. Pitajte koliko nedostaje do 10.'],
+    pvb: ['Brojevi do dvadeset', 'Mrežica i još malo mrkvica.', 'Ljubičasta znamenka broji mrežice (desetice), narančasta pojedinačne mrkvice (jedinice). 14 je 1 mrežica i 4 mrkvice.'],
+    t10: ['Mrežica i mrkvice', 'Mijenja se samo narančasta znamenka.', '13 + 4 = 17. Mrežica ostaje, dodaju se samo pojedinačne.'],
+    pvx: ['Zaveži i odveži', 'Isti broj, drukčije složen.', 'Puna kutija postaje mrežica. Odvezana mrežica opet je 10 mrkvica. Broj ostaje isti — pitajte to naglas.'],
+    c20: ['Preko desetice', 'Napuni kutiju pa nastavi.', '8 + 5: najprije 2 do punih 10, pa još 3. Ukupno 13.'],
+    u1: ['Plus i minus jedinica', 'Mijenja se samo narančasta znamenka.', '21 + 3 = 24, pa 24 − 3 = 21. Mrežice se ne miču.'],
+    t1: ['Plus i minus mrežica', 'Mijenja se samo ljubičasta znamenka.', 'Brojite mrežice: dvadeset, trideset… Pojedinačne mrkvice ostaju iste.'],
+    u2: ['Dva broja', 'Mrežice s mrežicama, mrkvice s mrkvicama.', '22 + 13 = 35, pa 35 − 13 = 22. Isti brojevi, put natrag.'],
+    c1: ['Preko dvadeset', 'Zaveži pa odveži.', '15 + 7: kutija se napuni, zaveže se nova mrežica → 22. Pa 22 − 7: mrežica se odveže.'],
+    c2: ['Nova mrežica', 'Prijelaz s jednom znamenkom.', '28 + 5 = 33 i 33 − 5 = 28. Ništa se ne pamti „za kasnije” — sve se vidi.'],
+    c3: ['Veliki prijelaz', 'Dva dvoznamenkasta broja s prijelazom.', 'Kod 52 − 27: odveži mrežicu, Piko pojede 7, pa 2 mrežice. Ostaje 25.'],
+    p20: ['Do punih dvadeset', 'Dvije mrežice.', '14 + 6 = 20: kutija se napuni i zaveže se druga mrežica. Pa 20 − 6: odveži jednu.'],
+    s100: ['Do sto', 'Zbrajanje i oduzimanje do 100.', '64 + 36 = 100: deset mrežica. Pa 100 − 36: odveži jednu mrežicu da Piko može jesti. Ostaje 64.']
+  };
+  const DAYS_N = 17;
+  // where day d sits on the level's ladder: [harder, easier, champion]
+  // the harder slots are always sums (so every day has stories and plus-then-minus pairs); the easier slot is the step before, or the level's own practice (counting, tying a bag)
+  const genFor = (day, level) => { const Lv = LEVELS[level - 1], lad = Lv.ladder, i = Math.round((day - 1) / (DAYS_N - 1) * (lad.length - 1)); const easy = Lv.side && day % 3 === 0 ? Lv.side : i === 0 ? (Lv.intro || lad[0]) : lad[i - 1]; return [lad[i], easy, lad[Math.min(lad.length - 1, i + 1)]]; };
+  // More carrots in the field than the sum needs, from level 3 on, more as the level grows: she has to know how many to bring.
+  const extraFor = (level, r) => level === 3 ? { tens: 0, ones: int(r, 2, 4) } : level === 4 ? { tens: int(r, 0, 1), ones: int(r, 3, 6) } : level === 5 ? { tens: 1, ones: int(r, 4, 7) } : null;
   // ---- Clock tasks and the order of tasks 5-10 of a day.
   // Hard: a plus or minus that crosses a ten, a "koliko nedostaje", or a task that is only on the number line.
   const isHard = t => t.type !== 'clock' && (t.type === 'miss' || !!t.line || (t.type === 'add' && t.a % 10 + t.b % 10 >= 10) || (t.type === 'sub' && t.a % 10 < t.b % 10));
@@ -2719,9 +3139,9 @@ const CURRICULUM = (() => {
   // side. Lines (number line only) go to as many tasks as the rules allow. On the later days all four maths tasks are hard, and then two hard
   // tasks must meet; the order with the fewest such meetings is taken. Deterministic per day.
   const W_HH = 1000, W_CAH = 600;
-  function planDay(day, tasks) {
+  function planDay(day, tasks, level) {
     const head = tasks.slice(0, 4), rest = tasks.slice(4), r2 = rng(day * 4099 + 11);
-    const wantLines = day >= 10 ? 2 : day >= 3 ? 1 : 0;
+    const lv = level, wantLines = lv >= 4 ? 2 : lv === 3 ? 1 : 0;
     const combos = []; for (let a = 0; a < 6; a++) for (let b = a + 1; b < 6; b++) if (rest[a].type !== 'miss' && rest[b].type !== 'miss') combos.push([a, b]);
     const subsets = (arr, k) => k === 0 ? [[]] : arr.flatMap((x, i) => subsets(arr.slice(i + 1), k - 1).map(s => [x, ...s]));
     let best = null;
@@ -2755,13 +3175,16 @@ const CURRICULUM = (() => {
     best.order.forEach(x => rest.push(x.clock ? clockTask(day, n++) : x.t));
     tasks.length = 0; tasks.push(...head, ...rest);
   }
-  const days = D.map((d, i) => {
-    const day = i + 1, r = rng(day * 7919), seen = new Set(), tasks = [];
+  const buildDay = (day, level) => {
+    // inside a level the numbers grow from day 1 to day 17: the biggest number of a task lies between lo and hi, both rising
+    const Lv = LEVELS[level - 1], fr = (day - 1) / (DAYS_N - 1), lo = Math.round(Lv.lo[0] + (Lv.lo[1] - Lv.lo[0]) * fr), M = Math.round(Lv.hi[0] + (Lv.hi[1] - Lv.hi[0]) * fr);
+    const big = q => q[0] === 'add' ? q[1] + q[2] : q[0] === 'miss' ? q[2] : q[1];
+    const r = rng(day * 7919 + level * 104729), seen = new Set(), tasks = [], d = [...GEN_INFO[genFor(day, level)[0]], ...genFor(day, level)];
     for (let k = 0; k < 5; k++) {
-      const hard = k % 2 === 0, lvl = hard ? d[3] : day >= 5 && k === 3 ? 'mi' : (easyMix[day] ? easyMix[day][k] : d[4]);
+      const hard = k % 2 === 0, lvl = hard ? d[3] : level >= 3 && k === 3 ? 'mi' : d[4];
       let pair, g = 0;
       const key = q => q[0] + q[1];
-      do { pair = day === 15 && k === 0 ? [['add', 15, 7, true], ['sub', 22, 15, true]] : L[lvl](r); } while (pair.some(q => seen.has(key(q))) && g++ < 60);
+      do { pair = day === 15 && k === 0 && level === 3 ? [['add', 15, 7, true], ['sub', 22, 15, true]] : L[lvl](r, M); } while ((pair.some(q => seen.has(key(q))) || big(pair[0]) < lo || big(pair[0]) > M) && g++ < 80);
       pair.forEach(q => seen.add(key(q)));
       for (const x of pair) {
         const t = { id: 'd' + String(day).padStart(2, '0') + '-t' + String(tasks.length + 1).padStart(2, '0'), type: x[0], placeValue: x[x.length - 1], level: hard ? 'teže' : 'lakše' };
@@ -2777,20 +3200,21 @@ const CURRICULUM = (() => {
       do { mix = rest.slice(); for (let j = mix.length - 1; j > 0; j--) { const q = Math.floor(r() * (j + 1)); [mix[j], mix[q]] = [mix[q], mix[j]]; } } while (together(mix) && g++ < 200);
       tasks.length = 0; tasks.push(...head, ...mix.map(x => { x.t._p = x.pair; return x.t; }));
       // Neki zadaci su samo na brojevnoj crti, bez mrkvica: od 3. dana dva, od 10. dana tri.
-      if (day >= 3) {
+      if (level >= 3) {
         const can = tasks.map((t, j) => j).filter(j => j >= 4 && ['add', 'sub', 'miss'].includes(tasks[j].type) && tasks[j].placeValue);
-        const want = day >= 10 ? 3 : 2;
+        const want = level >= 4 ? 3 : 2;
         for (let j = can.length - 1; j > 0; j--) { const q = Math.floor(r() * (j + 1)); [can[j], can[q]] = [can[q], can[j]]; }
         can.slice(0, want).forEach(j => { tasks[j].line = true; });
       }
-      planDay(day, tasks);
+      planDay(day, tasks, level);
       tasks.forEach((t, j) => { t.id = 'd' + String(day).padStart(2, '0') + '-t' + String(j + 1).padStart(2, '0'); });
     }
     // Šampionski izazov: 5 zadataka jednu razinu teže (2 para + 1 samostalni minus).
-    const cl = UP[d[3]];
+    const cl = level === 5 && day === 17 ? 's100' : d[5]; // "to exactly 100" only as a champion task at the very end
     for (let k = 0; k < 3; k++) {
       let pair, g = 0; const key = q => q[0] + q[1];
-      do { pair = L[cl](r); } while (pair.some(q => seen.has(key(q))) && g++ < 60);
+      const alt = Lv.ladder; // on level 1 a kind can run out of new sums: then the champion takes another kind of the level
+      do { pair = L[g < 40 ? cl : alt[g % alt.length]](r, M); } while ((pair.some(q => seen.has(key(q))) || big(pair[0]) < lo) && g++ < 120);
       pair.forEach(q => seen.add(key(q)));
       for (const x of (k < 2 ? pair : [pair[1]])) {
         const t = { id: 'd' + String(day).padStart(2, '0') + '-c' + (tasks.length - PER_DAY + 1), type: x[0], placeValue: x[x.length - 1], level: 'šampionski', champ: true };
@@ -2799,10 +3223,12 @@ const CURRICULUM = (() => {
       }
     }
     { const last = tasks.length - 1; tasks[last] = { ...clockTask(day, 2 + day % 2), id: tasks[last].id, level: 'šampionski', champ: true }; }
-    tasks.forEach((t, j) => { const p = tasks[j - 1]; if (t.type === 'sub' && p && p.type === 'add' && p.a + p.b === t.a && (p.b === t.b || p.a === t.b)) t.link = { a: p.a, b: p.b }; if (t.type === 'sub' && p && p.type === 'miss' && p.c === t.a && p.a === t.b) t.link = { a: p.a, b: p.c - p.a }; });
-    return { day, title: d[0], focus: d[1], parentTip: d[2], tasks };
-  });
-  return { perDay: PER_DAY, champ: 5, days };
+    tasks.forEach((t, j) => { const p = tasks[j - 1]; if (t.type === 'sub' && p && p.type === 'add' && p.a + p.b === t.a && (p.b === t.b || p.a === t.b)) t.link = { a: p.a, b: p.b, kind: 'add' }; if (t.type === 'sub' && p && p.type === 'miss' && p.c === t.a && p.a === t.b) t.link = { a: p.a, b: p.c - p.a, kind: 'miss' }; });
+    tasks.forEach(t => { t.lv = level; if (level >= 3 && (t.type === 'add' || t.type === 'sub')) { t.free = true; if (t.type === 'add') t.extra = extraFor(level, r); if (t.type === 'sub' && level >= 4) t.over = true; } });
+    return { day, level, title: d[0], focus: d[1], parentTip: d[2], tasks };
+  };
+  const byLevel = LEVELS.map((_, li) => Array.from({ length: DAYS_N }, (_, i) => buildDay(i + 1, li + 1)));
+  return { perDay: PER_DAY, champ: 5, days: byLevel[0], byLevel, all: byLevel.flat(), levels: LEVELS };
 })();
 if (typeof module !== 'undefined' && module.exports) module.exports = { Engine, CURRICULUM };
 
@@ -2817,11 +3243,11 @@ const WORDS = ['nula', 'jedan', 'dva', 'tri', 'četiri', 'pet', 'šest', 'sedam'
 const esc = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 const plural = (n, one, few, many) => { const a = n % 10, b = n % 100; return a === 1 && b !== 11 ? one : a >= 2 && a <= 4 && !(b >= 12 && b <= 14) ? few : many; };
 let storageOK = true;
-const freshProgress = () => ({ version: 3, day: 1, index: 0, done: {}, mastery: {}, sessionCarrots: 0, stars: 0, solved: false, finished: false, variant: 0, hadHelp: false, demoSeen: false, settings: { memory: true, sound: false }, board: null, mistakes: {}, facts: { asked: 0, right: 0, missed: [] }, warmDay: 0, seenSkills: [], readSlips: [], clockLevel: 1, curClockLevel: 0, clockClean: 0, clockHelped: 0, clockWrong: 0, readLevel: 1, readRun: 0, readDaySlips: 0 });
+const freshProgress = () => ({ version: 3, level: 1, day: 1, index: 0, done: {}, mastery: {}, sessionCarrots: 0, stars: 0, solved: false, finished: false, variant: 0, hadHelp: false, demoSeen: false, settings: { memory: true, sound: false }, board: null, mistakes: {}, facts: { asked: 0, right: 0, missed: [] }, warmDay: 0, seenSkills: [], readSlips: [], clockLevel: 1, curClockLevel: 0, clockClean: 0, clockHelped: 0, clockWrong: 0, readLevel: 1, readRun: 0, readDaySlips: 0 });
 let progress = freshProgress();
 let fx = null, fxTimer = null;
 let state, history = [], demo = false, demoCounted = false, memory = false, drag = null, suppressClickUntil = 0, audioContext, counting = null, choices = null, wrong = new Set();
-const dayData = () => data.days[progress.day - 1];
+const dayData = () => data.byLevel[progress.level - 1][progress.day - 1];
 const baseTask = () => dayData().tasks[progress.index];
 const isClock = t => t.type === 'clock';
 const clockCache = new Map();
@@ -2847,7 +3273,7 @@ function validProgress(raw) {
   p.settings.memory = raw.settings?.memory !== false;
   p.settings.sound = raw.settings?.sound === true;
   for (const d of data.days) p.done[d.day] = Array.isArray(raw.done?.[d.day]) ? d.tasks.filter(t => raw.done[d.day].includes(t.id)).map(t => t.id) : [];
-  if (raw.mastery && typeof raw.mastery === 'object') for (const d of data.days) for (const t of d.tasks) { const k = skillKey(t); p.mastery[k] = Math.max(0, Math.min(500, Number(raw.mastery[k]) || 0)); }
+  if (raw.mastery && typeof raw.mastery === 'object') for (const d of data.all) for (const t of d.tasks) { const k = skillKey(t); p.mastery[k] = Math.max(0, Math.min(500, Number(raw.mastery[k]) || 0)); }
   p.board = raw.board || null;
   if (raw.mistakes && typeof raw.mistakes === 'object') for (const [k, v] of Object.entries(raw.mistakes).slice(0, 40)) if (v && Number.isInteger(v.n)) p.mistakes[String(k).slice(0, 60)] = { n: Math.min(999, v.n), ex: Array.isArray(v.ex) ? v.ex.slice(-3).map(x => String(x).slice(0, 40)) : [] };
   if (raw.facts && typeof raw.facts === 'object') p.facts = { asked: Math.min(99999, Number(raw.facts.asked) || 0), right: Math.min(99999, Number(raw.facts.right) || 0), missed: Array.isArray(raw.facts.missed) ? raw.facts.missed.slice(-8).map(x => String(x).slice(0, 20)) : [] };
@@ -2855,7 +3281,8 @@ function validProgress(raw) {
   const int = (v, lo, hi, d) => { v = Math.floor(Number(v)); return Number.isFinite(v) ? Math.max(lo, Math.min(hi, v)) : d; };
   p.clockLevel = int(raw.clockLevel, 1, 7, 1); p.curClockLevel = int(raw.curClockLevel, 0, 7, 0);
   p.clockClean = int(raw.clockClean, 0, 3, 0); p.clockHelped = int(raw.clockHelped, 0, 2, 0); p.clockWrong = int(raw.clockWrong, 0, 99, 0);
-  p.readLevel = int(raw.readLevel, 1, 2, 1); p.readRun = int(raw.readRun, 0, 6, 0); p.readDaySlips = int(raw.readDaySlips, 0, 99, 0);
+  p.level = int(raw.level, 1, 5, 4); // saves from before the levels played numbers 10-100, which is level 4
+  p.readLevel = int(raw.readLevel, 1, 5, 1); p.readRun = int(raw.readRun, 0, 6, 0); p.readDaySlips = int(raw.readDaySlips, 0, 99, 0);
   if (Array.isArray(raw.seenSkills)) p.seenSkills = [...new Set(raw.seenSkills.map(x => String(x).slice(0, 60)))].slice(0, 80);
   else for (const d of data.days) for (const t of d.tasks) if (p.done[d.day].includes(t.id)) { const k = skillKey(t); if (!p.seenSkills.includes(k)) p.seenSkills.push(k); }
   if (Array.isArray(raw.readSlips)) p.readSlips = raw.readSlips.filter(x => x && typeof x === 'object').slice(-20).map(x => ({ day: Math.max(1, Math.min(DAYS, Number(x.day) || 1)), s: String(x.s || '').slice(0, 80), e: Math.max(0, Math.min(999, Number(x.e) || 0)), g: Math.max(0, Math.min(999, Number(x.g) || 0)) }));
@@ -2863,10 +3290,11 @@ function validProgress(raw) {
 }
 function validatedBoard(c, task) {
   const initial = E.create(task);
-  if (!c || !Array.isArray(c.pieces) || c.pieces.length > 150 || c.task?.id !== task.id) return initial;
+  const same = k => JSON.stringify(c.task?.[k]) === JSON.stringify(task[k]);
+  if (!c || !Array.isArray(c.pieces) || c.pieces.length > 150 || c.task?.id !== task.id || !['type', 'a', 'b', 'c', 'target', 'extra'].every(same)) return initial; // a board saved for other numbers (another level, or before the levels) starts fresh
   const ids = new Set();
   for (const p of c.pieces) {
-    if (!p || typeof p !== 'object' || !/^p[1-9][0-9]{0,5}$/.test(p.id) || ids.has(p.id) || !['one', 'ten'].includes(p.kind) || !['mat', 'bank', 'away'].includes(p.loc) || !['a', 'b'].includes(p.grp)) return initial;
+    if (!p || typeof p !== 'object' || !/^p[1-9][0-9]{0,5}$/.test(p.id) || ids.has(p.id) || !['one', 'ten'].includes(p.kind) || !['mat', 'bank', 'away'].includes(p.loc) || !['a', 'b', 'x'].includes(p.grp)) return initial;
     ids.add(p.id);
   }
   const sum = s => s.pieces.reduce((a, p) => a + E.value(p), 0);
@@ -2878,6 +3306,7 @@ function validatedBoard(c, task) {
 }
 function save() { if (!demo) progress.board = E.clone(state); try { localStorage.setItem(KEY, JSON.stringify(progress)); storageOK = true; } catch (_) { storageOK = false; } }
 try { const saved = localStorage.getItem(KEY); if (saved) progress = validProgress(JSON.parse(saved)); } catch (_) { storageOK = false; }
+{ const lv = data.levels[progress.level - 1]; progress.clockLevel = Math.max(lv.clock[0], Math.min(lv.clock[1], progress.clockLevel)); progress.curClockLevel = progress.clockLevel; progress.readLevel = Math.max(Math.max(1, lv.read - 1), Math.min(lv.read, progress.readLevel)); } // a save opens with the clock and stories of its level
 state = validatedBoard(progress.board, currentTask());
 if (progress.solved && !E.ready(state)) { progress.solved = false; progress.finished = false; }
 function shouldRecall() { const t = currentTask(); return progress.settings.memory && progress.day >= 7 && progress.index === LAST && ['add', 'sub'].includes(t.type) && !progress.hadHelp && !progress.demoSeen && !progress.variant && !progress.solved && (progress.mastery[skillKey(t)] || 0) >= 3 && state.moves === 0; }
@@ -2906,7 +3335,10 @@ function lineJumps(t) {
   return out;
 }
 const lineDone = t => lineView && lineOK(t) && lineStep >= lineJumps(t).length;
-const inAnswer = () => flow.phase === 'solve' && !progress.solved && !demo && !memory && E.needsAnswer(currentTask()) && (E.ready(state) || lineDone(currentTask()));
+let checkedSig = '';
+const boardSig = () => state.moves + '|' + state.packs + '|' + state.unpacks + '|' + E.total(state, 'mat') + '|' + E.total(state, 'away');
+// On levels 3-5 the answer row comes only after Provjeri, so the board does not tell her she is there.
+const inAnswer = () => flow.phase === 'solve' && !progress.solved && !demo && !memory && E.needsAnswer(currentTask()) && ((E.ready(state) && (!currentTask().free || lineView || checkedSig === boardSig())) || lineDone(currentTask()));
 const clockTyped = t => isClock(t) && t.clock.kind !== 'set';
 const entryTarget = () => warm ? null : memory && !progress.solved ? 'memory' : flow.phase === 'build' ? 'build' : flow.phase === 'solve' && !progress.solved && !demo && clockTyped(currentTask()) ? 'clock' : inAnswer() && !useChoices ? 'answer' : null;
 const headingBox = t => ['add', 'sub', 'miss'].includes(t.type);
@@ -2919,6 +3351,7 @@ function showInstruction() {
   const t = currentTask(), el = $('instruction');
   if (note && !progress.solved) { el.textContent = note; el.className = 'instruction coach'; return; }
   if (progress.solved && !demo) { el.textContent = resultLine(t); el.className = 'instruction done'; return; }
+  if (flow.phase === 'build' && !demo && !memory && E.hasStory(t)) { el.textContent = 'Pročitaj priču i upiši broj: ' + story(t).asks[Math.min(flow.idx, 1)]; el.className = 'instruction coach'; return; } // the story is already above, large
   el.textContent = demo ? 'Piko pokazuje korak po korak. Prati kako se mijenja broj.' : memory ? 'Pokušaj bez mrkvica. Možeš ih vratiti kad želiš.' : promptText(t);
   el.className = 'instruction' + ((isClock(t) || plainRead(t)) && !demo && !memory && !warm ? ' read-line' : '');
 }
@@ -2965,20 +3398,24 @@ function colsHTML(tens, ones, can, o) {
   if (o.digits && O > 9) h += '<p class="pv-note">' + T + ' ' + E.desNom(T) + ' i ' + O + ' ' + E.jedNom(O) + ' = ' + (T * 10 + O) + '. ' + (o.pack ? 'Više od 9 pojedinačnih — zaveži 10 u mrežicu.' : 'Isti broj, samo drukčije složen.') + '</p>';
   return h;
 }
+const PLACE_TITLE = { vrt: 'Vrt', trgovina: 'Trgovina', igraliste: 'Štapkova košara', baka: 'Bakina košara', trznica: 'Tržnica', izlet: 'Ruksak' };
+const PLACE_SKIN = { vrt: 'soil', trgovina: 'stall', trznica: 'stall', igraliste: 'basket', baka: 'basket', izlet: 'basket' };
+const bankTitle = t => t.type === 'add' ? PLACE_TITLE[E.placeOf(t)] : t.type === 'miss' ? 'Vrt' : 'Košara';
 function areaHTML(loc) {
   const t = currentTask(), pv = t.placeValue, pcs = E.at(state, loc), can = !locked();
   const tens = pcs.filter(p => p.kind === 'ten'), ones = pcs.filter(p => p.kind === 'one');
-  const title = loc === 'bank' ? (t.type === 'add' ? 'Donesi još' : t.type === 'miss' ? 'Vrt' : 'Košara') : loc === 'away' ? 'Piko je pojeo' : 'Tanjur';
+  const title = loc === 'bank' ? bankTitle(t) : loc === 'away' ? 'Piko je pojeo' : 'Tanjur';
   let num = '';
   if (loc === 'mat') { const show = t.type === 'build' || t.type === 'miss' || progress.solved || (demo && demoCounted); num = '<span class="live-number">' + (show ? numHTML(E.total(state, 'mat'), pv) : '?') + '</span>'; }
-  if (loc === 'away') num = '<span class="live-number small-num">' + E.total(state, 'away') + ' / ' + t.b + '</span>';
+  if (loc === 'away') num = '<span class="live-number small-num">' + E.total(state, 'away') + (t.lv === 5 ? '' : ' / ' + t.b) + '</span>';
   if (loc === 'bank' && t.type === 'add') num = '<span class="live-number small-num">' + E.total(state, 'bank') + '</span>';
   let body;
   if (loc === 'away') body = pileHTML(pcs, can);
   else if (!pv) body = loc === 'bank' && t.type === 'build' ? pileHTML(ones, can) : framesHTML(ones, can, false);
   else if (loc === 'bank') body = colsHTML(tens, ones, can, { pile: t.type === 'build' });
   else body = colsHTML(tens, ones, can, { digits: !(t.type === 'recognize' && !progress.solved), pack: can && E.canPack(state), unpack: can && E.canUnpack(state) });
-  return '<section class="area ' + loc + ' drop-zone" data-dest="' + loc + '" aria-label="' + title + '"><div class="area-header"><h3>' + title + '</h3>' + num + '</div>' + body + '</section>';
+  const skin = loc === 'bank' ? ' skin-' + (t.type === 'add' ? PLACE_SKIN[E.placeOf(t)] : 'soil') : '';
+  return '<section class="area ' + loc + skin + ' drop-zone" data-dest="' + loc + '" aria-label="' + title + '"><div class="area-header"><h3>' + title + '</h3>' + num + '</div>' + body + '</section>';
 }
 function boxHTML(i) {
   if (flow.vals[i] !== undefined) return '<span class="ebox ok">' + flow.vals[i] + '</span>';
@@ -3044,11 +3481,11 @@ function resultLineBase(t, r) {
   return r + ' = ' + (T ? T * 10 + ' + ' : '') + O + '. Isti broj, samo drukčije složen.';
 }
 function promptText(t) {
-  if (isClock(t)) { const c = t.clock; return c.kind === 'set' ? c.text : c.kind === 'elapsed' ? c.text + ' Upiši sate i minute.' : (c.level <= 2 ? 'Koliko je sati na satu? Upiši sate.' : c.text + ' Upiši sate i minute.'); }
+  if (isClock(t)) { const c = t.clock; return c.kind === 'set' ? c.text : c.kind === 'elapsed' ? c.text + ' Upiši sate i minute.' : c.text + (c.level <= 2 ? ' Upiši sate.' : ' Upiši sate i minute.'); }
   const n = t.target;
   if (t.type === 'build') return t.placeValue ? 'Složi broj ' + n + ' od mrežica i mrkvica.' : 'Stavi ' + n + ' ' + plural(n, 'mrkvicu', 'mrkvice', 'mrkvica') + ' na tanjur.';
   if (t.type === 'recognize') return t.placeValue ? 'Pogledaj mrežice i mrkvice. Koji je to broj?' : 'Pogledaj kutiju. Koliko mrkvica vidiš?';
-  const st = E.hasStory(t) ? story(t).lines.join(' ') + ' ' : '', asked = /\?\s*$/.test(st), q = s => asked ? '' : s;
+  const st = E.hasStory(t) ? story(t).lines.filter(l => /\d|\?\s*$/.test(l)).join(' ') + ' ' : '', asked = /\?\s*$/.test(st), q = s => asked ? '' : s;
   if (t.type === 'add') return st ? st + q('Koliko ih sada ima?') : 'Na tanjuru je ' + t.a + '. Donesi još ' + t.b + '. Koliko ih je sada?';
   if (t.type === 'miss') return st + 'Donosi iz vrta dok na tanjuru ne bude ' + t.c + '.';
   if (t.type === 'sub') return (t.link && !progress.variant ? 'Malo prije: ' + t.link.a + ' + ' + t.link.b + ' = ' + t.a + '. ' : '') + (st || 'Na tanjuru je ' + t.a + '. Piko pojede ' + t.b + '. ') + q('Koliko mu ostane?');
@@ -3145,37 +3582,120 @@ function syncClock(t) {
   const inner = document.createElement('div'); inner.className = 'clk'; host.appendChild(inner);
   const o = PikoClock.optsForTask(c); if (c.kind === 'elapsed' || progress.solved) o.interactive = false;
   clockStart = { h: c.h, m: c.m };
+  o.onChange = () => placePiko(); // his arms follow the hands she drags
   clockCtrl = PikoClock.render(inner, progress.solved && c.kind === 'set' ? c.target : clockStart, o);
   clockKey = key;
 }
+// The scene is sized last and only takes room that is left over: the board and the clock are sized first, as before.
+const stick = (m, ...a) => { try { return window.PikoStick && PikoStick[m] ? PikoStick[m](...a) : undefined; } catch (_) { return undefined; } };
+let sceneNow = 'off', sceneBeside = false, sceneNarrow = false, sceneLock = { key: '', h: 0 };
+function sceneView() {
+  const t = currentTask();
+  if ($('game').hidden || warm) return 'off';
+  if (isClock(t)) return flow.phase === 'solve' ? 'clock' : 'off';
+  if (flow.phase === 'build') return 'story';
+  if ($('board').hidden) return 'off';
+  return lineView && lineOK(t) ? 'line' : 'board';
+}
 function fit() {
-  const board = $('board'), mem = $('memory-panel'); if (!board) return;
-  board.style.zoom = ''; mem.style.zoom = '';
-  if ($('game').hidden) { placePiko(); return; }
-  const b = board.hidden ? mem : board;
-  const fits = () => document.documentElement.scrollHeight <= window.innerHeight;
-  const cv = $('clock-view');
+  const board = $('board'), mem = $('memory-panel'), pet = $('pet'), cv = $('clock-view'), story = $('story-line'); if (!board) return;
+  board.style.zoom = ''; mem.style.zoom = ''; story.style.removeProperty('--story-fs');
+  const root = document.documentElement, view = sceneView();
+  const baseH = parseFloat(getComputedStyle(root).getPropertyValue('--piko-h')) || 112;
+  const fits = () => root.scrollHeight <= window.innerHeight;
+  const spare = () => window.innerHeight - document.querySelector('.app').getBoundingClientRect().bottom;
+  // The canvas is taller than what shows above the ground; in a strip the part under the ground lies over the top edge of the board.
+  const UNDER = 0.215, STORY_UNDER = 0.207;
+  let h = 0;
+  const setH = v => {
+    h = v; pet.hidden = !v; pet.style.cssText = '';
+    if (!v) return;
+    if (view === 'story') { pet.style.height = v + 'px'; pet.style.setProperty('--gy', (100 - STORY_UNDER * 100) + '%'); }
+    else { const full = v / (1 - UNDER); pet.style.height = full + 'px'; pet.style.marginBottom = -(full - v) + 'px'; }
+  };
+  sceneBeside = false; sceneNarrow = false; board.classList.remove('piko-narrow');
+  pet.className = 'pet ' + view + (view === 'clock' ? ' strip' : '');
+  const anchor = view === 'story' ? story : view === 'clock' ? cv : board;
+  if (pet.nextElementSibling !== anchor) anchor.parentNode.insertBefore(pet, anchor);
+  const lockKey = [currentTask().id, progress.variant || 0, view, window.innerWidth, window.innerHeight].join('|');
+  const longStory = view === 'story' && (story.querySelectorAll('.sl').length >= 6); // the 6- and 7-line stories keep their big letters; the picture gets smaller first
+  const MIN = { story: longStory ? 64 : 104, board: baseH, line: 84, clock: 84 }[view] || 0, MAX = { story: 330, board: baseH + 120, line: 190, clock: 190 }[view] || 0;
+  // 1. keep the room the scene had before (a strip above the board), then size the maths exactly as before
+  setH(view === 'board' ? baseH : view === 'story' ? MIN : 0);
+  if ($('game').hidden) { sceneNow = 'off'; return; }
+  const mat = board.querySelector('.area.mat');
+  if (view === 'board' && mat) { // a source panel taller than the plate: the strip goes above the plate only, as it always was, so nothing gets smaller
+    const o = board.querySelector('.area.bank') || board.querySelector('.area.away');
+    if (o) { const mr = mat.getBoundingClientRect(), or = o.getBoundingClientRect(), beside = Math.abs(or.top - mr.top) < 4; sceneNarrow = beside && (sceneLock.key === lockKey ? !!sceneLock.narrow : or.height > mr.height + 2); } // decided once per task, so the board does not jump
+    if (sceneNarrow) { board.classList.add('piko-narrow'); setH(0); }
+  }
   if (!cv.hidden) {
     let lo = 110, hi = Math.max(lo, Math.min(560, cv.clientWidth || 560));
     cv.style.setProperty('--clk', hi + 'px');
     if (!fits()) { for (let i = 0; i < 9; i++) { const z = (lo + hi) / 2; cv.style.setProperty('--clk', z + 'px'); if (fits()) lo = z; else hi = z; } cv.style.setProperty('--clk', lo + 'px'); }
-    placePiko(); return;
+  } else if (view === 'story') {
+    if (!fits()) { // a long story on a small screen: smaller letters first, the picture goes last
+      let lo = 24, hi = parseFloat(getComputedStyle(story).fontSize) || 40;
+      for (let i = 0; i < 6; i++) { const z = (lo + hi) / 2; story.style.setProperty('--story-fs', z + 'px'); if (fits()) lo = z; else hi = z; }
+      story.style.setProperty('--story-fs', lo + 'px');
+      if (!fits()) { setH(0); story.style.removeProperty('--story-fs'); }
+    }
+  } else if (!fits()) {
+    const b = board.hidden ? mem : board;
+    let lo = 0.45, hi = 1;
+    const wide = view === 'board' && !sceneNarrow; // the strip shrinks with the board, as the room above the plate always did
+    for (let i = 0; i < 7; i++) { const z = (lo + hi) / 2; b.style.zoom = z; if (wide) setH(baseH * z); if (fits()) lo = z; else hi = z; }
+    b.style.zoom = lo; if (wide) setH(baseH * lo);
   }
-  if (fits()) { placePiko(); return; }
-  // largest size at which the whole page still fits on the screen
-  let lo = 0.45, hi = 1;
-  for (let i = 0; i < 7; i++) { const z = (lo + hi) / 2; b.style.zoom = z; if (fits()) lo = z; else hi = z; }
-  b.style.zoom = lo;
+  if (sceneNarrow) {
+    const gr = $('game').getBoundingClientRect(), mr = mat.getBoundingClientRect(), z = parseFloat(board.style.zoom) || 1, vis = baseH * z, full = vis / (1 - UNDER);
+    h = vis; pet.hidden = false; pet.className = 'pet board narrow';
+    pet.style.cssText = 'position:absolute;left:' + (mr.left - gr.left) + 'px;width:' + mr.width + 'px;top:' + (mr.top - gr.top - vis) + 'px;height:' + full + 'px';
+  }
+  // 2. the scene takes what is left
+  if (view === 'clock') {
+    const svg = cv.querySelector('svg'), cr = cv.getBoundingClientRect(), sr = svg ? svg.getBoundingClientRect() : cr;
+    if (svg && (cr.width - sr.width) / 2 >= 150) { // room on both sides: the scene lies behind the clock
+      const gr = $('game').getBoundingClientRect();
+      sceneBeside = true; h = sr.height; pet.hidden = false; pet.className = 'pet clock beside';
+      pet.style.cssText = 'left:' + (cr.left - gr.left) + 'px;top:' + (sr.top - gr.top) + 'px;width:' + cr.width + 'px;height:' + sr.height + 'px';
+      const z = Math.max(0.45, Math.min(1, ((sr.left - cr.left) / cr.width * cr.width) / (116 * (sr.height / 230))));
+      pet.style.setProperty('--gy', (100 - 38 * z / 230 * 100) + '%');
+    }
+  }
+  if (view !== 'off' && !sceneBeside && !sceneNarrow && (h || view === 'line' || view === 'clock')) {
+    // The scene's height is set once per task and never grows during it, so the board does not move under her finger.
+    // Room is kept free for the number pad that comes when the carrots are in place.
+    const cap = sceneLock.key === lockKey && !sceneLock.narrow ? Math.min(MAX, Math.max(h, sceneLock.h)) : MAX;
+    const padSoon = view === 'board' && $('pad-panel').hidden && $('answer-panel').hidden && !progress.solved && E.needsAnswer(currentTask()) ? 200 : 0; // the answer row, and a plate that grows while she works
+    const want = Math.min(cap, h + Math.max(0, Math.floor(spare()) - 2 - padSoon));
+    if (want >= MIN || view === 'board') { setH(want); let g = 0; while (!fits() && h - 4 >= MIN && g++ < 60) setH(h - 4); if (!fits() && view !== 'board' && view !== 'story') setH(0); }
+    else if (view !== 'board' && view !== 'story') setH(0);
+  }
+  if (!sceneBeside && !pet.hidden) sceneLock = { key: lockKey, h, narrow: sceneNarrow };
+  sceneNow = pet.hidden ? 'off' : view;
   placePiko();
 }
+// Tells the scene what the board looks like now. It works out by itself what moved since the last time.
 function placePiko() {
-  const pet = $('pet'), g = $('game'), m = document.querySelector('#board .area.mat');
-  if (!m || g.hidden || $('board').hidden) { pet.hidden = true; return; }
-  pet.hidden = false;
-  const gr = g.getBoundingClientRect(), mr = m.getBoundingClientRect(), z = parseFloat($('board').style.zoom) || 1;
-  const h = (parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--piko-h')) || 112) * z / 0.8;
-  pet.style.left = (mr.left - gr.left) + 'px'; pet.style.width = mr.width + 'px';
-  pet.style.top = (mr.top - gr.top - h * 0.8) + 'px'; pet.style.height = h + 'px';
+  const pet = $('pet'), t = currentTask(), view = sceneNow;
+  const av = pet.querySelector('svg.piko-avatar'), m = document.querySelector('#board .area.mat');
+  if (av) { av.style.marginLeft = ''; if ((view === 'board') && m) { const pr = pet.getBoundingClientRect(), mr = m.getBoundingClientRect(), z = parseFloat($('board').style.zoom) || 1, w = av.getBoundingClientRect().width; av.style.marginLeft = Math.max(0, (mr.left - pr.left) + mr.width * 0.4 - w / 2) + 'px'; } }
+  if (view === 'off' || !window.PikoStick) return;
+  const pr = pet.getBoundingClientRect(), fr = el => { const r = el.getBoundingClientRect(); return [(r.left - pr.left) / pr.width, (r.right - pr.left) / pr.width]; };
+  const s = { key: t.id + '|' + (progress.variant || 0), view: view === 'line' ? 'board' : view, kind: t.type, place: E.hasStory(t) ? E.placeOf(t) : 'vrt', solved: !!progress.solved,
+    bank: E.total(state, 'bank'), mat: E.total(state, 'mat'), away: E.total(state, 'away'), typed: flow.phase === 'build' ? flow.vals.length : 2 };
+  if (E.hasStory(t)) { const S = story(t); s.a = S.nums[0]; s.b = t.type === 'miss' ? null : S.nums[1]; }
+  if (view === 'story') { s.plate = [0.56, 0.96]; s.side = [0.05, 0.47]; }
+  else if (view === 'line') { s.plate = [0.45, 1]; s.side = [0, 0.4]; s.bank = s.mat = s.away = 0; }
+  else if (view === 'board') { const o = document.querySelector('#board .area.bank') || document.querySelector('#board .area.away'); s.plate = m ? fr(m) : [0.3, 1]; s.side = o ? fr(o) : null;
+    if (s.side && Math.min(s.side[1], s.plate[1]) - Math.max(s.side[0], s.plate[0]) > 0.3) { const first = o.getBoundingClientRect().top < m.getBoundingClientRect().top; s.side = first ? [0.02, 0.46] : [0.54, 0.98]; s.plate = first ? [0.5, 0.98] : [0.02, 0.5]; } // panels one above the other
+  }
+  else if (view === 'clock') {
+    const c = t.clock, cs = clockCtrl ? clockCtrl.getState() : c, o = PikoClock.optsForTask(c), svg = document.querySelector('#clock-view svg');
+    s.clock = { h: cs.h, m: cs.m, hour: true, minute: !o.hideMinute, act: c.act }; s.gap = sceneBeside && svg ? fr(svg) : null;
+  }
+  stick('sync', s);
 }
 window.addEventListener('resize', () => fit());
 function lineHTML(t) {
@@ -3241,7 +3761,7 @@ function tapPiece(id) {
   if (p.loc === 'bank' || p.loc === 'away') dest = 'mat';
   else if (t.type === 'build' || (t.type === 'miss' && p.grp === 'b')) dest = 'bank';
   else if (t.type === 'sub') dest = 'away';
-  if (!dest) { feedback(t.type === 'add' ? 'Ova mrkvica ostaje na tanjuru. Donesi one iz dijela „Donesi još”.' : t.type === 'bundle' || t.type === 'exchange' ? 'Mrkvice ostaju na tanjuru. Koristi gumb ispod kutije.' : 'Mrkvica ostaje na mjestu.', 'coach'); return; }
+  if (!dest) { feedback(t.type === 'add' ? 'Ova mrkvica ostaje na tanjuru. Donesi one iz dijela „' + bankTitle(t) + '”.' : t.type === 'bundle' || t.type === 'exchange' ? 'Mrkvice ostaju na tanjuru. Koristi gumb ispod kutije.' : 'Mrkvica ostaje na mjestu.', 'coach'); return; }
   attempt(id, dest);
 }
 function cleanDrag() { if (drag?.ghost) drag.ghost.remove(); document.querySelectorAll('.drop-hover').forEach(el => el.classList.remove('drop-hover')); drag = null; }
@@ -3277,7 +3797,7 @@ document.addEventListener('pointerup', ev => {
 document.addEventListener('pointercancel', () => { if (drag?.source) drag.source.style.opacity = ''; cleanDrag(); });
 $('board').addEventListener('click', ev => {
   const action = ev.target.closest('[data-action]');
-  if (action) { if (locked()) return; const k = action.dataset.action; if (commit(k === 'pack' ? E.pack(state) : E.unpack(state), null, k)) window.PikoStick && PikoStick.pack(k); return; }
+  if (action) { if (locked()) return; const k = action.dataset.action; if (commit(k === 'pack' ? E.pack(state) : E.unpack(state), null, k)) stick('event', k); return; }
   const piece = ev.target.closest('[data-piece]');
   if (piece && Date.now() >= suppressClickUntil) tapPiece(piece.dataset.piece);
 });
@@ -3303,7 +3823,6 @@ function startTask(index, variant = 0) {
   state = E.create(currentTask()); memory = shouldRecall() && !currentTask().line; $('memory-answer').value = ''; $('show-demo').hidden = true;
   flow = newFlow(currentTask()); useChoices = needChoices(currentTask());
   save(); render();
-  if (flow.phase === 'solve') window.PikoStick && PikoStick.task(currentTask());
   feedback(flow.phase === 'build' ? 'Pročitaj priču i upiši broj: ' + story(currentTask()).asks[0] : taskMsg(), flow.phase === 'build' ? 'coach' : '');
 }
 function taskMsg() {
@@ -3316,9 +3835,9 @@ function warmFacts(day) {
   let seed = day * 104729 + (progress.facts.asked || 0); const r = () => { seed = (seed * 1103515245 + 12345) % 2147483648; return seed / 2147483648; };
   const out = [];
   while (out.length < 3) {
-    const a = 2 + Math.floor(r() * 8), b = 2 + Math.floor(r() * 8);
+    const small = progress.level === 1, a = small ? 1 + Math.floor(r() * 5) : 2 + Math.floor(r() * 8), b = small ? 1 + Math.floor(r() * 5) : 2 + Math.floor(r() * 8);
     const q = out.length === 1 ? { a: a + b, b, op: '−', ans: a } : { a, b, op: '+', ans: a + b };
-    if (a + b < 11 || out.some(o => o.a === q.a && o.b === q.b)) continue;
+    if ((small ? a + b < 4 : a + b < 11) || out.some(o => o.a === q.a && o.b === q.b)) continue; // level 1 stays inside 10
     const opts = [q.ans]; for (const d of [1, -1, 2, 10, -2]) { const v = q.ans + d; if (v >= 0 && v <= 20 && !opts.includes(v) && opts.length < 3) opts.push(v); }
     for (let j = opts.length - 1; j > 0; j--) { const k = Math.floor(r() * (j + 1)); [opts[j], opts[k]] = [opts[k], opts[j]]; }
     q.opts = opts; out.push(q);
@@ -3330,7 +3849,7 @@ function warmRender() {
   if (!warm) { w.hidden = true; return; }
   const q = warm.list[warm.i];
   w.hidden = false;
-  w.innerHTML = '<p class="warm-title">Zagrijavanje ' + (warm.i + 1) + ' od 3 · računi do 20, bez žurbe</p><div class="warm-q">' + q.a + ' ' + q.op + ' ' + q.b + ' = ?</div><div class="choices">' + q.opts.map(n => '<button type="button" class="choice" data-warm="' + n + '"' + (warm.wrong.includes(n) ? ' disabled' : '') + '>' + n + '</button>').join('') + '</div><button type="button" class="button quiet" data-warm="skip">Preskoči zagrijavanje</button>';
+  w.innerHTML = '<p class="warm-title">Zagrijavanje ' + (warm.i + 1) + ' od 3 · računi do ' + (progress.level === 1 ? 10 : 20) + ', bez žurbe</p><div class="warm-q">' + q.a + ' ' + q.op + ' ' + q.b + ' = ?</div><div class="choices">' + q.opts.map(n => '<button type="button" class="choice" data-warm="' + n + '"' + (warm.wrong.includes(n) ? ' disabled' : '') + '>' + n + '</button>').join('') + '</div><button type="button" class="button quiet" data-warm="skip">Preskoči zagrijavanje</button>';
 }
 document.addEventListener('click', ev => {
   const b = ev.target.closest('[data-warm]'); if (!b || !warm) return;
@@ -3343,7 +3862,7 @@ document.addEventListener('click', ev => {
   save();
 });
 function startDay(day) {
-  progress.day = day; progress.sessionCarrots = 0; progress.stars = 0; progress.readDaySlips = 0; startTask(0); closeParent(); window.scrollTo({ top: 0, behavior: 'auto' });
+  progress.day = day; fitTracks(false); progress.sessionCarrots = 0; progress.stars = 0; progress.readDaySlips = 0; startTask(0); closeParent(); window.scrollTo({ top: 0, behavior: 'auto' });
   warm = { list: warmFacts(day), i: 0, wrong: [] }; warmRender(); render();
 }
 function tick() {
@@ -3381,15 +3900,15 @@ function successText(t, fromMemory) {
 function trackClock() {
   const names = PikoClock.LEVEL_NAMES, helped = progress.clockWrong >= 2 || progress.demoSeen, clean = !progress.hadHelp && progress.clockWrong === 0;
   if (clean) { progress.clockClean++; progress.clockHelped = 0; } else if (helped) { progress.clockHelped++; progress.clockClean = 0; } else { progress.clockClean = 0; progress.clockHelped = 0; }
-  if (progress.clockClean >= 3 && progress.clockLevel < 7) { progress.clockLevel++; progress.clockClean = progress.clockHelped = 0; levelNote = 'Bravo! Novi sat: ' + names[progress.clockLevel] + '.'; }
-  else if (progress.clockHelped >= 2 && progress.clockLevel > 1) { progress.clockLevel--; progress.clockClean = progress.clockHelped = 0; levelNote = 'Vježbajmo još malo: ' + names[progress.clockLevel] + '.'; }
+  if (progress.clockClean >= 3 && progress.clockLevel < LV().clock[1]) { progress.clockLevel++; progress.clockClean = progress.clockHelped = 0; levelNote = 'Bravo! Novi sat: ' + names[progress.clockLevel] + '.'; }
+  else if (progress.clockHelped >= 2 && progress.clockLevel > LV().clock[0]) { progress.clockLevel--; progress.clockClean = progress.clockHelped = 0; levelNote = 'Vježbajmo još malo: ' + names[progress.clockLevel] + '.'; }
   else if (progress.clockClean >= 3) progress.clockClean = 3;
 }
-// Reading: level 2 (a third line with the question) after 6 stories in a row without a wrong story number; back to 1 after 2 slips in one day.
+// Reading: one level up (to 3) after 6 stories in a row without a wrong story number; one level down (to 1) after 2 slips in one day.
 function trackReading() {
   if (flow.slips === 0) progress.readRun = Math.min(6, progress.readRun + 1); else progress.readRun = 0;
-  if (progress.readLevel === 1 && progress.readRun >= 6) { progress.readLevel = 2; progress.readRun = 0; levelNote = 'Bravo! Priče su sada malo duže.'; }
-  else if (progress.readLevel === 2 && progress.readDaySlips >= 2) { progress.readLevel = 1; progress.readRun = 0; progress.readDaySlips = 0; levelNote = 'Vratimo se na kraće priče.'; }
+  if (progress.readLevel < LV().read && progress.readRun >= 6) { progress.readLevel++; progress.readRun = 0; levelNote = 'Bravo! Priče su sada malo duže.'; }
+  else if (progress.readLevel > Math.max(1, LV().read - 1) && progress.readDaySlips >= 2) { progress.readLevel--; progress.readRun = 0; progress.readDaySlips = 0; levelNote = 'Vratimo se na kraće priče.'; }
 }
 function completeTask(fromMemory = false) {
   if (progress.solved || demo) return;
@@ -3404,7 +3923,7 @@ function completeTask(fromMemory = false) {
   { const k = skillKey(currentTask()); if (!progress.seenSkills.includes(k)) progress.seenSkills.push(k); }
   entry = ''; tries = 0; $('memory-answer').value = '';
   memory = false; save(); render(); $('show-demo').hidden = true;
-  feedback(successText(currentTask(), fromMemory), 'success'); celebrate(); window.PikoStick && PikoStick.cheer(isChamp(), progress.stars, CH);
+  feedback(successText(currentTask(), fromMemory), 'success'); celebrate(); stick('event', 'cheer', { champ: isChamp(), trophy: isChamp() && progress.stars >= CH });
 }
 function showBlocks(reason) { memory = false; progress.hadHelp = true; clearEntry(); save(); render(); feedback(reason || 'Mrkvice su tu. Složi ih korak po korak.', 'coach'); }
 function checkMemory() {
@@ -3418,6 +3937,7 @@ $('check').addEventListener('click', () => {
   if (memory) { checkMemory(); return; }
   if (isClock(currentTask())) { submitClockSet(); return; }
   if (E.ready(state) && !E.needsAnswer(currentTask())) completeTask();
+  else if (E.ready(state) && currentTask().free && !lineView) { checkedSig = boardSig(); choices = null; clearEntry(); save(); render(); feedback('Točno složeno! Sada ' + pickWord() + ' broj.', 'success'); }
   else if (lineView) { progress.hadHelp = true; save(); feedback(lineHint(currentTask()), 'coach'); }
   else { progress.hadHelp = true; save(); feedback(E.hint(state), 'coach'); $('show-demo').hidden = false; }
 });
@@ -3430,7 +3950,7 @@ function champParty() {
   $('champ-party-ok').focus({ preventScroll: true });
 }
 $('champ-party-ok').addEventListener('click', () => { $('champ-party').hidden = true; $('champ-party').querySelector('.cp-rain').replaceChildren(); });
-$('next').addEventListener('click', () => { if (!progress.solved) return; if (progress.index === LAST || progress.index === TOTAL - 1) { const champ = progress.index === TOTAL - 1; progress.finished = true; save(); render(); celebrate(); if (champ) champParty(); window.PikoStick && PikoStick.feast(); } else startTask(progress.index + 1); });
+$('next').addEventListener('click', () => { if (!progress.solved) return; if (progress.index === LAST || progress.index === TOTAL - 1) { const champ = progress.index === TOTAL - 1; progress.finished = true; save(); render(); celebrate(); if (champ) champParty(); } else startTask(progress.index + 1); });
 $('champ-start').addEventListener('click', () => { progress.stars = 0; startTask(N); window.scrollTo({ top: 0, behavior: 'auto' }); });
 $('undo').addEventListener('click', () => { if (demo || progress.solved || memory || !history.length || busyCounting()) return; state = history.pop(); stopCount(); choices = null; wrong.clear(); clearEntry(); save(); render(); feedback('Vratili smo jedan potez. Možeš pokušati drukčije.'); });
 $('reset').addEventListener('click', () => { if (progress.solved || demo || busyCounting()) return; state = E.create(currentTask()); stopCount(); history = []; choices = null; wrong.clear(); clearEntry(); memory = false; progress.hadHelp = true; save(); render(); feedback('Krenimo ponovno, polako.'); });
@@ -3490,7 +4010,7 @@ document.addEventListener('keydown', ev => {
 });
 $('read-done').addEventListener('click', () => {
   if (flow.phase !== 'read') return;
-  if (isClock(currentTask()) || plainRead(currentTask())) { flow.phase = 'solve'; flow.idx = 0; flow.vals = []; clearEntry(); render(); window.PikoStick && PikoStick.task(currentTask()); feedback(taskMsg()); return; }
+  if (isClock(currentTask()) || plainRead(currentTask())) { flow.phase = 'solve'; flow.idx = 0; flow.vals = []; clearEntry(); render(); feedback(taskMsg()); return; }
   flow.phase = 'build'; flow.idx = 0; flow.vals = []; flow.hl = -1; clearEntry(); render();
   feedback(isClock(currentTask()) ? '' : 'Upiši broj iz priče: ' + story(currentTask()).asks[0], 'coach');
 });
@@ -3498,7 +4018,7 @@ function confirmBox() {
   const t = currentTask(), S = story(t), want = S.nums[flow.idx], got = Number(entry);
   if (got === want) {
     flow.vals[flow.idx] = got; flow.idx++; flow.hl = -1; clearEntry(); tick();
-    if (flow.idx >= S.nums.length) { flow.phase = 'solve'; save(); render(); window.PikoStick && PikoStick.task(currentTask()); feedback(taskMsg()); return; }
+    if (flow.idx >= S.nums.length) { flow.phase = 'solve'; save(); render(); feedback(taskMsg()); return; }
     render(); feedback('Dobro! Sada drugi broj: ' + S.asks[flow.idx], 'coach'); return;
   }
   progress.readSlips.push({ day: progress.day, s: S.lines.join(' '), e: want, g: got }); progress.readSlips = progress.readSlips.slice(-20); flow.slips++; progress.readDaySlips = Math.min(99, progress.readDaySlips + 1); save();
@@ -3511,7 +4031,7 @@ function slipText(kind, t) {
   if (kind === 'tenoff') return 'Pazi na mrežicu: kad se napuni deset mrkvica, nastaje nova mrežica.';
   return lineView ? 'Pogledaj gdje je zadnji skok stao.' : 'Pogledaj tanjur i prebroji pažljivo.';
 }
-function logMistake(t, n) { window.PikoStick && PikoStick.think(); const k = skillName(t), m = progress.mistakes[k] || { n: 0, ex: [] }; m.n++; m.ex = m.ex.concat(eqPlain(t) + ' (rekla ' + n + ')').slice(-3); progress.mistakes[k] = m; }
+function logMistake(t, n) { stick('event', 'think'); const k = skillName(t), m = progress.mistakes[k] || { n: 0, ex: [] }; m.n++; m.ex = m.ex.concat(eqPlain(t) + ' (rekla ' + n + ')').slice(-3); progress.mistakes[k] = m; }
 function submitAnswer() {
   const t = currentTask(), n = Number(entry), c = E.answerOf(t);
   if (n === c) { if (lineView && !E.ready(state)) { let g = 0; while (!E.ready(state) && g++ < 200) { const r = E.apply(state, E.nextStep(state)); if (!r.ok) break; state = r.state; } } completeTask(); return; }
@@ -3524,7 +4044,7 @@ function submitAnswer() {
 }
 // ---- Clock tasks: type hours and minutes (read, elapsed) or drag the hands and press Provjeri (set).
 const CLOCK_KIND = { 'next-hour': 'Sat: mala kazaljka (sljedeći sat)', 'hands-swapped': 'Sat: kazaljke zamijenjene', 'minute-as-number': 'Sat: velika kazaljka (broj umjesto minuta)', other: 'Sat: krivo vrijeme' };
-function logClockMistake(t, kind, a) { window.PikoStick && PikoStick.think();
+function logClockMistake(t, kind, a) { stick('event', 'think');
   const k = CLOCK_KIND[kind] || CLOCK_KIND.other, g = t.clock.target, m = progress.mistakes[k] || { n: 0, ex: [] };
   m.n = Math.min(999, m.n + 1); m.ex = m.ex.concat(PikoClock.formatTime(g.h, g.m) + ' (rekla ' + PikoClock.formatTime(a.h, a.m) + ')').slice(-3); progress.mistakes[k] = m;
 }
@@ -3576,15 +4096,43 @@ function renderStuck() {
   h += '<p class="small">Priča: ' + (rs.length ? 'pogrešno prepisan broj ' + rs.length + '× (zadnjih 20 pokušaja)' + ' · npr. ' + rs.slice(-3).map(x => esc(x.s) + ' → napisala ' + x.g + ' umjesto ' + x.e).join('; ') : 'još nije krivo prepisala nijedan broj') + '.</p>';
   h += '<p class="small">Računi do 20 u zagrijavanju: ' + (f.asked ? f.right + ' od ' + f.asked + ' točno iz prve' + (f.missed.length ? ' · zapelo na: ' + f.missed.map(esc).join(', ') : '') : 'još nije igrano') + '.</p>';
   const lv = progress.clockLevel;
-  h += '<p class="small"><b>Sat:</b> razina ' + lv + ' od 7 (' + esc(PikoClock.LEVEL_NAMES[lv]) + '). <b>Čitanje:</b> razina ' + progress.readLevel + ' od 2 (' + (progress.readLevel === 2 ? 'priče s pitanjem' : 'kratke priče') + ').</p>';
+  h += '<p class="small"><b>Sat:</b> razina ' + lv + ' od 7 (' + esc(PikoClock.LEVEL_NAMES[lv]) + '). <b>Čitanje:</b> razina ' + progress.readLevel + ' od 5 (' + ['kratke priče', 'priče s pitanjem', 'duže priče', 'još duže priče', 'najduže priče'][progress.readLevel - 1] + ').</p>';
   h += cm.length ? '<ul class="clk-list">' + cm.map(([k, v]) => '<li><b>' + esc(k.slice(5)) + '</b>: ' + v.n + '×' + (v.ex.length ? ' · npr. ' + v.ex.map(esc).join(', ') : '') + '</li>').join('') + '</ul>' : '<p class="small">Sat: još nema krivih odgovora.</p>';
   $('stuck-list').innerHTML = h;
 }
+// The five levels come from the curriculum: each has its own days, numbers, clock levels and story length.
+const LEVEL_TEXT = [
+  'Brojevi do 10, puni sat s malom kazaljkom, kratke priče.',
+  'Računi do 20, puni sat i pola sata, priče s pitanjem.',
+  'Računi do 50, više mrkvica u vrtu nego treba, pola i četvrt sata, duže priče.',
+  'Računi do 100 s prijelazom, Piko smije pojesti previše pa vratiti, sat po pet minuta, još duže priče.',
+  'Najteži računi do 100, bez pomoći koliko još, koliko vremena prođe, najduže priče.'
+];
+const LV = () => data.levels[progress.level - 1];
+const getLevel = () => progress.level - 1;
+// Clock and story length stay inside the level; the game still moves them up and down within it.
+function fitTracks(enter) {
+  const lv = LV();
+  if (enter) { progress.clockLevel = lv.clock[0]; progress.readLevel = lv.read; progress.readRun = 0; progress.readDaySlips = 0; progress.clockClean = progress.clockHelped = 0; }
+  progress.clockLevel = Math.max(lv.clock[0], Math.min(lv.clock[1], progress.clockLevel));
+  progress.readLevel = Math.max(Math.max(1, lv.read - 1), Math.min(lv.read, progress.readLevel));
+  progress.curClockLevel = progress.clockLevel;
+}
+function renderLevel() {
+  const cur = getLevel();
+  document.querySelectorAll('#level-buttons [data-level]').forEach(b => { const on = Number(b.dataset.level) - 1 === cur; b.classList.toggle('on', on); b.setAttribute('aria-pressed', on ? 'true' : 'false'); });
+  $('level-note').textContent = 'Razina ' + (cur + 1) + ' od 5: ' + LEVEL_TEXT[cur] + ' Svaki dan može se igrati na bilo kojoj razini; mijenja se samo veličina brojeva. Unutar razine igra sama prilagođava sat i duljinu priča.';
+}
+function setLevel(k) {
+  k = Math.floor(Number(k)) - 1; if (!(k >= 0 && k < data.levels.length)) return;
+  progress.level = k + 1; fitTracks(true); startDay(progress.day); // the same day, now with this level's numbers
+}
 function renderParent() {
+  renderLevel();
   renderStuck();
   const d = dayData(); $('focus-title').textContent = d.focus; $('parent-tip').textContent = d.parentTip;
   $('storage-note').textContent = storageOK ? 'Napredak se sprema nakon svakog poteza. Kopiju možeš povremeno preuzeti.' : 'Ovaj preglednik trenutačno ne dopušta spremanje napretka. Vježbe rade; prije zatvaranja preuzmi napredak.';
-  $('day-grid').innerHTML = data.days.map(d => '<button type="button" class="day-button' + (progress.day === d.day ? ' current' : '') + '" data-day="' + d.day + '"' + (progress.day === d.day ? ' aria-current="true"' : '') + '><b>Dan ' + d.day + '</b><span>' + esc(d.title) + '</span><small>' + ((progress.done[d.day] || []).length ? (progress.done[d.day].filter(id => id.includes('-t')).length + ' od ' + N + ' riješeno' + (progress.done[d.day].some(id => id.includes('-c')) ? ' · ★' : '')) : 'Spremno za igru') + '</small></button>').join('');
+  $('day-grid').innerHTML = data.byLevel[progress.level - 1].map(d => '<button type="button" class="day-button' + (progress.day === d.day ? ' current' : '') + '" data-day="' + d.day + '"' + (progress.day === d.day ? ' aria-current="true"' : '') + '><b>Dan ' + d.day + '</b><span>' + esc(d.title) + '</span><small>' + ((progress.done[d.day] || []).length ? (progress.done[d.day].filter(id => id.includes('-t')).length + ' od ' + N + ' riješeno' + (progress.done[d.day].some(id => id.includes('-c')) ? ' · ★' : '')) : 'Spremno za igru') + '</small></button>').join('');
 }
 function openParent() { renderParent(); if (!$('parent-dialog').open) $('parent-dialog').showModal(); }
 function closeParent() { if ($('parent-dialog').open) $('parent-dialog').close(); }
@@ -3592,6 +4140,7 @@ $('parent-open').addEventListener('click', openParent); $('finish-plan').addEven
 $('day-grid').addEventListener('click', ev => { const b = ev.target.closest('[data-day]'); if (b) startDay(Number(b.dataset.day)); });
 $('repeat-day').addEventListener('click', () => startDay(progress.day)); $('next-day').addEventListener('click', () => { if (progress.day < DAYS) startDay(progress.day + 1); });
 $('memory-enabled').addEventListener('change', ev => { progress.settings.memory = ev.target.checked; if (!progress.settings.memory && memory) showBlocks(); save(); });
+$('level-buttons').addEventListener('click', ev => { const b = ev.target.closest('[data-level]'); if (b) setLevel(Number(b.dataset.level)); });
 $('sound-enabled').addEventListener('change', ev => { progress.settings.sound = ev.target.checked; save(); if (progress.settings.sound) tone(true); });
 $('export-progress').addEventListener('click', () => { save(); const blob = new Blob([JSON.stringify(progress, null, 2)], { type: 'application/json' }), url = URL.createObjectURL(blob), a = document.createElement('a'); a.href = url; a.download = 'piko-napredak.json'; document.body.appendChild(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(url), 1000); $('import-status').textContent = 'Kopija napretka je pripremljena za preuzimanje.'; });
 function restoreTaskFeedback() { if (progress.solved || flow.phase === 'read') feedback(''); else if (memory) feedback('Pokušaj se prisjetiti. Mrkvice možeš vratiti kad želiš.'); else if (flow.phase === 'build') feedback('Upiši brojeve iz priče.'); else feedback(taskMsg()); }
@@ -3603,7 +4152,7 @@ $('import-progress').addEventListener('change', async ev => {
 });
 $('erase-progress').addEventListener('click', () => { if (!window.confirm('Obrisati spremljeni napredak i krenuti od prvog dana?')) return; cleanDrag(); stopCount(); progress = freshProgress(); state = E.create(currentTask()); history = []; demo = false; memory = false; choices = null; wrong.clear(); clearEntry(); flow = newFlow(currentTask()); useChoices = needChoices(currentTask()); $('memory-answer').value = ''; $('show-demo').hidden = true; save(); render(); restoreTaskFeedback(); renderParent(); $('import-status').textContent = 'Napredak je obrisan. Možete krenuti od prvog dana.'; });
 render(); save(); restoreTaskFeedback();
-window.__APP_TEST__ = { getState: () => E.clone(state), getProgress: () => E.clone(progress), getMode: () => ({ demo, memory, inAnswer: inAnswer() }), getFlow: () => ({ busy: !!busyCounting(), phase: flow.phase, idx: flow.idx, vals: flow.vals.slice(), hl: flow.hl, entry, tries, useChoices, lineView, lineStep, target: entryTarget() }), attempt, nextStep: () => E.nextStep(state), story: () => story(currentTask()), startDay, startTask, tapPiece, currentTask, choices: () => choices, dayTasks: () => E.clone(dayData().tasks), setProgress: patch => { Object.assign(progress, patch); save(); }, getClock: () => clockCtrl ? { state: clockCtrl.getState(), start: clockStart, key: clockKey } : null, getNote: () => levelNote };
+window.__APP_TEST__ = { getState: () => E.clone(state), getProgress: () => E.clone(progress), getMode: () => ({ demo, memory, inAnswer: inAnswer() }), getFlow: () => ({ busy: !!busyCounting(), phase: flow.phase, idx: flow.idx, vals: flow.vals.slice(), hl: flow.hl, entry, tries, useChoices, lineView, lineStep, target: entryTarget() }), attempt, nextStep: () => E.nextStep(state), story: () => story(currentTask()), startDay, startTask, tapPiece, currentTask, choices: () => choices, dayTasks: () => E.clone(dayData().tasks), setProgress: patch => { Object.assign(progress, patch); save(); }, getClock: () => clockCtrl ? { state: clockCtrl.getState(), start: clockStart, key: clockKey } : null, getNote: () => levelNote, setLevel, getLevel: () => getLevel() + 1 };
 })();
 
 </script>
