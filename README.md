@@ -1,59 +1,76 @@
 # Piko's Number Garden
 
-A free, offline maths game for children around 7–8 (2nd grade) who find adding and subtracting up to 100 hard, especially when a ten has to be "broken" (22 − 15).
+A free, offline maths game for children around 6–9 who are learning to add and subtract up to 100, read short stories and tell the time on an analog clock. It was made for a 2nd grader who found maths hard, especially when a ten has to be "broken" (22 − 15).
 
-Piko the bunny collects carrots. One carrot is 1. Ten carrots tied in a net bag with a bow is 10. Children bring carrots from the garden to Piko's plate, tie ten loose carrots into a net bag, and untie a bag when Piko needs to eat more single carrots than are on the plate. A stick figure and Piko act out every task.
+Piko the bunny collects carrots. One carrot is 1. Ten carrots tied in a net bag with a bow is 10. Children bring carrots to Piko's plate, tie ten loose carrots into a net bag, and untie a bag when Piko needs to eat more single carrots than are on the plate. A stick figure called Twig and Piko act out every task.
 
 **Play it online:** https://rnfck88qng-a11y.github.io/pikos-number-garden/ (Croatian: https://rnfck88qng-a11y.github.io/pikos-number-garden/hr/)
 
-**Or offline:** download `index.html` and open it in any browser. It is one file, needs no internet, no account, and sends no data anywhere. Progress is saved only in that browser on that device.
+**Or offline:** download `index.html` and open it in any browser. It is one file, needs no internet, no account, has no ads and sends no data anywhere. Progress is saved only in that browser on that device.
 
-A Croatian version is in [`hr/`](hr/).
-
-The Croatian version is a step ahead: every task starts with a short story the child reads, then she types the story's numbers into the sum, solves it and types the answer. It also teaches the analog clock with geared hands, at a level that moves with the child's own success (full hour, half hour, quarter hours, counting by 5s, where the small hand is, how much time passes). Parents can set a level from 1 to 5 (numbers up to 10, 20, 50, 100, and the hardest sums to 100); every day can be played at any level, the clock and the story length follow it, and from level 3 the field holds more carrots than the sum needs. The English version will follow.
+A Croatian version is in [`hr/`](hr/). Both versions have the same tasks; only the words differ.
 
 ## Screenshots
 
-**Bring carrots from the garden to Piko's plate.** Ten loose carrots get tied into a net bag of 10.
+**Read the story.** Every task starts with a short story in a place: the garden, the shop, the market, grandma's, the playground or a picnic. The child types the story's two numbers into the empty sum.
 
-![15 + 7: carrots from the garden go onto Piko's plate](screenshots/1-garden-and-plate.png)
+![A story in the shop with an empty sum and a number pad](screenshots/1-read-the-story.png)
 
-**Minus right after plus.** 22 − 15: Piko eats from the plate. When there are not enough single carrots, the child unties a net bag.
+**Plus.** The carrots wait in the place of the story. Twig carries every carrot or net bag the child moves to Piko's plate. Ten loose carrots get tied into a net bag of 10.
 
-![22 − 15: Piko eats carrots, a net bag can be untied](screenshots/3-untie-a-net-bag.png)
+![18 + 9: carrots from Grandma's basket go onto Piko's plate](screenshots/2-plus.png)
 
-**The number line.** Each ten is its own band. Jump back by 10, then by the ones.
+**Minus right after plus.** 27 − 9: the same story goes on and Piko eats. When there are not enough single carrots, the child unties a net bag.
 
-![63 − 37 on the number line with tens bands](screenshots/2-number-line.png)
+![27 − 9: Piko eats carrots, a net bag can be untied](screenshots/3-untie-a-net-bag.png)
 
-**How many are missing.** 64 + ? = 81: bring carrots until the plate shows 81.
+**The number line.** Each ten is its own band. Jump by 10, then by the ones.
 
-![64 + ? = 81 on the number line](screenshots/4-how-many-are-missing.png)
+![42 − 35 on the number line with tens bands](screenshots/4-number-line.png)
 
-**Warm-up.** Three sums up to 20 to start the day, no timer.
+**The clock.** A short story about Piko's day. The hands are geared like a real clock, and Twig shows the same time with his arms: the short purple arm is the hours, the long orange arm the minutes.
 
-![Warm-up: 5 + 9](screenshots/5-warm-up.png)
+![A clock task with Twig showing the time with his arms](screenshots/5-clock.png)
+
+**For parents.** Five levels, a plan of 17 days, and a list of what the child found hard.
+
+![The parent page with the level switch](screenshots/6-for-parents.png)
 
 ## What a day looks like
 
-- **Warm-up:** 3 sums up to 20 (7 + 8, 15 − 7), untimed, skippable.
-- **10 tasks.** The first two plus tasks are followed straight away by the same task as minus (15 + 7 = 22, then 22 − 15 = 7), so the child sees that minus undoes plus. The other tasks are mixed.
-- **Carrots and the number line.** Some tasks use carrots, some only the number line, where each ten is its own coloured band and the child jumps by 10, then by 1.
-- **How many are missing:** 64 + ? = 81. Bring carrots until the plate shows 81, then say how many you brought.
-- **Champion challenge:** 5 harder tasks for gold stars, optional.
-- No timers, no penalties. After a wrong answer Piko counts with the child, then they choose again.
+- **Warm-up:** 3 quick sums, untimed, skippable.
+- **10 tasks, mixed.** The first two plus tasks are followed straight away by the same task as minus (15 + 7 = 22, then 22 − 15 = 7), so the child sees that minus undoes plus. The rest are mixed: stories with carrots, the number line, two clock tasks and, from level 3, "how many are missing" (15 + ? = 22).
+- **Read, type, solve, answer.** The child reads the story, types its two numbers into the sum, solves it with carrots or on the number line, and types the answer on a large on-screen pad (the device keyboard never opens). The first time a new kind of task appears there are three answers to choose from.
+- **Kind feedback.** After a wrong answer the child tries again with a hint that names the slip (for example swapped digits). After a second one Piko counts with the child. No timers, no penalties.
+- **Champion challenge:** 5 harder tasks for gold stars, optional, with a party at the end.
 
-17 days, from numbers up to 20 to sums of exactly 100. From day 10 a net bag becomes a plain "10" tile, so the picture slowly gives way to the number.
+## Five levels
+
+The level is set on the **For parents** page. Every one of the 17 days can be played at every level, and the days build up inside a level.
+
+| Level | Numbers | Clock | Stories |
+|---|---|---|---|
+| 1 | up to 10 | full hours | 3 short sentences |
+| 2 | up to 20 | full and half hours | 4 sentences |
+| 3 | up to 50 | half and quarter hours | 5 sentences |
+| 4 | up to 100 | five minutes | 6 sentences |
+| 5 | up to 100, the hardest | where the little hand is, how much time passes | 7 sentences |
+
+From level 3 there are more carrots in the place than the sum needs, so the child has to count out the right number instead of moving everything.
 
 ## For parents and teachers
 
-The **For parents** button shows a tip for each day, which task types the child got wrong (with examples), the warm-up score, and what else helps away from the screen.
+The **For parents** button shows a tip for each day, which task types the child got wrong (with examples), which story numbers were misread, the clock and reading levels, and what else helps away from the screen.
 
-The design follows common recommendations for children who struggle with maths: concrete objects first, then pictures, then numbers; a ten-frame (two rows of five); the number line; worked examples with feedback; linking addition and subtraction. It is not a diagnosis. If a child keeps struggling, talk to their teacher.
+The design follows common recommendations for children who struggle with maths: concrete objects first, then pictures, then numbers; a ten-frame (two rows of five); the number line; worked examples with feedback that explains; linking addition and subtraction; typed answers instead of guessing. The clock is taught in the usual order (the little hand first, full hours, half hours, five minutes, how much time passes) with geared hands. It is not a diagnosis. If a child keeps struggling, talk to their teacher.
 
 ## On an iPad
 
 Open the page in Safari, then Share → Add to Home Screen. It opens full screen like an app. Everything fits on one iPad screen in landscape and portrait.
+
+## Change it
+
+Everything is in one HTML file, and you are free to change it for your own children or class: the stories, the numbers, the days. The licence is MIT.
 
 ## Credits and licence
 
