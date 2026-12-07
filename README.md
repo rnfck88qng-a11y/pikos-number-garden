@@ -1,6 +1,6 @@
 # Piko's Number Garden
 
-A free, offline maths game for children around 6–9 who are learning to add and subtract up to 100, read short stories and tell the time on an analog clock. It was made for a 2nd grader who found maths hard, especially when a ten has to be "broken" (22 − 15).
+A free, offline maths game for children around 6 to 9 who are learning to add and subtract up to 100, read short stories and tell the time on an analog clock. It was made for a 2nd grader who found maths hard, especially when a ten has to be "broken" (22 − 15).
 
 Piko the bunny collects carrots. One carrot is 1. Ten carrots tied in a net bag with a bow is 10. Children bring carrots to Piko's plate, tie ten loose carrots into a net bag, and untie a bag when Piko needs to eat more single carrots than are on the plate. A stick figure called Twig and Piko act out every task.
 
@@ -9,6 +9,18 @@ Piko the bunny collects carrots. One carrot is 1. Ten carrots tied in a net bag 
 **Or offline:** download `index.html` and open it in any browser. It is one file, needs no internet, no account, has no ads and sends no data anywhere. Progress is saved only in that browser on that device.
 
 A Croatian version is in [`hr/`](hr/). Both versions have the same tasks; only the words differ.
+
+## Run it locally
+
+Open `index.html`, or `hr/index.html` for Croatian, straight from your disk. The game runs from the file. The browser will not install it as an app or keep an offline copy that way, because the service worker only starts on https or on localhost.
+
+To get the installable version on your own computer, serve the folder with any local web server, for example:
+
+```
+python3 -m http.server 8000
+```
+
+Then open http://localhost:8000/ for English or http://localhost:8000/hr/ for Croatian.
 
 ## Screenshots
 
@@ -71,6 +83,14 @@ Open the page in Safari, then Share → Add to Home Screen. It opens full screen
 ## Change it
 
 Everything is in one HTML file, and you are free to change it for your own children or class: the stories, the numbers, the days. The licence is MIT.
+
+## What is in this repository
+
+- `index.html`: the English game. The code, pictures and stories are all in this one file.
+- `hr/index.html`: the Croatian game.
+- `sw.js`, `manifest.json` and `icon-*.png`: the offline cache and the home screen icon. Each language has its own set.
+- `screenshots/`: the pictures in this README.
+- `sitemap.xml`, `robots.txt` and `google48931d8467fa3ff5.html`: for search engines.
 
 ## Credits and licence
 
