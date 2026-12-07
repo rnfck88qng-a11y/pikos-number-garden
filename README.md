@@ -4,11 +4,11 @@ A free, offline maths game for children around 6 to 9 who are learning to add an
 
 Piko the bunny collects carrots. One carrot is 1. Ten carrots tied in a net bag with a bow is 10. Children bring carrots to Piko's plate, tie ten loose carrots into a net bag, and untie a bag when Piko needs to eat more single carrots than are on the plate. A stick figure called Twig and Piko act out every task.
 
-**Play it online:** https://rnfck88qng-a11y.github.io/pikos-number-garden/ (Croatian: https://rnfck88qng-a11y.github.io/pikos-number-garden/hr/)
+**Play it online:** https://rnfck88qng-a11y.github.io/pikos-number-garden/ (Croatian: https://rnfck88qng-a11y.github.io/pikos-number-garden/hr/, Spanish: https://rnfck88qng-a11y.github.io/pikos-number-garden/es/)
 
 **Or offline:** download `index.html` and open it in any browser. It is one file, needs no internet, no account, has no ads and sends no data anywhere. Progress is saved only in that browser on that device.
 
-A Croatian version is in [`hr/`](hr/). Both versions have the same tasks; only the words differ.
+A Croatian version is in [`hr/`](hr/) and a Spanish version in [`es/`](es/). All versions have the same tasks; only the words differ.
 
 ## Run it locally
 
@@ -88,6 +88,7 @@ Everything is in one HTML file, and you are free to change it for your own child
 
 - `index.html`: the English game. The code, pictures and stories are all in this one file.
 - `hr/index.html`: the Croatian game.
+- `es/index.html`: the Spanish game.
 - `sw.js`, `manifest.json` and `icon-*.png`: the offline cache and the home screen icon. Each language has its own set.
 - `screenshots/`: the pictures in this README.
 - `sitemap.xml`, `robots.txt` and `google48931d8467fa3ff5.html`: for search engines.
